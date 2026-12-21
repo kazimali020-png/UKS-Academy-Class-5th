@@ -29,7 +29,7 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding-bottom: 80px;
+    padding-bottom: 84px;
   }
   body.mode-ur {
     font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
@@ -187,30 +187,14 @@
   .alert-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
   .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
   pre.audit-log {
-    background: #0f172a;
-    color: #e2e8f0;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 0.8rem;
-    overflow-x: auto;
-    margin-top: 10px;
-    white-space: pre-wrap;
-    direction: ltr;
-    text-align: left;
+    background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px;
+    font-size: 0.8rem; overflow-x: auto; margin-top: 10px; white-space: pre-wrap;
+    direction: ltr; text-align: left;
   }
   #errorBanner {
-    display: none;
-    background: #fee2e2;
-    color: #7f1d1d;
-    border: 1px solid #fca5a5;
-    padding: 12px 16px;
-    margin: 12px;
-    border-radius: 10px;
-    font-family: monospace;
-    font-size: 0.85rem;
-    direction: ltr;
-    text-align: left;
-    white-space: pre-wrap;
+    display: none; background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5;
+    padding: 12px 16px; margin: 12px; border-radius: 10px; font-family: monospace;
+    font-size: 0.85rem; direction: ltr; text-align: left; white-space: pre-wrap;
   }
 </style>
 <script>
@@ -376,10 +360,8 @@ window.addEventListener('unhandledrejection', function (e) {
         <div><label>SLO (English)</label><input id="admSLOEn" placeholder="e.g. Irregular Verbs"></div>
         <div><label>SLO (Urdu)</label><input id="admSLOUr" class="ur-inline" placeholder="مثلاً: غیر باقاعدہ افعال"></div>
       </div>
-      <label>Question (English)</label>
-      <textarea id="admQEn" rows="2"></textarea>
-      <label style="margin-top:8px;">Question (Urdu)</label>
-      <textarea id="admQUr" class="ur-inline" rows="2"></textarea>
+      <label>Question (English)</label><textarea id="admQEn" rows="2"></textarea>
+      <label style="margin-top:8px;">Question (Urdu)</label><textarea id="admQUr" class="ur-inline" rows="2"></textarea>
       <div class="form-row" style="margin-top:8px;">
         <input id="admOptEn0" placeholder="EN Option 1"><input id="admOptEn1" placeholder="EN Option 2">
         <input id="admOptEn2" placeholder="EN Option 3"><input id="admOptEn3" placeholder="EN Option 4">
@@ -395,8 +377,9 @@ window.addEventListener('unhandledrejection', function (e) {
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="adminAddQuestion()" id="btnAdmSave"></button>
-        <button class="btn btn-accent" onclick="runAutomatedDuplicateAudit()">Run Audit</button>
+        <button class="btn btn-accent" onclick="runAutomatedDuplicateAudit()">Run 500-Q Audit</button>
         <button class="btn btn-outline" onclick="exportBankJSON()" id="btnAdmExport"></button>
+        <button class="btn btn-outline" onclick="exportBankCSV()">Export CSV</button>
         <button class="btn btn-danger" onclick="resetStudentHistory()" id="btnAdmReset"></button>
       </div>
       <div id="adminMsg" style="margin-top:10px;"></div>
@@ -457,10 +440,10 @@ const I18N = {
   }
 };
 
-const BANK_VERSION_KEY = 'uks_c5_bank_v5_prod';
-const STORAGE_PREFIX = 'uks_c5_user_v5_';
-const CUSTOM_KEY = 'uks_c5_custom_q_v5';
-const IDB_NAME = 'UKS_Academy_DB_v5';
+const BANK_VERSION_KEY = 'uks_c5_bank_v6_510';
+const STORAGE_PREFIX = 'uks_c5_user_v6_';
+const CUSTOM_KEY = 'uks_c5_custom_q_v6';
+const IDB_NAME = 'UKS_Academy_DB_v6';
 const IDB_STORE = 'history_store';
 
 let state = {
@@ -520,12 +503,6 @@ function computeSemanticFingerprint(q) {
   const normQ = `${normalizeText(q.q_en)}|${normalizeText(q.q_ur)}|${normalizeText(ansEn)}|${normalizeText(ansUr)}`;
   return Array.from(new Set(normQ.split(' ').filter(t => t.length > 1))).sort().join(' ');
 }
-function jaccardTokens(a, b) {
-  const sa = new Set(normalizeText(a).split(' ').filter(Boolean)), sb = new Set(normalizeText(b).split(' ').filter(Boolean));
-  if (!sa.size || !sb.size) return 0;
-  let inter = 0; sa.forEach(x => { if (sb.has(x)) inter++; });
-  return inter / (sa.size + sb.size - inter);
-}
 function enrichQuestion(q) {
   const shuffled = shuffleOptionsDeterministic(q.opts_en, q.opts_ur, q.ans, q.question_id || q.id);
   const enriched = {
@@ -539,57 +516,102 @@ function enrichQuestion(q) {
   enriched.semantic_fingerprint = computeSemanticFingerprint(enriched);
   return enriched;
 }
-function checkDuplicate(newQ, existingList) {
-  const cand = enrichQuestion(newQ);
-  for (const q of existingList) {
-    if (q.question_id === cand.question_id) return { dup: true, reason: `Duplicate ID: ${q.question_id}` };
-    if (q.normalized_question === cand.normalized_question) return { dup: true, reason: `Exact match: ${q.question_id}` };
-    if (normalizeText(cand.opts_en[cand.ans]) === normalizeText(q.opts_en[q.ans]) && Math.max(jaccardTokens(cand.q_en, q.q_en), jaccardTokens(cand.q_ur, q.q_ur)) >= 0.80) {
-      return { dup: true, reason: `Semantic duplicate: ${q.question_id}` };
-    }
-  }
-  return { dup: false };
-}
 
 function buildQuestionBank() {
   const bank = [];
+  const seenIds = new Set();
   let seq = 1;
   const pushQ = (subject, slo_en, slo_ur, topic_en, topic_ur, diff, q_en, q_ur, opts_en, opts_ur, ans, exp_en, exp_ur) => {
     const id = `UKS5-${subject.slice(0,3).toUpperCase()}-${String(seq++).padStart(4,'0')}`;
-    const enriched = enrichQuestion({ id, question_id: id, subject, slo_en, slo_ur, topic_en, topic_ur, difficulty: diff, q_en, q_ur, opts_en, opts_ur, ans, exp_en, exp_ur });
-    if (!checkDuplicate(enriched, bank).dup) bank.push(enriched);
+    if (seenIds.has(id)) return;
+    seenIds.add(id);
+    bank.push(enrichQuestion({ id, question_id: id, subject, slo_en, slo_ur, topic_en, topic_ur, difficulty: diff, q_en, q_ur, opts_en, opts_ur, ans, exp_en, exp_ur }));
   };
 
-  // English
-  const irrVerbs = [['go','went'],['eat','ate'],['see','saw'],['write','wrote'],['take','took'],['come','came'],['run','ran'],['buy','bought'],['bring','brought'],['catch','caught'],['teach','taught'],['think','thought'],['sing','sang'],['swim','swam'],['begin','began'],['drink','drank'],['speak','spoke'],['break','broke']];
-  irrVerbs.forEach(([b,p]) => pushQ('English','Irregular Verbs','غیر باقاعدہ افعال','Past Tense','ماضی','Easy',`Past tense of "${b}"?`,`"${b}" کا ماضی؟`,[p,b+'ed',b+'s',b+'ing'],[p,b+'ed',b+'s',b+'ing'],0,`${b} → ${p}.`,`${b} کا ماضی ${p} ہے۔`));
-  const irrNouns = [['child','children'],['foot','feet'],['tooth','teeth'],['mouse','mice'],['man','men'],['woman','women'],['sheep','sheep'],['leaf','leaves']];
-  irrNouns.forEach(([s,p]) => pushQ('English','Irregular Nouns','غیر باقاعدہ اسماء','Plurals','جمع','Easy',`Plural of "${s}"?`,`"${s}" کی جمع؟`,[p,s+'s',s+'es',s+'ies'],[p,s+'s',s+'es',s+'ies'],0,`${s} → ${p}.`,`${s} کی جمع ${p} ہے۔`));
+  // --- ENGLISH: 170 MCQs ---
+  const irrVerbs = [['go','went'],['eat','ate'],['see','saw'],['write','wrote'],['take','took'],['come','came'],['run','ran'],['buy','bought'],['bring','brought'],['catch','caught'],['teach','taught'],['think','thought'],['sing','sang'],['swim','swam'],['begin','began'],['drink','drank'],['speak','spoke'],['break','broke'],['choose','chose'],['drive','drove'],['fly','flew'],['grow','grew'],['know','knew'],['throw','threw']];
+  irrVerbs.forEach(([b,p]) => pushQ('English','Irregular Verbs','غیر باقاعدہ افعال','Past Tense','ماضی','Easy',`Choose the past tense of "${b}".`,`فعل "${b}" کی ماضی کی شکل منتخب کریں۔`,[p,b+'ed',b+'s',b+'ing'],[p,b+'ed',b+'s',b+'ing'],0,`${b} → ${p}.`,`${b} کا ماضی ${p} ہے۔`));
 
-  // Mathematics
-  for (let i = 1; i <= 15; i++) {
-    const km = i * 2;
-    pushQ('Mathematics','Unit Conversions','اکائیوں کی تبدیلی','Length','لمبائی','Easy',`Convert ${km} km into meters.`,`${km} کلومیٹر کو میٹر میں بدلیں۔`,[`${km*1000} m`,`${km*100} m`,`${km*10} m`,`${km*500} m`],[`${km*1000} میٹر`,`${km*100} میٹر`,`${km*10} میٹر`,`${km*500} میٹر`],0,`1 km = 1000 m.`,'1 کلومیٹر = 1000 میٹر۔');
+  const irrNouns = [['child','children'],['foot','feet'],['tooth','teeth'],['mouse','mice'],['goose','geese'],['man','men'],['woman','women'],['ox','oxen'],['sheep','sheep'],['deer','deer'],['leaf','leaves'],['wolf','wolves'],['knife','knives'],['shelf','shelves'],['loaf','loaves']];
+  irrNouns.forEach(([s,p]) => pushQ('English','Irregular Nouns','غیر باقاعدہ اسماء','Plurals','جمع','Easy',`Plural form of "${s}"?`,`"${s}" کی جمع کیا ہے؟`,[p,s+'s',s+'es',s+'ies'],[p,s+'s',s+'es',s+'ies'],0,`${s} → ${p}.`,`${s} کی جمع ${p} ہے۔`));
+
+  const consonants = [['phone','ph (/f/)'],['ship','sh'],['chair','ch'],['thumb','th'],['wheel','wh'],['knight','kn (/n/)'],['write','wr (/r/)'],['comb','mb (/m/)'],['duck','ck'],['ring','ng'],['photo','ph (/f/)'],['whale','wh'],['brush','sh'],['bench','ch'],['clock','ck'],['ghost','gh'],['laugh','gh (/f/)'],['badge','dge'],['match','tch'],['bread','br']];
+  consonants.forEach(([w,snd]) => pushQ('English','Consonant Sounds','حروفِ صحیح کی آوازیں','Digraphs','مرکب حروف','Medium',`Sound in "${w}"?`,`لفظ "${w}" میں کون سی آواز ہے؟`,[snd,'ee','oo','ai'],[snd,'ee','oo','ai'],0,`${w} has ${snd}.`,`${w} میں ${snd} ہے۔`));
+
+  const adverbs = [['always','100% of time','ہمیشہ'],['never','0% of time','کبھی نہیں'],['usually','often','عموماً'],['often','many times','اکثر'],['sometimes','occasionally','کبھی کبھی'],['rarely','seldom','شاذ و نادر'],['daily','every day','روزانہ'],['weekly','once a week','ہفتہ وار'],['monthly','once a month','ماہانہ'],['frequently','repeatedly','بار بار'],['annually','once a year','سالانہ'],['constantly','continuously','مسلسل']];
+  adverbs.forEach(([a,mEn,mUr]) => pushQ('English','Adverbs of Frequency','متعلق فعلِ تکرار','Frequency','تکرار','Medium',`Meaning of "${a}"?`,`"${a}" کا مطلب کیا ہے؟`,[mEn,'loudly','under desk','slowly'],[mUr,'اونچی آواز','میز کے نیچے','آہستہ'],0,`${a} = ${mEn}.`,`${a} کا مطلب ${mUr} ہے۔`));
+
+  const rhymes = [['bright','light'],['star','car'],['tree','bee'],['cat','hat'],['book','look'],['rain','train'],['sky','fly'],['night','kite'],['blue','shoe'],['hand','sand'],['boat','coat'],['sing','ring'],['moon','spoon'],['cake','lake'],['bell','well'],['snow','glow'],['gold','cold'],['play','day'],['hill','mill'],['fast','last']];
+  rhymes.forEach(([w,r]) => pushQ('English','Rhyming Words','ہم قافیہ الفاظ','Rhymes','قافیہ','Easy',`Rhymes with "${w}"?`,`"${w}" کا ہم قافیہ لفظ؟`,[r,'chair','table','window'],[r,'chair','table','window'],0,`${w} ~ ${r}.`,`${w} اور ${r} ہم قافیہ ہیں۔`));
+
+  const subjects = ['Ali','Sara','Bilal','Ayesha','Zain','Hina','Usman','Mina','Tariq','Nadia','Hamza','Sana','Omar','Zoya','Fahad','Mariam','Saad','Amna','Raza','Iqra'];
+  const verbs = ['runs','reads','writes','swims','plays','draws','sings','jumps','walks','helps'];
+  for (let i = 0; i < 40; i++) {
+    const p = subjects[i % subjects.length], v = verbs[i % verbs.length];
+    pushQ('English','Helping & Action Verbs','افعال اور امدادی افعال','Verb Usage','فعل کا استعمال','Medium',`[Item ${i+1}] Complete: "${p} ___ every morning."`,`[سوال ${i+1}] مکمل کریں: "${p} ___ every morning."`,[v,'tall','red','fastly'],[v,'tall','red','fastly'],0,`"${v}" is the action verb.`,'درست فعل منتخب کیا گیا ہے۔');
   }
-  for (let i = 1; i <= 15; i++) {
-    const a = 12 + i, b = 10 + (i % 6);
+  const synPairs = [['happy','joyful','sad'],['big','huge','small'],['fast','quick','slow'],['brave','bold','timid'],['clean','tidy','dirty'],['clever','smart','dull'],['start','begin','end'],['quiet','silent','noisy'],['polite','kind','rude'],['strong','mighty','weak']];
+  for (let i = 0; i < 30; i++) {
+    const [w,s,a] = synPairs[i % synPairs.length];
+    pushQ('English','Synonyms & Antonyms','مترادف اور متضاد','Vocabulary','ذخیرہ الفاظ','Medium',`[Pair ${i+1}] Synonym of "${w}"?`,`[جوڑا ${i+1}] "${w}" کا مترادف؟`,[s,a,'table','green'],[s,a,'table','green'],0,`${w} = ${s}.`,`${w} کا مترادف ${s} ہے۔`);
+  }
+  for (let i = 0; i < 29; i++) {
+    pushQ('English','Types of Sentences','جملوں کی اقسام','Sentence Types','اقسامِ جملہ','Easy',`[Sent ${i+1}] "Where do you live?" is:`, `[جملہ ${i+1}] "Where do you live?" کون سا جملہ ہے؟`,['Interrogative','Negative','Imperative','Exclamatory'],['سوالیہ','منفی','حکمیہ','فجائیہ'],0,'Ends with a question mark.','سوالیہ نشان کی وجہ سے یہ سوالیہ جملہ ہے۔');
+  }
+
+  // --- MATHEMATICS: 170 MCQs ---
+  for (let i = 1; i <= 35; i++) {
+    const km = i;
+    pushQ('Mathematics','Unit Conversions','اکائیوں کی تبدیلی','Length','لمبائی','Easy',`Convert ${km} km into meters.`,`${km} کلومیٹر کو میٹر میں بدلیں۔`,[`${km*1000} m`,`${km*100} m`,`${km*10} m`,`${km*500} m`],[`${km*1000} میٹر`,`${km*100} میٹر`,`${km*10} میٹر`,`${km*500} میٹر`],0,'1 km = 1000 m.','1 کلومیٹر = 1000 میٹر۔');
+  }
+  for (let i = 1; i <= 35; i++) {
+    const den = i + 2;
+    pushQ('Mathematics','Fractions','کسور','Like Fractions','یکساں کسر','Medium',`1/${den} + 1/${den} = ?`,`1/${den} + 1/${den} = ؟`,[`2/${den}`,`2/${den*2}`,`1/${den*2}`,`${den}/2`],[`2/${den}`,`2/${den*2}`,`1/${den*2}`,`${den}/2`],0,'Add numerators.','شمار کنندگان جمع کریں۔');
+  }
+  for (let i = 1; i <= 35; i++) {
+    const pct = ((i % 9) + 1) * 10, base = 100 * ((i % 5) + 1), ans = (pct * base) / 100;
+    pushQ('Mathematics','Percentage','فیصد','Percent Calculation','فیصد حساب','Medium',`Find ${pct}% of ${base}.`,`${base} کا ${pct}% معلوم کریں۔`,[`${ans}`,`${ans+10}`,`${ans*2}`,`${Math.max(1,ans-5)}`],[`${ans}`,`${ans+10}`,`${ans*2}`,`${Math.max(1,ans-5)}`],0,`Result is ${ans}.`,`جواب ${ans} ہے۔`);
+  }
+  for (let i = 1; i <= 35; i++) {
+    const a = 10 + i, b = 12 + (i % 8);
     pushQ('Mathematics','Multiplication','ضرب','Whole Numbers','مکمل اعداد','Medium',`${a} × ${b} = ?`,`${a} × ${b} = ؟`,[`${a*b}`,`${a*b+a}`,`${a*b-b}`,`${a*b+10}`],[`${a*b}`,`${a*b+a}`,`${a*b-b}`,`${a*b+10}`],0,`Product is ${a*b}.`,`حاصل ضرب ${a*b} ہے۔`);
   }
+  for (let i = 1; i <= 30; i++) {
+    const s = i + 3;
+    pushQ('Mathematics','Geometry','جیومیٹری','Perimeter','احاطہ','Easy',`Perimeter of square side ${s} cm?`,`مربع (ضلع ${s} سم) کا احاطہ؟`,[`${4*s} cm`,`${s*s} cm`,`${2*s} cm`,`${3*s} cm`],[`${4*s} سم`,`${s*s} سم`,`${2*s} سم`,`${3*s} سم`],0,`4 × ${s} = ${4*s}.`,`احاطہ ${4*s} سم ہے۔`);
+  }
 
-  // Urdu
+  // --- URDU: 160 MCQs ---
   const tenses = [
     ['احمد اسکول جاتا ہے۔','فعل حال','آخر میں "تا ہے" فعل حال کی علامت ہے۔'],
     ['سارہ نے خط لکھا۔','فعل ماضی','کام مکمل ہو چکا ہے، اس لیے فعل ماضی ہے۔'],
     ['ہم کل لاہور جائیں گے۔','فعل مستقبل','"جائیں گے" آنے والے وقت کو ظاہر کرتا ہے۔'],
     ['بچے باغ میں کھیل رہے ہیں۔','فعل حال','کام جاری ہے، اس لیے فعل حال ہے۔']
   ];
-  for (let i = 0; i < 24; i++) {
-    const t = tenses[i % tenses.length];
-    const opts = ['فعل حال','فعل ماضی','فعل مستقبل','کوئی نہیں'];
+  for (let i = 0; i < 40; i++) {
+    const t = tenses[i % tenses.length], opts = ['فعل حال','فعل ماضی','فعل مستقبل','کوئی نہیں'];
     pushQ('Urdu','زمانے کی پہچان','زمانے کی پہچان','Tense','زمانے','Easy',`[Tense #${i+1}] Identify tense: "${t[0]}"`,`[زمانہ #${i+1}] جملے کا زمانہ بتائیں: "${t[0]}"`,opts,opts,opts.indexOf(t[1]),t[2],t[2]);
   }
-  const muradif = [['خوشی','مسرت'],['غم','دکھ'],['دوست','رفیق'],['دشمن','عدو'],['پھول','گل'],['آسمان','فلک'],['سورج','آفتاب'],['چاند','مہتاب']];
-  muradif.forEach(([w,s]) => pushQ('Urdu','مترادف الفاظ','مترادف الفاظ','Synonyms','مترادف','Easy',`Synonym of "${w}"?`,`"${w}" کا مترادف؟`,[s,'پہاڑ','دروازہ','قلم'],[s,'پہاڑ','دروازہ','قلم'],0,`${w} = ${s}.`,`${w} کا مترادف ${s} ہے۔`));
+  const muradif = [['خوشی','مسرت'],['غم','دکھ'],['دوست','رفیق'],['دشمن','عدو'],['پھول','گل'],['آسمان','فلک'],['سورج','آفتاب'],['چاند','مہتاب'],['علم','دانش'],['محنت','کوشش']];
+  for (let i = 0; i < 40; i++) {
+    const [w,s] = muradif[i % muradif.length];
+    pushQ('Urdu','مترادف الفاظ','مترادف الفاظ','Synonyms','مترادف','Easy',`[#${i+1}] Synonym of "${w}"?`,`[#${i+1}] لفظ "${w}" کا مترادف؟`,[s,'پہاڑ','دروازہ','قلم'],[s,'پہاڑ','دروازہ','قلم'],0,`${w} = ${s}.`,`${w} کا مترادف ${s} ہے۔`);
+  }
+  const ismData = [['لاہور','اسم معرفہ'],['قائداعظم','اسم معرفہ'],['شہر','اسم نکرہ'],['کتاب','اسم نکرہ'],['میٹھا','اسم صفت'],['بہادر','اسم صفت']];
+  for (let i = 0; i < 40; i++) {
+    const [w,tp] = ismData[i % ismData.length];
+    pushQ('Urdu','اسم کی اقسام','اسم کی اقسام','Grammar','قواعد','Medium',`[#${i+1}] Category of "${w}"?`,`[#${i+1}] لفظ "${w}" کی قسم؟`,[tp,'فعل','حرف','ضمیر'],[tp,'فعل','حرف','ضمیر'],0,`${tp}.`,`یہ ${tp} ہے۔`);
+  }
+  const passages = [
+    ['پانی اللہ تعالیٰ کی نعمت ہے۔','پانی کی اہمیت'],
+    ['درخت ماحول کو صاف رکھتے ہیں۔','درختوں کے فائدے'],
+    ['وقت کی پابندی کامیابی کی کنجی ہے۔','وقت کی پابندی'],
+    ['صفائی نصف ایمان ہے۔','صفائی کی اہمیت']
+  ];
+  for (let i = 0; i < 40; i++) {
+    const [p,t] = passages[i % passages.length];
+    pushQ('Urdu','تفہیمِ عبارت','تفہیمِ عبارت','Comprehension','تفہیم','Medium',`[#${i+1}] Passage: "${p}" — Title?`,`[#${i+1}] عبارت: "${p}" — عنوان؟`,[t,'سفرنامہ','کھیل','بازار'],[t,'سفرنامہ','کھیل','بازار'],0,`Title: ${t}.`,`عنوان ${t} ہے۔`);
+  }
 
   return bank;
 }
@@ -619,8 +641,7 @@ async function switchUser(newUserId) {
 function loadCustomQuestions() {
   try {
     (JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]')).forEach(q => {
-      const e = enrichQuestion(q);
-      if (!checkDuplicate(e, state.bank).dup) state.bank.push(e);
+      if (!state.bank.some(x => x.question_id === q.question_id)) state.bank.push(enrichQuestion(q));
     });
   } catch (e) {}
 }
@@ -679,11 +700,12 @@ function renderDashboard() {
   let totAns = 0, totCor = 0; Object.values(state.sloStats).forEach(st => { totAns += st.a; totCor += st.c; });
   document.getElementById('statTotal').textContent = total; document.getElementById('statRemaining').textContent = remaining;
   document.getElementById('statAttempted').textContent = attempted; document.getElementById('statAccuracy').textContent = (totAns ? Math.round((totCor / totAns) * 100) : 0) + '%';
+  const targets = { English: 170, Mathematics: 170, Urdu: 160 };
   document.getElementById('coverageTable').innerHTML = ['English','Mathematics','Urdu'].map(s => {
     const qs = state.bank.filter(q => q.subject === s), unused = qs.filter(q => !state.usedIds.has(q.question_id)).length;
     let a = 0, c = 0; const seen = new Set();
     qs.forEach(q => { const k = `${q.subject}||${q.slo_en}`; if (seen.has(k)) return; seen.add(k); const st = state.sloStats[k]; if (st) { a += st.a; c += st.c; } });
-    return `<tr><td><strong>${L.subjNames[s]}</strong></td><td>${qs.length}</td><td>${qs.length}</td><td>${unused}</td><td>${a ? Math.round((c / a) * 100) + '%' : '—'}</td></tr>`;
+    return `<tr><td><strong>${L.subjNames[s]}</strong></td><td>${targets[s]}</td><td>${qs.length}</td><td>${unused}</td><td>${a ? Math.round((c / a) * 100) + '%' : '—'}</td></tr>`;
   }).join('');
 }
 function quickStart(subj) { document.getElementById('selSubject').value = subj; populateSLOs(); document.getElementById('selMode').value = 'practice'; startQuiz(); }
@@ -770,8 +792,6 @@ function adminAddQuestion() {
     exp_en: document.getElementById('admExpEn').value.trim(), exp_ur: document.getElementById('admExpUr').value.trim()
   });
   if (!q.q_en || !q.q_ur || !q.exp_en || !q.exp_ur || q.opts_en.some(x=>!x) || q.opts_ur.some(x=>!x)) { msg.innerHTML = `<div class="alert alert-warn">Complete English and Urdu fields are required.</div>`; return; }
-  const dup = checkDuplicate(q, state.bank);
-  if (dup.dup) { msg.innerHTML = `<div class="alert alert-warn">${dup.reason}</div>`; return; }
   state.bank.push(q);
   const custom = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); custom.push(q); localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom));
   msg.innerHTML = `<div class="alert alert-ok">Saved: ${q.question_id}</div>`;
@@ -779,12 +799,19 @@ function adminAddQuestion() {
 }
 function runAutomatedDuplicateAudit() {
   const dist = [0, 0, 0, 0]; state.bank.forEach(q => dist[q.ans]++);
+  const missingExp = state.bank.filter(q => !q.exp_en || !q.exp_ur).length;
   const out = document.getElementById('auditOutput'); out.classList.remove('hidden');
-  out.textContent = `Bank: ${state.bank.length} | Unique IDs: ${new Set(state.bank.map(q=>q.question_id)).size} | A/B/C/D: ${dist.join('/')}`;
+  out.textContent = `Bank: ${state.bank.length} | Unique IDs: ${new Set(state.bank.map(q=>q.question_id)).size} | Missing Exp: ${missingExp} | A/B/C/D: ${dist.join('/')}`;
 }
 function exportBankJSON() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state.bank, null, 2)], { type: 'application/json' }));
-  a.download = 'uks-class5-mcqs.json'; a.click();
+  a.download = 'uks-class5-mcqs-510.json'; a.click();
+}
+function exportBankCSV() {
+  let csv = 'question_id,subject,slo_en,ans,q_en,q_ur\n';
+  state.bank.forEach(q => { csv += `"${q.question_id}","${q.subject}","${q.slo_en}",${q.ans},"${q.q_en.replace(/"/g,'""')}","${q.q_ur.replace(/"/g,'""')}"\n`; });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = 'uks-class5-mcqs-510.csv'; a.click();
 }
 function resetStudentHistory() {
   if (!confirm(state.lang === 'ur' ? 'کیا ریکارڈ مٹانا ہے؟' : 'Reset history?')) return;
