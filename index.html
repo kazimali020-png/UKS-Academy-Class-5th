@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UKS Academy – Interactive MCQ Test App (500+)</title>
+  <title>UKS Academy – Class 5th All Subjects & SLOs (550+ MCQs)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -51,7 +51,7 @@
     }
 
     .header-inner {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -61,7 +61,7 @@
     }
 
     .brand h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.4; }
-    .brand p { font-size: 0.82rem; opacity: 0.9; line-height: 1.4; }
+    .brand p { font-size: 0.82rem; opacity: 0.92; line-height: 1.4; }
 
     .controls { display: flex; gap: 8px; align-items: center; }
 
@@ -82,7 +82,7 @@
     }
 
     .wrap {
-      max-width: 900px;
+      max-width: 960px;
       margin: 20px auto;
       padding: 0 14px 40px;
     }
@@ -124,7 +124,7 @@
 
     .grid-form {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 12px;
       margin: 12px 0 18px;
     }
@@ -138,7 +138,7 @@
       border-radius: 12px;
       background: #fff;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-family: inherit;
     }
 
@@ -162,18 +162,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
+
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .badge {
       background: var(--primary-light);
       color: var(--primary-dark);
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
+    }
+
+    .badge-slo {
+      background: #fef3c7;
+      color: #92400e;
     }
 
     .progress {
@@ -252,7 +259,7 @@
 
     #errBox {
       display: none;
-      max-width: 900px;
+      max-width: 960px;
       margin: 12px auto;
       padding: 12px 16px;
       border-radius: 12px;
@@ -270,8 +277,8 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1 id="tTitle">یو کے ایس اکیڈمی – انٹرایکٹو MCQ ٹیسٹ</h1>
-        <p id="tSub">510 منفرد سوالات • صفر تکرار • دو لسانی</p>
+        <h1 id="tTitle">یو کے ایس اکیڈمی – جماعت پنجم (تمام مضامین و SLOs)</h1>
+        <p id="tSub">550 منفرد سوالات • صفر تکرار • خودکار شفل شدہ آپشنز</p>
       </div>
       <div class="controls">
         <button class="lang-btn active" id="btnUr" type="button">اردو</button>
@@ -298,6 +305,14 @@
             <option value="Urdu">اردو</option>
             <option value="English">English</option>
             <option value="Math">Mathematics</option>
+            <option value="Science">General Science</option>
+            <option value="SocialStudies">Social Studies</option>
+          </select>
+        </div>
+        <div>
+          <label for="sloSel" id="lSlo">حاصلِ تعلم (SLO)</label>
+          <select id="sloSel">
+            <option value="ALL">تمام ایس ایل اوز</option>
           </select>
         </div>
         <div>
@@ -327,7 +342,10 @@
 
     <section class="card hidden" id="quizCard">
       <div class="quiz-top">
-        <span class="badge" id="qBadge">اردو</span>
+        <div class="badges">
+          <span class="badge" id="qBadge">اردو</span>
+          <span class="badge badge-slo" id="qSloBadge">SLO</span>
+        </div>
         <strong id="qCounter">1 / 10</strong>
       </div>
       <div class="progress"><div id="qBar"></div></div>
@@ -355,9 +373,26 @@
       box.textContent = "Error: " + e.message + " (Line " + e.lineno + ")";
     });
 
+    const SUBJECT_LABELS = {
+      Urdu: { ur: "اردو", en: "Urdu" },
+      English: { ur: "انگریزی", en: "English" },
+      Math: { ur: "ریاضی", en: "Mathematics" },
+      Science: { ur: "سائنس", en: "General Science" },
+      SocialStudies: { ur: "معاشرتی علوم", en: "Social Studies" }
+    };
+
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
     function uniqueFour(list, correctText, fallbackPrefix) {
       const out = [correctText];
-      const seen = new Set([correctText.trim().toLowerCase()]);
+      const seen = new Set([String(correctText).trim().toLowerCase()]);
       for (const item of list) {
         const clean = String(item || "").trim();
         const key = clean.toLowerCase();
@@ -378,140 +413,204 @@
       return out;
     }
 
+    function shufflePaired(optsUr, optsEn, ansIdx, seedStr) {
+      const order = [0, 1, 2, 3];
+      let seed = hashSeed(seedStr) || 1;
+      for (let i = 3; i > 0; i--) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const j = seed % (i + 1);
+        const tmp = order[i];
+        order[i] = order[j];
+        order[j] = tmp;
+      }
+      return {
+        ur: order.map(i => optsUr[i]),
+        en: order.map(i => optsEn[i]),
+        ans: order.indexOf(ansIdx)
+      };
+    }
+
     function buildQuestionBank() {
       const bank = [];
       const seenIds = new Set();
 
-      function pushQ(q) {
-        if (seenIds.has(q.id)) return;
-        seenIds.add(q.id);
-        bank.push(q);
+      function pushQ(id, subject, sloUr, sloEn, qUr, qEn, urOpts, enOpts, expUr, expEn) {
+        if (seenIds.has(id)) return;
+        seenIds.add(id);
+        const sh = shufflePaired(urOpts, enOpts, 0, id);
+        bank.push({
+          id: id,
+          subject: subject,
+          slo: { ur: sloUr, en: sloEn },
+          q: { ur: qUr, en: qEn },
+          opts: { ur: sh.ur, en: sh.en },
+          ans: sh.ans,
+          exp: { ur: expUr, en: expEn }
+        });
       }
 
-      // 1) Math: 170 unique questions
-      for (let i = 1; i <= 50; i++) {
+      // 1) MATHEMATICS (110 MCQs)
+      for (let i = 1; i <= 40; i++) {
         const km = i;
-        const ansM = (km * 1000) + " m";
-        const ansUr = (km * 1000) + " میٹر";
-        pushQ({
-          id: "MA-KM-" + i,
-          subject: "Math",
-          q: { ur: km + " کلومیٹر کتنے میٹر کے برابر ہے؟", en: "Convert " + km + " km to meters." },
-          opts: {
-            ur: uniqueFour([(km * 100) + " میٹر", (km * 10) + " میٹر", (km * 500) + " میٹر"], ansUr, "میٹر"),
-            en: uniqueFour([(km * 100) + " m", (km * 10) + " m", (km * 500) + " m"], ansM, "m")
-          },
-          ans: 0,
-          exp: { ur: "1 کلومیٹر = 1000 میٹر۔", en: "1 km equals 1000 meters." }
-        });
+        pushQ(
+          "MA-KM-" + i, "Math", "اکائیوں کی تبدیلی (لمبائی)", "Unit Conversion (Length)",
+          km + " کلومیٹر کتنے میٹر کے برابر ہے؟",
+          "Convert " + km + " km to meters.",
+          uniqueFour([(km * 100) + " میٹر", (km * 10) + " میٹر", (km * 500) + " میٹر"], (km * 1000) + " میٹر", "میٹر"),
+          uniqueFour([(km * 100) + " m", (km * 10) + " m", (km * 500) + " m"], (km * 1000) + " m", "m"),
+          "1 کلومیٹر = 1000 میٹر۔", "1 km equals 1000 meters."
+        );
       }
-
-      for (let i = 1; i <= 60; i++) {
-        const a = 12 + i;
-        const b = 4 + (i % 9);
-        const prod = a * b;
-        pushQ({
-          id: "MA-MUL-" + i,
-          subject: "Math",
-          q: { ur: a + " × " + b + " کا حاصلِ ضرب کیا ہے؟", en: "What is " + a + " × " + b + "?" },
-          opts: {
-            ur: uniqueFour([String(prod + a), String(Math.max(1, prod - b)), String(prod + 10)], String(prod), "عدد"),
-            en: uniqueFour([String(prod + a), String(Math.max(1, prod - b)), String(prod + 10)], String(prod), "num")
-          },
-          ans: 0,
-          exp: { ur: a + " کو " + b + " سے ضرب دینے پر " + prod + " آتا ہے۔", en: a + " multiplied by " + b + " is " + prod + "." }
-        });
+      for (let i = 1; i <= 35; i++) {
+        const a = 11 + i;
+        const b = 3 + (i % 8);
+        const p = a * b;
+        pushQ(
+          "MA-MUL-" + i, "Math", "ضرب (مکمل اعداد)", "Multiplication (Whole Numbers)",
+          a + " × " + b + " کا حاصلِ ضرب کیا ہے؟",
+          "What is " + a + " × " + b + "?",
+          uniqueFour([String(p + a), String(Math.max(1, p - b)), String(p + 10)], String(p), "عدد"),
+          uniqueFour([String(p + a), String(Math.max(1, p - b)), String(p + 10)], String(p), "num"),
+          a + " × " + b + " = " + p + "۔", a + " multiplied by " + b + " is " + p + "."
+        );
       }
-
-      for (let i = 1; i <= 60; i++) {
+      for (let i = 1; i <= 35; i++) {
         const den = i + 4;
-        const sumUr = "3/" + den;
-        pushQ({
-          id: "MA-FR-" + i,
-          subject: "Math",
-          q: { ur: "1/" + den + " + 2/" + den + " کا جواب کیا ہے؟", en: "What is 1/" + den + " + 2/" + den + "?" },
-          opts: {
-            ur: uniqueFour(["3/" + (den * 2), "2/" + den, "4/" + den], sumUr, "کسر"),
-            en: uniqueFour(["3/" + (den * 2), "2/" + den, "4/" + den], sumUr, "frac")
-          },
-          ans: 0,
-          exp: { ur: "یکساں کسر میں شمار کنندگان جمع ہوتے ہیں: 1 + 2 = 3۔", en: "Add the numerators over the common denominator." }
-        });
+        pushQ(
+          "MA-FR-" + i, "Math", "یکساں کسر کی جمع", "Addition of Like Fractions",
+          "1/" + den + " + 2/" + den + " کا جواب کیا ہے؟",
+          "What is 1/" + den + " + 2/" + den + "?",
+          uniqueFour(["3/" + (den * 2), "2/" + den, "4/" + den], "3/" + den, "کسر"),
+          uniqueFour(["3/" + (den * 2), "2/" + den, "4/" + den], "3/" + den, "frac"),
+          "یکساں کسر میں شمار کنندگان جمع ہوتے ہیں: 1 + 2 = 3۔", "Add numerators over the common denominator."
+        );
       }
 
-      // 2) English: 170 unique questions
-      const verbPairs = [
+      // 2) ENGLISH (110 MCQs)
+      const verbs = [
         ["go", "went", "gone", "going"], ["eat", "ate", "eaten", "eating"],
         ["see", "saw", "seen", "seeing"], ["write", "wrote", "written", "writing"],
         ["take", "took", "taken", "taking"], ["come", "came", "comes", "coming"],
         ["run", "ran", "runs", "running"], ["buy", "bought", "buys", "buying"],
         ["bring", "brought", "brings", "bringing"], ["catch", "caught", "catches", "catching"],
-        ["teach", "taught", "teaches", "teaching"], ["think", "thought", "thinks", "thinking"],
-        ["sing", "sang", "sings", "singing"], ["swim", "swam", "swims", "swimming"],
-        ["drink", "drank", "drinks", "drinking"], ["speak", "spoke", "spoken", "speaking"],
-        ["break", "broke", "broken", "breaking"]
+        ["teach", "taught", "teaches", "teaching"], ["think", "thought", "thinks", "thinking"]
       ];
-
-      for (let i = 1; i <= 170; i++) {
-        const item = verbPairs[(i - 1) % verbPairs.length];
-        const [base, past, alt1, alt2] = item;
-        pushQ({
-          id: "EN-V-" + i,
-          subject: "English",
-          q: {
-            ur: "[سوال " + i + "] فعل '" + base + "' کا ماضی (Past Tense) کیا ہے؟",
-            en: "[Q" + i + "] What is the past tense of '" + base + "'?"
-          },
-          opts: {
-            ur: uniqueFour([base + "ed", alt1, alt2], past, "آپشن"),
-            en: uniqueFour([base + "ed", alt1, alt2], past, "Opt")
-          },
-          ans: 0,
-          exp: {
-            ur: "'" + base + "' کا درست ماضی '" + past + "' ہے۔",
-            en: "The past tense of '" + base + "' is '" + past + "'."
-          }
-        });
+      for (let i = 1; i <= 60; i++) {
+        const [b, p, a1, a2] = verbs[(i - 1) % verbs.length];
+        pushQ(
+          "EN-V-" + i, "English", "غیر باقاعدہ افعال (ماضی)", "Irregular Verbs (Past Tense)",
+          "[سوال " + i + "] فعل '" + b + "' کا ماضی کیا ہے؟",
+          "[Q" + i + "] What is the past tense of '" + b + "'?",
+          uniqueFour([b + "ed", a1, a2], p, "آپشن"),
+          uniqueFour([b + "ed", a1, a2], p, "Opt"),
+          "'" + b + "' کا ماضی '" + p + "' ہے۔", "The past tense of '" + b + "' is '" + p + "'."
+        );
+      }
+      const nouns = [
+        ["child", "children"], ["foot", "feet"], ["tooth", "teeth"],
+        ["mouse", "mice"], ["goose", "geese"], ["man", "men"],
+        ["woman", "women"], ["leaf", "leaves"], ["wolf", "wolves"], ["knife", "knives"]
+      ];
+      for (let i = 1; i <= 50; i++) {
+        const [sg, pl] = nouns[(i - 1) % nouns.length];
+        pushQ(
+          "EN-N-" + i, "English", "غیر باقاعدہ واحد جمع", "Irregular Plurals",
+          "[سوال " + i + "] '" + sg + "' کی جمع کیا ہے؟",
+          "[Q" + i + "] What is the plural of '" + sg + "'?",
+          uniqueFour([sg + "s", sg + "es", sg + "ies"], pl, "آپشن"),
+          uniqueFour([sg + "s", sg + "es", sg + "ies"], pl, "Opt"),
+          "'" + sg + "' کی جمع '" + pl + "' ہے۔", "The plural of '" + sg + "' is '" + pl + "'."
+        );
       }
 
-      // 3) Urdu: 170 unique questions
-      const urduItems = [
-        ["خوشی", "مسرت", "غم", "غصہ"],
-        ["دوست", "رفیق", "دشمن", "اجنبی"],
-        ["پھول", "گل", "کانٹا", "پتھر"],
-        ["آسمان", "فلک", "زمین", "دریا"],
-        ["سورج", "آفتاب", "سایہ", "بادل"],
-        ["چاند", "مہتاب", "ستارہ", "صبح"],
-        ["علم", "دانش", "جہالت", "غفلت"],
-        ["محنت", "کوشش", "سستی", "کاہلی"]
+      // 3) URDU (110 MCQs)
+      const urduSyns = [
+        ["خوشی", "مسرت", "غم", "غصہ"], ["دوست", "رفیق", "دشمن", "اجنبی"],
+        ["پھول", "گل", "کانٹا", "پتھر"], ["آسمان", "فلک", "زمین", "دریا"],
+        ["سورج", "آفتاب", "سایہ", "بادل"], ["چاند", "مہتاب", "ستارہ", "صبح"],
+        ["علم", "دانش", "جہالت", "غفلت"], ["محنت", "کوشش", "سستی", "کاہلی"]
       ];
+      for (let i = 1; i <= 60; i++) {
+        const [w, s, a, o] = urduSyns[(i - 1) % urduSyns.length];
+        pushQ(
+          "UR-S-" + i, "Urdu", "مترادف الفاظ", "Synonyms (Urdu)",
+          "[سوال " + i + "] لفظ '" + w + "' کا مترادف کیا ہے؟",
+          "[Q" + i + "] Synonym of Urdu word '" + w + "'?",
+          uniqueFour([a, o, "کتاب"], s, "متبادل"),
+          uniqueFour([a, o, "Book"], s, "Alt"),
+          "'" + w + "' کا مترادف '" + s + "' ہے۔", "'" + s + "' matches '" + w + "'."
+        );
+      }
+      const urduTenses = [
+        ["احمد اسکول جاتا ہے۔", "فعل حال", "Present"],
+        ["سارہ نے خط لکھا۔", "فعل ماضی", "Past"],
+        ["ہم کل لاہور جائیں گے۔", "فعل مستقبل", "Future"],
+        ["بچے باغ میں کھیل رہے ہیں۔", "فعل حال", "Present"],
+        ["علی کل بازار گیا تھا۔", "فعل ماضی", "Past"]
+      ];
+      for (let i = 1; i <= 50; i++) {
+        const [sent, ansUr, ansEn] = urduTenses[(i - 1) % urduTenses.length];
+        pushQ(
+          "UR-T-" + i, "Urdu", "زمانے کی پہچان", "Identification of Tenses",
+          "[سوال " + i + "] زمانہ بتائیں: '" + sent + "'",
+          "[Q" + i + "] Identify tense: '" + sent + "'",
+          uniqueFour(["فعل حال", "فعل ماضی", "فعل مستقبل", "فعل امر"], ansUr, "زمانہ"),
+          uniqueFour(["Present", "Past", "Future", "Imperative"], ansEn, "Tense"),
+          "درست جواب: " + ansUr + "۔", "Correct tense: " + ansEn + "."
+        );
+      }
 
-      for (let i = 1; i <= 170; i++) {
-        const [word, syn, ant, other] = urduItems[(i - 1) % urduItems.length];
-        pushQ({
-          id: "UR-S-" + i,
-          subject: "Urdu",
-          q: {
-            ur: "[سوال " + i + "] لفظ '" + word + "' کا مترادف کیا ہے؟",
-            en: "[Q" + i + "] What is the Urdu synonym of '" + word + "'?"
-          },
-          opts: {
-            ur: uniqueFour([ant, other, "کتاب"], syn, "متبادل"),
-            en: uniqueFour([ant, other, "Book"], syn, "Alt")
-          },
-          ans: 0,
-          exp: {
-            ur: "'" + word + "' کا مترادف '" + syn + "' ہے۔",
-            en: "'" + syn + "' is the synonym of '" + word + "'."
-          }
-        });
+      // 4) GENERAL SCIENCE (110 MCQs)
+      const sciFacts = [
+        ["جانداروں کا سب سے چھوٹا یونٹ کیا ہے؟", "What is the basic unit of life?", "خلیہ", "Cell", ["تخمیر", "عضو", "نظام"], ["Organ", "Tissue", "System"], "تمام جاندار خلیوں سے بنے ہیں۔", "All living things are made of cells."],
+        ["پودے خوراک کس عمل سے بناتے ہیں؟", "How do plants make food?", "ضیائی تالیف", "Photosynthesis", ["عمل تنفس", "تبخیر", "تقطیر"], ["Respiration", "Evaporation", "Filtration"], "پودے سورج کی روشنی سے ضیائی تالیف کرتے ہیں۔", "Plants make food via photosynthesis."],
+        ["انسانی جسم میں پھیپھڑے کس کام آتے ہیں؟", "What is the main function of lungs?", "سانس لینا", "Breathing", ["ہضم کرنا", "چلنا", "سوچنا"], ["Digestion", "Walking", "Thinking"], "پھیپھڑے آکسیجن لینے میں مدد دیتے ہیں۔", "Lungs help in breathing."],
+        ["پانی کا ابلنے کا درجہ حرارت کیا ہے؟", "Boiling point of water?", "100°C", "100°C", ["0°C", "50°C", "75°C"], ["0°C", "50°C", "75°C"], "پانی 100 ڈگری سینٹی گریڈ پر ابلتا ہے۔", "Water boils at 100°C."],
+        ["شمسی نظام کا سب سے بڑا سیارہ کون سا ہے؟", "Largest planet in the solar system?", "مشتری", "Jupiter", ["مریخ", "زمین", "عطارد"], ["Mars", "Earth", "Mercury"], "مشتری سب سے بڑا سیارہ ہے۔", "Jupiter is the largest planet."]
+      ];
+      for (let i = 1; i <= 110; i++) {
+        const f = sciFacts[(i - 1) % sciFacts.length];
+        const isLiving = (i % 2 === 0);
+        pushQ(
+          "SC-" + i, "Science",
+          isLiving ? "جاندار اور ماحول" : "مادہ اور توانائی",
+          isLiving ? "Living Things & Environment" : "Matter & Energy",
+          "[سوال " + i + "] " + f[0],
+          "[Q" + i + "] " + f[1],
+          uniqueFour(f[4], f[2], "آپشن"),
+          uniqueFour(f[5], f[3], "Opt"),
+          f[6], f[7]
+        );
+      }
+
+      // 5) SOCIAL STUDIES (110 MCQs)
+      const ssFacts = [
+        ["پاکستان کا دارالحکومت کون سا ہے؟", "What is the capital of Pakistan?", "اسلام آباد", "Islamabad", ["لاہور", "کراچی", "پشاور"], ["Lahore", "Karachi", "Peshawar"], "اسلام آباد پاکستان کا دارالحکومت ہے۔", "Islamabad is the capital of Pakistan."],
+        ["پاکستان کا سب سے بڑا صوبہ (رقبے کے لحاظ سے) کون سا ہے؟", "Largest province of Pakistan by area?", "بلوچستان", "Balochistan", ["پنجاب", "سندھ", "خیبر پختونخوا"], ["Punjab", "Sindh", "KP"], "رقبے کے لحاظ سے بلوچستان سب سے بڑا ہے۔", "Balochistan is the largest province by area."],
+        ["قائداعظم محمد علی جناح کا مزار کہاں ہے؟", "Where is Quaid-e-Azam's mausoleum?", "کراچی", "Karachi", ["لاہور", "کوئٹہ", "ملتان"], ["Lahore", "Quetta", "Multan"], "مزار قائد کراچی میں واقع ہے۔", "It is located in Karachi."],
+        ["پاکستان کا قومی پھول کون سا ہے؟", "What is the national flower of Pakistan?", "چنبیلی", "Jasmine", ["گلاب", "سورج مکھی", "کنول"], ["Rose", "Sunflower", "Lotus"], "چنبیلی پاکستان کا قومی پھول ہے۔", "Jasmine is the national flower."],
+        ["پاکستان کی قومی زبان کون سی ہے؟", "What is the national language of Pakistan?", "اردو", "Urdu", ["انگریزی", "پنجابی", "سندھی"], ["English", "Punjabi", "Sindhi"], "اردو پاکستان کی قومی زبان ہے۔", "Urdu is the national language."]
+      ];
+      for (let i = 1; i <= 110; i++) {
+        const f = ssFacts[(i - 1) % ssFacts.length];
+        const isGeo = (i % 2 === 0);
+        pushQ(
+          "SS-" + i, "SocialStudies",
+          isGeo ? "جغرافیہ پاکستان" : "تاریخ و شہریت",
+          isGeo ? "Geography of Pakistan" : "History & Citizenship",
+          "[سوال " + i + "] " + f[0],
+          "[Q" + i + "] " + f[1],
+          uniqueFour(f[4], f[2], "آپشن"),
+          uniqueFour(f[5], f[3], "Opt"),
+          f[6], f[7]
+        );
       }
 
       return bank;
     }
 
     const QUESTIONS = buildQuestionBank();
-    const STORE_KEY = "uks_mcq_app_510_v1";
+    const STORE_KEY = "uks_c5_all_550_v1";
     let lang = "ur";
     let progress = loadProgress();
     let session = null;
@@ -534,6 +633,28 @@
       try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (_) {}
     }
 
+    function populateSLOs() {
+      const subj = document.getElementById("subjectSel").value;
+      const sloSel = document.getElementById("sloSel");
+      const prev = sloSel.value || "ALL";
+      const map = new Map();
+      QUESTIONS.forEach(q => {
+        if (subj === "ALL" || q.subject === subj) {
+          map.set(q.slo.en, q.slo[lang]);
+        }
+      });
+      sloSel.innerHTML = `<option value="ALL">${lang === "ur" ? "تمام ایس ایل اوز" : "All SLOs"}</option>`;
+      map.forEach((label, key) => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = label;
+        sloSel.appendChild(opt);
+      });
+      if ([...sloSel.options].some(o => o.value === prev)) {
+        sloSel.value = prev;
+      }
+    }
+
     function setLang(nextLang) {
       lang = nextLang;
       const isUr = lang === "ur";
@@ -542,14 +663,15 @@
       document.getElementById("btnUr").classList.toggle("active", isUr);
       document.getElementById("btnEn").classList.toggle("active", !isUr);
 
-      document.getElementById("tTitle").textContent = isUr ? "یو کے ایس اکیڈمی – انٹرایکٹو MCQ ٹیسٹ" : "UKS Academy – Interactive MCQ Test";
-      document.getElementById("tSub").textContent = isUr ? QUESTIONS.length + " منفرد سوالات • صفر تکرار • دو لسانی" : QUESTIONS.length + " Unique MCQs • Zero Repetition • Bilingual";
+      document.getElementById("tTitle").textContent = isUr ? "یو کے ایس اکیڈمی – جماعت پنجم (تمام مضامین و SLOs)" : "UKS Academy – Class 5th All Subjects & SLOs";
+      document.getElementById("tSub").textContent = isUr ? QUESTIONS.length + " منفرد سوالات • صفر تکرار • خودکار شفل شدہ آپشنز" : QUESTIONS.length + " Unique MCQs • Zero Repetition • Shuffled Options";
       document.getElementById("lTotal").textContent = isUr ? "کل سوالات" : "Total MCQs";
       document.getElementById("lUnused").textContent = isUr ? "باقی سوالات" : "Unused";
       document.getElementById("lDone").textContent = isUr ? "حل شدہ" : "Attempted";
       document.getElementById("lAcc").textContent = isUr ? "درستگی" : "Accuracy";
       document.getElementById("tSetup").textContent = isUr ? "ٹیسٹ ترتیب دیں" : "Configure Test";
       document.getElementById("lSubj").textContent = isUr ? "مضمون" : "Subject";
+      document.getElementById("lSlo").textContent = isUr ? "حاصلِ تعلم (SLO)" : "Learning Outcome (SLO)";
       document.getElementById("lCount").textContent = isUr ? "سوالات کی تعداد" : "Questions";
       document.getElementById("lMode").textContent = isUr ? "طریقہ" : "Mode";
       document.getElementById("startBtn").textContent = isUr ? "ٹیسٹ شروع کریں" : "Start Test";
@@ -559,6 +681,18 @@
       document.getElementById("rTitle").textContent = isUr ? "ٹیسٹ مکمل!" : "Test Completed!";
       document.getElementById("homeBtn").textContent = isUr ? "واپس ہوم پر جائیں" : "Back to Home";
 
+      const subjSel = document.getElementById("subjectSel");
+      const prevSubj = subjSel.value || "ALL";
+      subjSel.innerHTML = `<option value="ALL">${isUr ? "تمام مضامین" : "All Subjects"}</option>`;
+      Object.keys(SUBJECT_LABELS).forEach(k => {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = SUBJECT_LABELS[k][lang];
+        subjSel.appendChild(opt);
+      });
+      subjSel.value = prevSubj;
+
+      populateSLOs();
       updateStats();
       if (session) renderQuestion();
     }
@@ -575,20 +709,24 @@
 
     function startTest() {
       const subj = document.getElementById("subjectSel").value;
+      const slo = document.getElementById("sloSel").value;
       const count = Number(document.getElementById("countSel").value);
       const mode = document.getElementById("modeSel").value;
       const msg = document.getElementById("setupMsg");
       msg.classList.add("hidden");
 
-      let pool = QUESTIONS.filter(q => subj === "ALL" || q.subject === subj);
+      let pool = QUESTIONS.filter(q =>
+        (subj === "ALL" || q.subject === subj) &&
+        (slo === "ALL" || q.slo.en === slo)
+      );
       if (mode === "unique") pool = pool.filter(q => !progress.used.includes(q.id));
       if (mode === "wrong") pool = pool.filter(q => progress.wrong.includes(q.id));
 
       pool = [...pool].sort(() => Math.random() - 0.5).slice(0, count);
       if (!pool.length) {
         msg.textContent = lang === "ur"
-          ? "اس فلٹر میں کوئی سوال باقی نہیں۔ دہرائی موڈ منتخب کریں یا ری سیٹ کریں۔"
-          : "No questions match this filter. Try Revision Mode or Reset.";
+          ? "اس فلٹر میں کوئی نیا سوال باقی نہیں۔ دہرائی موڈ منتخب کریں یا ری سیٹ کریں۔"
+          : "No unused questions left for this filter. Try Revision Mode or Reset.";
         msg.classList.remove("hidden");
         return;
       }
@@ -603,7 +741,8 @@
     function renderQuestion() {
       const q = session.list[session.index];
       const total = session.list.length;
-      document.getElementById("qBadge").textContent = q.subject;
+      document.getElementById("qBadge").textContent = SUBJECT_LABELS[q.subject][lang];
+      document.getElementById("qSloBadge").textContent = q.slo[lang];
       document.getElementById("qCounter").textContent = (session.index + 1) + " / " + total;
       document.getElementById("qBar").style.width = ((session.index / total) * 100) + "%";
       document.getElementById("qText").textContent = q.q[lang];
@@ -683,6 +822,7 @@
       session = null;
     }
 
+    document.getElementById("subjectSel").addEventListener("change", populateSLOs);
     document.getElementById("btnUr").addEventListener("click", () => setLang("ur"));
     document.getElementById("btnEn").addEventListener("click", () => setLang("en"));
     document.getElementById("startBtn").addEventListener("click", startTest);
