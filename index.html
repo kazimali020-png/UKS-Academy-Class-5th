@@ -17,7 +17,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 84px; }
   body.mode-ur { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; direction: rtl; text-align: right; line-height: 2.05; }
-  .ur-inline { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; direction: rtl; unicode-bidi: isolate; }
   header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.12); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .brand h1 { font-size: 1.08rem; font-weight: 800; }
   .brand p { font-size: 0.75rem; opacity: 0.92; }
@@ -39,7 +38,7 @@
   .btn-accent { background: var(--accent); color: #1e293b; }
   .btn-danger { background: var(--danger); color: #fff; }
   .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
-  select, input, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.92rem; font-family: inherit; background: #fff; }
+  select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.92rem; font-family: inherit; background: #fff; }
   label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
   .q-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
   .pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); }
@@ -242,9 +241,9 @@ const I18N = {
   }
 };
 
-const BANK_VERSION = 'uks_c5_v8_510_clean';
-const STORAGE_PREFIX = 'uks_c5_u8_';
-const IDB_NAME = 'UKS_DB_v8';
+const BANK_VERSION = 'uks_c5_v9_510_clean';
+const STORAGE_PREFIX = 'uks_c5_u9_';
+const IDB_NAME = 'UKS_DB_v9';
 const IDB_STORE = 'history';
 
 let state = {
@@ -312,7 +311,7 @@ function build510Bank() {
     seenQ.add(key);
     const cleanEn = ensureUniqueOptions(opts_en, ans, false);
     const cleanUr = ensureUniqueOptions(opts_ur, ans, true);
-    const id = `UKS8-${subject.slice(0,3).toUpperCase()}-${String(n++).padStart(4,'0')}`;
+    const id = `UKS9-${subject.slice(0,3).toUpperCase()}-${String(n++).padStart(4,'0')}`;
     const sh = shuffleDet(cleanEn, cleanUr, ans, id);
     bank.push({
       id, question_id: id, subject, slo_en, slo_ur, topic_en, topic_ur, difficulty: diff,
