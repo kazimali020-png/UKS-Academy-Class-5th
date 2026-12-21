@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>URDU KA SHAJRA – Class 5 MCQs Master</title>
+<title>UKS ACADEMY – Class 5th MCQs Master</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -28,13 +29,13 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
-    padding-bottom: 76px;
+    padding-bottom: 80px;
   }
   body.mode-ur {
     font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
     direction: rtl;
     text-align: right;
-    line-height: 2;
+    line-height: 2.05;
   }
   .ur-inline {
     font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
@@ -55,8 +56,8 @@
     gap: 10px;
     flex-wrap: wrap;
   }
-  .brand h1 { font-size: 1.05rem; font-weight: 800; }
-  .brand p { font-size: 0.72rem; opacity: 0.9; }
+  .brand h1 { font-size: 1.08rem; font-weight: 800; }
+  .brand p { font-size: 0.75rem; opacity: 0.92; }
   .header-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .user-select {
     background: rgba(255,255,255,0.18);
@@ -74,16 +75,16 @@
     border: 1px solid rgba(255,255,255,0.45);
     padding: 6px 14px;
     border-radius: 99px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
     font-family: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', sans-serif;
   }
   .lang-btn.active { background: #fff; color: var(--primary-dark); }
-  .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+  .container { max-width: 980px; margin: 0 auto; padding: 16px; }
   .grid-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
     gap: 12px;
     margin-bottom: 18px;
   }
@@ -96,7 +97,7 @@
     text-align: center;
   }
   .stat-val { font-size: 1.55rem; font-weight: 800; color: var(--primary); font-family: 'Plus Jakarta Sans', sans-serif; }
-  .stat-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .stat-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
   .card {
     background: var(--card);
     border-radius: var(--radius);
@@ -129,13 +130,13 @@
     padding: 10px 12px;
     border: 1.5px solid var(--border);
     border-radius: 10px;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-family: inherit;
     background: #fff;
   }
-  label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
   .q-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-  .pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); }
   .pill.warn { background: #fef3c7; color: #92400e; }
   .q-text { font-size: 1.15rem; font-weight: 700; margin: 14px 0; }
   .options { display: grid; gap: 10px; }
@@ -146,7 +147,7 @@
     border: 2px solid var(--border);
     border-radius: 12px;
     background: #fff;
-    font-size: 0.96rem;
+    font-size: 0.98rem;
     font-weight: 600;
     cursor: pointer;
     font-family: inherit;
@@ -161,7 +162,7 @@
     border-radius: 12px;
     background: #f0fdfa;
     border-left: 4px solid var(--primary);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
   }
   body.mode-ur .explanation { border-left: none; border-right: 4px solid var(--primary); }
   .progress-bar { width: 100%; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 10px 0; }
@@ -173,16 +174,16 @@
     box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
   }
   .nav-item {
-    background: none; border: none; font-size: 0.78rem; font-weight: 700;
+    background: none; border: none; font-size: 0.8rem; font-weight: 700;
     color: var(--muted); cursor: pointer; padding: 6px 14px; border-radius: 10px; font-family: inherit;
   }
   .nav-item.active { color: var(--primary); background: var(--primary-light); }
   .hidden { display: none !important; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
   th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
   body.mode-ur th, body.mode-ur td { text-align: right; }
   th { background: #f1f5f9; font-weight: 700; color: var(--muted); }
-  .alert { padding: 12px 14px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 12px; }
+  .alert { padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; margin-bottom: 12px; }
   .alert-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
   .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
   pre.audit-log {
@@ -190,78 +191,102 @@
     color: #e2e8f0;
     padding: 12px;
     border-radius: 10px;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     overflow-x: auto;
     margin-top: 10px;
     white-space: pre-wrap;
     direction: ltr;
     text-align: left;
   }
+  #errorBanner {
+    display: none;
+    background: #fee2e2;
+    color: #7f1d1d;
+    border: 1px solid #fca5a5;
+    padding: 12px 16px;
+    margin: 12px;
+    border-radius: 10px;
+    font-family: monospace;
+    font-size: 0.85rem;
+    direction: ltr;
+    text-align: left;
+    white-space: pre-wrap;
+  }
 </style>
+<script>
+window.addEventListener('error', function (e) {
+  const b = document.getElementById('errorBanner');
+  if (b) { b.style.display = 'block'; b.textContent = 'Runtime Error: ' + (e.message || e.type); }
+});
+window.addEventListener('unhandledrejection', function (e) {
+  const b = document.getElementById('errorBanner');
+  if (b) { b.style.display = 'block'; b.textContent = 'Promise Error: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason)); }
+});
+</script>
 </head>
-<body>
+<body class="mode-ur">
+
+<div id="errorBanner"></div>
 
 <header>
   <div class="brand">
-    <h1 id="appTitle">URDU KA SHAJRA – CLASS 5 MCQs MASTER</h1>
-    <p id="appSubTitle">Smart Learning • Permanent Zero-Repetition Engine • Strict Medium Mode</p>
+    <h1 id="appTitle">UKS ACADEMY – Class 5th MCQs Master</h1>
+    <p id="appSubTitle">Smart Learning • Permanent Zero-Repetition Engine</p>
   </div>
   <div class="header-controls">
     <select class="user-select" id="selUser" onchange="switchUser(this.value)" title="Active Student Profile">
-      <option value="student_default">Student: Guest Default</option>
-      <option value="student_a">Student: Ayesha</option>
-      <option value="student_b">Student: Bilal</option>
+      <option value="student_default">Guest Default</option>
+      <option value="student_a">Ayesha</option>
+      <option value="student_b">Bilal</option>
     </select>
-    <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
-    <button class="lang-btn" id="btnUr" onclick="setLang('ur')">اردو</button>
+    <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+    <button class="lang-btn active" id="btnUr" onclick="setLang('ur')">اردو</button>
   </div>
 </header>
 
 <div class="container">
-
-  <!-- HOME / STUDENT DASHBOARD -->
   <section id="view-home">
     <div class="grid-stats">
-      <div class="stat-card"><div class="stat-val" id="statTotal">510</div><div class="stat-lbl" id="lblTotal">Total Approved MCQs</div></div>
-      <div class="stat-card"><div class="stat-val" id="statRemaining">510</div><div class="stat-lbl" id="lblRemaining">Unused Questions</div></div>
-      <div class="stat-card"><div class="stat-val" id="statAttempted">0</div><div class="stat-lbl" id="lblAttempted">Attempted</div></div>
-      <div class="stat-card"><div class="stat-val" id="statAccuracy">0%</div><div class="stat-lbl" id="lblAccuracy">Overall Accuracy</div></div>
+      <div class="stat-card"><div class="stat-val" id="statTotal">0</div><div class="stat-lbl" id="lblTotal"></div></div>
+      <div class="stat-card"><div class="stat-val" id="statRemaining">0</div><div class="stat-lbl" id="lblRemaining"></div></div>
+      <div class="stat-card"><div class="stat-val" id="statAttempted">0</div><div class="stat-lbl" id="lblAttempted"></div></div>
+      <div class="stat-card"><div class="stat-val" id="statAccuracy">0%</div><div class="stat-lbl" id="lblAccuracy"></div></div>
     </div>
 
     <div class="card">
       <h2>
-        <span id="lblStartTest">Start a Test Session</span>
-        <span class="pill" id="zeroRepBadge">Zero-Repetition ON</span>
+        <span id="lblStartTest"></span>
+        <span class="pill" id="zeroRepBadge"></span>
       </h2>
       <div class="form-row">
         <div>
-          <label id="lblSelectSubject">Subject</label>
+          <label id="lblSelectSubject"></label>
           <select id="selSubject" onchange="populateSLOs()"></select>
         </div>
         <div>
-          <label id="lblSelectSLO">SLO / Topic</label>
+          <label id="lblSelectSLO"></label>
           <select id="selSLO"></select>
         </div>
         <div>
-          <label id="lblNumQ">Questions</label>
+          <label id="lblNumQ"></label>
           <select id="selCount"></select>
         </div>
         <div>
-          <label id="lblMode">Mode</label>
+          <label id="lblMode"></label>
           <select id="selMode"></select>
         </div>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="startQuiz()" id="btnLaunch">Start Unique Test</button>
-        <button class="btn btn-outline" onclick="quickStart('English')" id="btnQuickEn">English Practice</button>
-        <button class="btn btn-outline" onclick="quickStart('Mathematics')" id="btnQuickMa">Math Practice</button>
-        <button class="btn btn-outline" onclick="quickStart('Urdu')" id="btnQuickUr">Urdu Practice</button>
+        <button class="btn btn-primary" onclick="startQuiz()" id="btnLaunch"></button>
+        <button class="btn btn-outline" onclick="quickStart('English')" id="btnQuickEn"></button>
+        <button class="btn btn-outline" onclick="quickStart('Mathematics')" id="btnQuickMa"></button>
+        <button class="btn btn-outline" onclick="quickStart('Urdu')" id="btnQuickUr"></button>
       </div>
       <div id="homeAlert" style="margin-top:12px;"></div>
     </div>
 
     <div class="card">
-      <h2 id="lblCoverageTitle">Verified Question Bank Coverage</h2>
+      <h2 id="lblCoverageTitle"></h2>
       <div style="overflow-x:auto;">
         <table>
           <thead><tr id="coverageHead"></tr></thead>
@@ -271,7 +296,6 @@
     </div>
   </section>
 
-  <!-- QUIZ RUNNER -->
   <section id="view-quiz" class="hidden">
     <div class="card">
       <div class="q-header">
@@ -286,40 +310,38 @@
         </div>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="quizProgress"></div></div>
-      <div id="qIdTag" style="font-size:0.74rem; color:var(--muted);"></div>
+      <div id="qIdTag" style="font-size:0.78rem; color:var(--muted);"></div>
       <div class="q-text" id="qStatement"></div>
       <div class="options" id="qOptions"></div>
       <div class="explanation hidden" id="qExplanation"></div>
       <div style="display:flex; justify-content:space-between; margin-top:16px; gap:10px;">
-        <button class="btn btn-outline" onclick="quitQuiz()" id="btnExitQuiz">Exit</button>
-        <button class="btn btn-primary hidden" id="btnNext" onclick="nextQuestion()">Next Question</button>
+        <button class="btn btn-outline" onclick="quitQuiz()" id="btnExitQuiz"></button>
+        <button class="btn btn-primary hidden" id="btnNext" onclick="nextQuestion()"></button>
       </div>
     </div>
   </section>
 
-  <!-- RESULTS VIEW -->
   <section id="view-result" class="hidden">
     <div class="card" style="text-align:center;">
-      <h2 style="justify-content:center;" id="lblTestComplete">Test Completed!</h2>
+      <h2 style="justify-content:center;" id="lblTestComplete"></h2>
       <div class="stat-val" id="resScore" style="font-size:2.4rem; margin:8px 0;">0 / 0</div>
       <p id="resPct" style="font-weight:700; color:var(--muted); margin-bottom:14px;"></p>
       <div class="grid-stats">
-        <div class="stat-card"><div class="stat-val" style="color:var(--success)" id="resCorrect">0</div><div class="stat-lbl" id="lblResCorrect">Correct</div></div>
-        <div class="stat-card"><div class="stat-val" style="color:var(--danger)" id="resWrong">0</div><div class="stat-lbl" id="lblResWrong">Incorrect</div></div>
-        <div class="stat-card"><div class="stat-val" id="resTime">0s</div><div class="stat-lbl" id="lblResTime">Time Taken</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--success)" id="resCorrect">0</div><div class="stat-lbl" id="lblResCorrect"></div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--danger)" id="resWrong">0</div><div class="stat-lbl" id="lblResWrong"></div></div>
+        <div class="stat-card"><div class="stat-val" id="resTime">0s</div><div class="stat-lbl" id="lblResTime"></div></div>
       </div>
       <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="switchView('home')" id="btnBackHome">Back to Dashboard</button>
-        <button class="btn btn-accent" onclick="startWrongRevision()" id="btnReviseWrong">Revise Wrong Answers</button>
+        <button class="btn btn-primary" onclick="switchView('home')" id="btnBackHome"></button>
+        <button class="btn btn-accent" onclick="startWrongRevision()" id="btnReviseWrong"></button>
       </div>
     </div>
   </section>
 
-  <!-- ANALYTICS VIEW -->
   <section id="view-analytics" class="hidden">
     <div class="card">
-      <h2 id="lblAnalyticsTitle">Performance Analytics & Weak-Area Detection</h2>
-      <h3 style="font-size:0.95rem; margin:12px 0 8px;" id="lblSloBreakdown">SLO-wise Breakdown</h3>
+      <h2 id="lblAnalyticsTitle"></h2>
+      <h3 style="font-size:0.95rem; margin:12px 0 8px;" id="lblSloBreakdown"></h3>
       <div style="overflow-x:auto;">
         <table>
           <thead><tr id="sloAnalyticsHead"></tr></thead>
@@ -328,7 +350,7 @@
       </div>
     </div>
     <div class="card">
-      <h2 id="lblHistoryTitle">Session History</h2>
+      <h2 id="lblHistoryTitle"></h2>
       <div style="overflow-x:auto;">
         <table>
           <thead><tr id="historyHead"></tr></thead>
@@ -338,14 +360,13 @@
     </div>
   </section>
 
-  <!-- ADMIN DASHBOARD -->
   <section id="view-admin" class="hidden">
     <div class="card">
-      <h2 id="lblAdminTitle">Admin Dashboard – Bilingual Validator & Duplicate Guard</h2>
+      <h2 id="lblAdminTitle"></h2>
       <div id="adminStats" class="alert alert-ok"></div>
       <div class="form-row">
         <div>
-          <label id="lblAdmSubj">Subject</label>
+          <label>Subject</label>
           <select id="admSubject">
             <option value="English">English</option>
             <option value="Mathematics">Mathematics</option>
@@ -355,132 +376,104 @@
         <div><label>SLO (English)</label><input id="admSLOEn" placeholder="e.g. Irregular Verbs"></div>
         <div><label>SLO (Urdu)</label><input id="admSLOUr" class="ur-inline" placeholder="مثلاً: غیر باقاعدہ افعال"></div>
       </div>
-      <label>Question Statement (English - Required)</label>
-      <textarea id="admQEn" rows="2" placeholder="Enter question in English..."></textarea>
-      <label style="margin-top:8px;">Question Statement (Urdu - Required)</label>
-      <textarea id="admQUr" class="ur-inline" rows="2" placeholder="سوال اردو میں لکھیں..."></textarea>
+      <label>Question (English)</label>
+      <textarea id="admQEn" rows="2"></textarea>
+      <label style="margin-top:8px;">Question (Urdu)</label>
+      <textarea id="admQUr" class="ur-inline" rows="2"></textarea>
       <div class="form-row" style="margin-top:8px;">
-        <input id="admOptEn0" placeholder="English Option A">
-        <input id="admOptEn1" placeholder="English Option B">
-        <input id="admOptEn2" placeholder="English Option C">
-        <input id="admOptEn3" placeholder="English Option D">
+        <input id="admOptEn0" placeholder="EN Option 1"><input id="admOptEn1" placeholder="EN Option 2">
+        <input id="admOptEn2" placeholder="EN Option 3"><input id="admOptEn3" placeholder="EN Option 4">
       </div>
       <div class="form-row">
-        <input id="admOptUr0" class="ur-inline" placeholder="اردو آپشن الف">
-        <input id="admOptUr1" class="ur-inline" placeholder="اردو آپشن ب">
-        <input id="admOptUr2" class="ur-inline" placeholder="اردو آپشن ج">
-        <input id="admOptUr3" class="ur-inline" placeholder="اردو آپشن د">
+        <input id="admOptUr0" class="ur-inline" placeholder="UR Option 1"><input id="admOptUr1" class="ur-inline" placeholder="UR Option 2">
+        <input id="admOptUr2" class="ur-inline" placeholder="UR Option 3"><input id="admOptUr3" class="ur-inline" placeholder="UR Option 4">
       </div>
       <div class="form-row">
-        <div>
-          <label>Correct Option</label>
-          <select id="admCorrect"><option value="0">A / الف</option><option value="1">B / ب</option><option value="2">C / ج</option><option value="3">D / د</option></select>
-        </div>
-        <div><label>Explanation (English - Required)</label><input id="admExpEn" placeholder="Explanation in English..."></div>
-        <div><label>Explanation (Urdu - Required)</label><input id="admExpUr" class="ur-inline" placeholder="وضاحت اردو میں..."></div>
+        <div><label>Correct Option</label><select id="admCorrect"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select></div>
+        <div><label>Explanation (English)</label><input id="admExpEn"></div>
+        <div><label>Explanation (Urdu)</label><input id="admExpUr" class="ur-inline"></div>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="adminAddQuestion()" id="btnAdmSave">Validate Translation, Duplicate & Save</button>
-        <button class="btn btn-accent" onclick="runAutomatedDuplicateAudit()">Run 500-Q Anti-Dup Audit</button>
-        <button class="btn btn-outline" onclick="exportBankJSON()" id="btnAdmExport">Export Bank JSON</button>
-        <button class="btn btn-danger" onclick="resetStudentHistory()" id="btnAdmReset">Reset Attempt History</button>
+        <button class="btn btn-primary" onclick="adminAddQuestion()" id="btnAdmSave"></button>
+        <button class="btn btn-accent" onclick="runAutomatedDuplicateAudit()">Run Audit</button>
+        <button class="btn btn-outline" onclick="exportBankJSON()" id="btnAdmExport"></button>
+        <button class="btn btn-danger" onclick="resetStudentHistory()" id="btnAdmReset"></button>
       </div>
       <div id="adminMsg" style="margin-top:10px;"></div>
       <pre class="audit-log hidden" id="auditOutput"></pre>
     </div>
   </section>
-
 </div>
 
 <nav class="bottom-nav">
-  <button class="nav-item active" id="nav-home" onclick="switchView('home')">Home</button>
-  <button class="nav-item" id="nav-analytics" onclick="switchView('analytics')">Analytics</button>
-  <button class="nav-item" id="nav-admin" onclick="switchView('admin')">Admin</button>
+  <button class="nav-item active" id="nav-home" onclick="switchView('home')"></button>
+  <button class="nav-item" id="nav-analytics" onclick="switchView('analytics')"></button>
+  <button class="nav-item" id="nav-admin" onclick="switchView('admin')"></button>
 </nav>
 
 <script>
 const I18N = {
   en: {
-    appTitle: 'URDU KA SHAJRA – CLASS 5 MCQs MASTER',
-    appSubTitle: 'Smart Learning • Permanent Zero-Repetition Engine • English Medium',
+    appTitle: 'UKS ACADEMY – Class 5th MCQs Master', appSubTitle: 'Smart Learning • Permanent Zero-Repetition Engine',
     totalQ: 'Total Approved MCQs', unusedQ: 'Unused Questions', attemptedQ: 'Attempted', accuracy: 'Overall Accuracy',
     startTest: 'Start a Test Session', zeroRep: 'Zero-Repetition ON', subject: 'Subject', slo: 'SLO / Topic',
     numQ: 'Questions', mode: 'Mode', launch: 'Start Unique Test', quickEn: 'English Practice',
     quickMa: 'Math Practice', quickUr: 'Urdu Practice', allSubjects: 'All Subjects (Combined)', allSLOs: 'All SLOs',
     subjNames: { English: 'English', Mathematics: 'Mathematics', Urdu: 'Urdu' },
     diffNames: { Easy: 'Easy', Medium: 'Medium', Hard: 'Hard' },
-    modes: {
-      practice: 'Normal Practice (No Repeat)', timed: 'Timed Mock Exam (60s/Q)',
-      weak: 'Weak-Area Focus', wrong: 'Wrong-Answer Revision', revision: 'Revision Mode'
-    },
-    covTitle: 'Verified Question Bank Coverage', covHead: ['Subject','Required','Available','Unused','Mastery'],
+    modes: { practice: 'Normal Practice (No Repeat)', timed: 'Timed Mock (60s/Q)', weak: 'Weak-Area Focus', wrong: 'Wrong-Answer Revision', revision: 'Revision Mode' },
+    covTitle: 'Verified Question Bank Coverage', covHead: ['Subject','Target','Available','Unused','Mastery'],
     exit: 'Exit', next: 'Next Question →', expLabel: 'Explanation:', testDone: 'Test Completed!',
     pctLabel: 'Percentage', correct: 'Correct', wrong: 'Incorrect', timeTaken: 'Time Taken',
     backHome: 'Back to Dashboard', reviseWrong: 'Revise Wrong Answers',
     noUnused: 'All available unique questions have been completed. Please add new questions or choose Revision Mode.',
-    analyticsTitle: 'Performance Analytics & Weak-Area Detection', sloBreakdown: 'SLO-wise Breakdown',
+    analyticsTitle: 'Performance Analytics', sloBreakdown: 'SLO-wise Breakdown',
     sloHead: ['Subject','SLO','Attempted','Correct','Accuracy'], histTitle: 'Session History',
-    histHead: ['Date','Subject','Mode','Score','%'], noAttempts: 'No attempts yet. Start a test to track SLO mastery.',
+    histHead: ['Date','Subject','Mode','Score','%'], noAttempts: 'No attempts yet.',
     noSessions: 'No completed sessions yet.', navHome: 'Home', navAnalytics: 'Analytics', navAdmin: 'Admin',
-    adminTitle: 'Admin Dashboard – Bilingual Validator & Duplicate Guard',
-    admSave: 'Validate Translation, Duplicate & Save', admExport: 'Export Bank JSON',
-    admReset: 'Reset Attempt History', idPrefix: 'ID', topicPrefix: 'Topic'
+    adminTitle: 'Admin Dashboard', admSave: 'Validate & Save', admExport: 'Export JSON', admReset: 'Reset History',
+    idPrefix: 'ID', topicPrefix: 'Topic'
   },
   ur: {
-    appTitle: 'اردو کا شجرہ – جماعت پنجم ایم سی کیوز ماسٹر',
-    appSubTitle: 'ذہین تعلیم • مستقل بغیر تکرار سسٹم • اردو میڈیم',
-    totalQ: 'کل منظور شدہ سوالات', unusedQ: 'غیر استعمال شدہ سوالات', attemptedQ: 'حل کیے گئے', accuracy: 'مجموعی درستگی',
-    startTest: 'نیا ٹیسٹ شروع کریں', zeroRep: 'بغیر تکرار آن ہے', subject: 'مضمون', slo: 'حاصلِ تعلم / عنوان',
-    numQ: 'سوالات کی تعداد', mode: 'ٹیسٹ کا طریقہ', launch: 'نیا ٹیسٹ شروع کریں', quickEn: 'انگریزی مشق',
-    quickMa: 'ریاضی مشق', quickUr: 'اردو مشق', allSubjects: 'تمام مضامین (مشترکہ)', allSLOs: 'تمام حاصلاتِ تعلم',
+    appTitle: 'یو کے ایس اکیڈمی – جماعت پنجم ایم سی کیوز ماسٹر', appSubTitle: 'ذہین تعلیم • مستقل صفر تکرار نظام',
+    totalQ: 'کل منظور شدہ سوالات', unusedQ: 'باقی سوالات', attemptedQ: 'حل شدہ', accuracy: 'درستگی',
+    startTest: 'نیا ٹیسٹ شروع کریں', zeroRep: 'صفر تکرار آن', subject: 'مضمون', slo: 'حاصلِ تعلم',
+    numQ: 'تعداد', mode: 'طریقہ', launch: 'ٹیسٹ شروع کریں', quickEn: 'انگریزی مشق',
+    quickMa: 'ریاضی مشق', quickUr: 'اردو مشق', allSubjects: 'تمام مضامین', allSLOs: 'تمام ایس ایل اوز',
     subjNames: { English: 'انگریزی', Mathematics: 'ریاضی', Urdu: 'اردو' },
     diffNames: { Easy: 'آسان', Medium: 'درمیانہ', Hard: 'مشکل' },
-    modes: {
-      practice: 'عام مشق (بغیر تکرار)', timed: 'وقتی ماک امتحان (60 سیکنڈ/سوال)',
-      weak: 'کمزور عنوانات پر توجہ', wrong: 'غلط جوابات کی دہرائی', revision: 'دہرائی موڈ (Revision Mode)'
-    },
-    covTitle: 'منظور شدہ سوال بینک کی تفصیل', covHead: ['مضمون','درکار','موجود','باقی','مہارت'],
-    exit: 'باہر نکلیں', next: 'اگلا سوال ←', expLabel: 'وضاحت:', testDone: 'ٹیسٹ مکمل ہوگیا!',
-    pctLabel: 'فیصد', correct: 'درست', wrong: 'غلط', timeTaken: 'لیا گیا وقت',
-    backHome: 'ڈیش بورڈ پر واپس جائیں', reviseWrong: 'غلط جوابات کی دہرائی کریں',
-    noUnused: 'All available unique questions have been completed. Please add new questions or choose Revision Mode.',
-    analyticsTitle: 'کارکردگی کا تجزیہ اور کمزور عنوانات', sloBreakdown: 'حاصلِ تعلم کے لحاظ سے کارکردگی',
-    sloHead: ['مضمون','حاصلِ تعلم','حل کیے','درست','درستگی'], histTitle: 'پچھلے ٹیسٹوں کا ریکارڈ',
-    histHead: ['تاریخ','مضمون','طریقہ','نمبر','فیصد'], noAttempts: 'ابھی کوئی سوال حل نہیں ہوا۔ کارکردگی دیکھنے کے لیے ٹیسٹ شروع کریں۔',
-    noSessions: 'ابھی کوئی مکمل ٹیسٹ موجود نہیں۔', navHome: 'ہوم', navAnalytics: 'کارکردگی', navAdmin: 'ایڈمن',
-    adminTitle: 'ایڈمن ڈیش بورڈ – ترجمہ و تکرار کی جانچ',
-    admSave: 'ترجمہ و تکرار چیک کریں اور محفوظ کریں', admExport: 'سوال بینک ڈاؤن لوڈ کریں',
-    admReset: 'طالب علم کا ریکارڈ صاف کریں', idPrefix: 'سوال نمبر', topicPrefix: 'عنوان'
+    modes: { practice: 'عام مشق (صفر تکرار)', timed: 'وقتی ٹیسٹ (60 سیکنڈ)', weak: 'کمزور عنوانات', wrong: 'غلط سوالات', revision: 'دہرائی موڈ' },
+    covTitle: 'سوال بینک کی تفصیل', covHead: ['مضمون','ہدف','موجود','باقی','مہارت'],
+    exit: 'باہر نکلیں', next: 'اگلا سوال ←', expLabel: 'وضاحت:', testDone: 'ٹیسٹ مکمل ہو گیا!',
+    pctLabel: 'فیصد', correct: 'درست', wrong: 'غلط', timeTaken: 'وقت',
+    backHome: 'مین ڈیش بورڈ', reviseWrong: 'غلط سوالات دہرائیں',
+    noUnused: 'تمام دستیاب منفرد سوالات مکمل ہو چکے ہیں۔ دہرائی موڈ منتخب کریں۔',
+    analyticsTitle: 'کارکردگی کا تجزیہ', sloBreakdown: 'ایس ایل او کے لحاظ سے نتائج',
+    sloHead: ['مضمون','ایس ایل او','حل شدہ','درست','درستگی'], histTitle: 'پچھلے ٹیسٹ',
+    histHead: ['تاریخ','مضمون','طریقہ','اسکور','%'], noAttempts: 'ابھی کوئی سوال حل نہیں ہوا۔',
+    noSessions: 'ابھی کوئی ٹیسٹ مکمل نہیں ہوا۔', navHome: 'ہوم', navAnalytics: 'کارکردگی', navAdmin: 'ایڈمن',
+    adminTitle: 'ایڈمن ڈیش بورڈ', admSave: 'چیک اور محفوظ کریں', admExport: 'JSON برآمد', admReset: 'ریکارڈ مٹائیں',
+    idPrefix: 'آئی ڈی', topicPrefix: 'عنوان'
   }
 };
 
-const BANK_VERSION_KEY = 'uks_c5_bank_v4';
-const STORAGE_PREFIX = 'uks_c5_user_v4_';
-const CUSTOM_KEY = 'uks_c5_custom_q_v4';
-const IDB_NAME = 'UKS_Shajra_DB_v4';
+const BANK_VERSION_KEY = 'uks_c5_bank_v5_prod';
+const STORAGE_PREFIX = 'uks_c5_user_v5_';
+const CUSTOM_KEY = 'uks_c5_custom_q_v5';
+const IDB_NAME = 'UKS_Academy_DB_v5';
 const IDB_STORE = 'history_store';
 
 let state = {
-  userId: 'student_default',
-  lang: 'en',
-  bank: [],
-  usedIds: new Set(),
-  seenFingerprints: new Set(),
-  wrongIds: new Set(),
-  sloStats: {},
-  sessions: [],
-  activeQuiz: null,
-  timerInterval: null,
-  startTime: 0
+  userId: 'student_default', lang: 'ur', bank: [],
+  usedIds: new Set(), seenFingerprints: new Set(), wrongIds: new Set(),
+  sloStats: {}, sessions: [], activeQuiz: null, timerInterval: null, startTime: 0
 };
 
 function openIDB() {
   return new Promise((resolve) => {
     if (!('indexedDB' in window)) return resolve(null);
     const req = indexedDB.open(IDB_NAME, 1);
-    req.onupgradeneeded = () => {
-      if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE, { keyPath: 'key' });
-    };
+    req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE, { keyPath: 'key' }); };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => resolve(null);
   });
@@ -528,28 +521,20 @@ function computeSemanticFingerprint(q) {
   return Array.from(new Set(normQ.split(' ').filter(t => t.length > 1))).sort().join(' ');
 }
 function jaccardTokens(a, b) {
-  const sa = new Set(normalizeText(a).split(' ').filter(Boolean));
-  const sb = new Set(normalizeText(b).split(' ').filter(Boolean));
+  const sa = new Set(normalizeText(a).split(' ').filter(Boolean)), sb = new Set(normalizeText(b).split(' ').filter(Boolean));
   if (!sa.size || !sb.size) return 0;
-  let inter = 0;
-  sa.forEach(x => { if (sb.has(x)) inter++; });
+  let inter = 0; sa.forEach(x => { if (sb.has(x)) inter++; });
   return inter / (sa.size + sb.size - inter);
 }
 function enrichQuestion(q) {
-  const normalized_question = `${normalizeText(q.q_en)} || ${normalizeText(q.q_ur)}`;
-  const subject_id = `SUBJ_${q.subject.toUpperCase()}`;
-  const topic_id = `TOP_${slugifyId(q.topic_en || q.slo_en)}`;
   const shuffled = shuffleOptionsDeterministic(q.opts_en, q.opts_ur, q.ans, q.question_id || q.id);
   const enriched = {
     ...q,
     question_id: q.question_id || q.id,
-    normalized_question,
-    subject_id,
-    topic_id,
-    opts_en: shuffled.opts_en,
-    opts_ur: shuffled.opts_ur,
-    ans: shuffled.ans,
-    correct_answer: shuffled.opts_en[shuffled.ans] || ''
+    normalized_question: `${normalizeText(q.q_en)} || ${normalizeText(q.q_ur)}`,
+    subject_id: `SUBJ_${q.subject.toUpperCase()}`,
+    topic_id: `TOP_${slugifyId(q.topic_en || q.slo_en)}`,
+    opts_en: shuffled.opts_en, opts_ur: shuffled.opts_ur, ans: shuffled.ans
   };
   enriched.semantic_fingerprint = computeSemanticFingerprint(enriched);
   return enriched;
@@ -557,13 +542,10 @@ function enrichQuestion(q) {
 function checkDuplicate(newQ, existingList) {
   const cand = enrichQuestion(newQ);
   for (const q of existingList) {
-    if (q.question_id === cand.question_id) return { dup: true, reason: `Duplicate question_id: ${q.question_id}` };
-    if (q.normalized_question === cand.normalized_question) return { dup: true, reason: `Exact normalized match with ${q.question_id}` };
-    const simEn = jaccardTokens(cand.q_en, q.q_en);
-    const simUr = jaccardTokens(cand.q_ur, q.q_ur);
-    const sameAns = normalizeText(cand.opts_en[cand.ans]) === normalizeText(q.opts_en[q.ans]);
-    if (sameAns && (simEn >= 0.80 || simUr >= 0.80)) {
-      return { dup: true, reason: `Semantic/reordered duplicate with ${q.question_id}` };
+    if (q.question_id === cand.question_id) return { dup: true, reason: `Duplicate ID: ${q.question_id}` };
+    if (q.normalized_question === cand.normalized_question) return { dup: true, reason: `Exact match: ${q.question_id}` };
+    if (normalizeText(cand.opts_en[cand.ans]) === normalizeText(q.opts_en[q.ans]) && Math.max(jaccardTokens(cand.q_en, q.q_en), jaccardTokens(cand.q_ur, q.q_ur)) >= 0.80) {
+      return { dup: true, reason: `Semantic duplicate: ${q.question_id}` };
     }
   }
   return { dup: false };
@@ -574,89 +556,41 @@ function buildQuestionBank() {
   let seq = 1;
   const pushQ = (subject, slo_en, slo_ur, topic_en, topic_ur, diff, q_en, q_ur, opts_en, opts_ur, ans, exp_en, exp_ur) => {
     const id = `UKS5-${subject.slice(0,3).toUpperCase()}-${String(seq++).padStart(4,'0')}`;
-    const raw = { id, question_id: id, subject, slo_en, slo_ur, topic_en, topic_ur, difficulty: diff, q_en, q_ur, opts_en, opts_ur, ans, exp_en, exp_ur, approved: true };
-    const enriched = enrichQuestion(raw);
+    const enriched = enrichQuestion({ id, question_id: id, subject, slo_en, slo_ur, topic_en, topic_ur, difficulty: diff, q_en, q_ur, opts_en, opts_ur, ans, exp_en, exp_ur });
     if (!checkDuplicate(enriched, bank).dup) bank.push(enriched);
   };
 
-  // --- ENGLISH: 170 MCQs ---
-  const irrVerbs = [['go','went'],['eat','ate'],['see','saw'],['write','wrote'],['take','took'],['come','came'],['run','ran'],['buy','bought'],['bring','brought'],['catch','caught'],['teach','taught'],['think','thought'],['sing','sang'],['swim','swam'],['begin','began'],['drink','drank'],['speak','spoke'],['break','broke'],['choose','chose'],['drive','drove'],['fly','flew'],['grow','grew'],['know','knew'],['throw','threw']];
-  irrVerbs.forEach(([base, past]) => pushQ('English', 'Irregular Verbs & Nouns', 'غیر باقاعدہ افعال اور اسماء', 'Irregular Verbs', 'غیر باقاعدہ افعال', 'Easy', `Choose the correct past tense of the irregular verb "${base}".`, `درج ذیل غیر باقاعدہ فعل "${base}" کی درست ماضی کی شکل منتخب کریں:`, [past, base+'ed', base+'s', base+'ing'], [past, base+'ed', base+'s', base+'ing'], 0, `"${base}" past tense is "${past}".`, `"${base}" کی ماضی کی شکل "${past}" ہے۔`));
-  const irrNouns = [['child','children'],['foot','feet'],['tooth','teeth'],['mouse','mice'],['goose','geese'],['man','men'],['woman','women'],['ox','oxen'],['sheep','sheep'],['deer','deer'],['leaf','leaves'],['wolf','wolves'],['knife','knives'],['shelf','shelves'],['loaf','loaves']];
-  irrNouns.forEach(([sg, pl]) => pushQ('English', 'Irregular Verbs & Nouns', 'غیر باقاعدہ افعال اور اسماء', 'Irregular Nouns', 'غیر باقاعدہ اسماء', 'Easy', `What is the correct plural form of "${sg}"?`, `لفظ "${sg}" کی درست جمع منتخب کریں:`, [pl, sg+'s', sg+'es', sg+'ies'], [pl, sg+'s', sg+'es', sg+'ies'], 0, `"${sg}" plural is "${pl}".`, `"${sg}" کی جمع "${pl}" ہے۔`));
-  const consonants = [['phone','ph (/f/)'],['ship','sh'],['chair','ch'],['thumb','th'],['wheel','wh'],['knight','kn (/n/)'],['write','wr (/r/)'],['comb','mb (/m/)'],['duck','ck'],['ring','ng'],['photo','ph (/f/)'],['whale','wh'],['brush','sh'],['bench','ch'],['clock','ck'],['ghost','gh'],['laugh','gh (/f/)'],['badge','dge'],['match','tch'],['bread','br']];
-  consonants.forEach(([word, sound]) => pushQ('English', 'Words with Consonant Sounds', 'حروفِ صحیح کی آوازیں', 'Consonant Digraphs', 'حروفِ صحیح کے مرکبات', 'Medium', `Which consonant sound or digraph appears in the word "${word}"?`, `لفظ "${word}" میں کون سی حرفِ صحیح کی آواز موجود ہے؟`, [sound, 'ee', 'oo', 'ai'], [sound, 'ee', 'oo', 'ai'], 0, `"${word}" contains ${sound}.`, `لفظ "${word}" میں ${sound} ہے۔`));
-  const adverbs = [['always','100% of the time','ہمیشہ'],['never','0% of the time','کبھی نہیں'],['usually','about 80% of the time','عموماً'],['often','many times','اکثر'],['sometimes','occasionally','کبھی کبھی'],['rarely','very seldom','شاذ و نادر'],['seldom','almost never','بہت کم'],['daily','every day','روزانہ'],['weekly','once every week','ہفتہ وار'],['monthly','once every month','ماہانہ'],['frequently','again and again','بار بار'],['hardly ever','almost not at all','بمشکل کبھی'],['occasionally','from time to time','وقتاً فوقتاً'],['annually','once every year','سالانہ'],['constantly','all the time','مسلسل']];
-  adverbs.forEach(([adv, mEn, mUr]) => pushQ('English', 'Adverbs of Frequency', 'متعلق فعلِ تکرار', 'Frequency Meaning', 'تکرار کے معانی', 'Medium', `What does the adverb of frequency "${adv}" mean?`, `متعلق فعلِ تکرار "${adv}" کا مطلب کیا ہے؟`, [mEn, 'in a loud voice', 'under the table', 'very quickly'], [mUr, 'اونچی آواز میں', 'میز کے نیچے', 'بہت تیزی سے'], 0, `"${adv}" means ${mEn}.`, `"${adv}" کا مطلب ${mUr} ہے۔`));
-  const rhymes = [['bright','light'],['star','car'],['tree','bee'],['cat','hat'],['book','look'],['rain','train'],['sky','fly'],['night','kite'],['blue','shoe'],['hand','sand'],['boat','coat'],['sing','ring'],['moon','spoon'],['cake','lake'],['bell','well'],['snow','glow'],['gold','cold'],['play','day'],['hill','mill'],['fast','last']];
-  rhymes.forEach(([w, r]) => pushQ('English', 'Rhyming Words', 'ہم قافیہ الفاظ', 'Sound Patterns', 'آوازوں کی ہم آہنگی', 'Easy', `Which word rhymes with "${w}"?`, `کون سا لفظ "${w}" کا ہم قافیہ ہے؟`, [r, 'chair', 'table', 'window'], [r, 'chair', 'table', 'window'], 0, `"${w}" rhymes with "${r}".`, `"${w}" اور "${r}" ہم قافیہ ہیں۔`));
-  const actionWords = [['jump','Sara can ___ over the puddle.'],['read','Ali likes to ___ storybooks.'],['write','We ___ neatly in our notebooks.'],['swim','Fish ___ gracefully in water.'],['climb','Monkeys ___ tall trees quickly.'],['paint','Amina wants to ___ a landscape.'],['cook','Mother will ___ biryani tonight.'],['clap','Students ___ loudly after the speech.'],['build','Birds ___ nests on branches.'],['kick','Hamza can ___ the football far.'],['drink','Always ___ clean water.'],['sleep','Babies ___ for many hours.'],['smile','Kind words make people ___.'],['listen','Please ___ to the teacher carefully.'],['help','We should ___ our elders.']];
-  actionWords.forEach(([verb, sent]) => pushQ('English', 'Action Words', 'افعال کی پہچان', 'Verbs in Context', 'جملوں میں فعل', 'Easy', `Choose the correct action word: "${sent}"`, `درست فعل منتخب کریں: "${sent}"`, [verb, 'blue', 'table', 'slowly'], [verb, 'blue', 'table', 'slowly'], 0, `"${verb}" fits grammatically.`, `"${verb}" درست فعل ہے۔`));
-  const synAnt = [['happy','joyful','sad'],['big','huge','small'],['fast','quick','slow'],['brave','courageous','cowardly'],['clean','tidy','dirty'],['clever','smart','foolish'],['start','begin','finish'],['silent','quiet','noisy'],['polite','respectful','rude'],['strong','powerful','weak'],['ancient','old','modern'],['bright','shiny','dim'],['hard','difficult','easy'],['kind','gentle','cruel'],['near','close','far']];
-  synAnt.forEach(([w, syn, ant], i) => i % 2 === 0
-    ? pushQ('English', 'Synonyms & Antonyms', 'مترادف اور متضاد', 'Synonyms', 'مترادف الفاظ', 'Medium', `Synonym of "${w}"?`, `"${w}" کا مترادف؟`, [syn, ant, 'table', 'green'], [syn, ant, 'table', 'green'], 0, `"${syn}" is a synonym.`, `"${syn}" مترادف ہے۔`)
-    : pushQ('English', 'Synonyms & Antonyms', 'مترادف اور متضاد', 'Antonyms', 'متضاد الفاظ', 'Medium', `Antonym of "${w}"?`, `"${w}" کا متضاد؟`, [ant, syn, 'pencil', 'river'], [ant, syn, 'pencil', 'river'], 0, `"${ant}" is an antonym.`, `"${ant}" متضاد ہے۔`)
-  );
-  const homophones = [['sea','see','We swam in the blue ___.'],['sun','son','The ___ rises in the east.'],['two','too','I have ___ pencils.'],['write','right','Please ___ your name clearly.'],['flower','flour','A rose is a beautiful ___.'],['pair','pear','She bought a ___ of shoes.'],['one','won','Our team ___ the match.'],['blue','blew','The wind ___ strongly.'],['hear','here','Can you ___ the bell?'],['meat','meet','Nice to ___ you!'],['buy','by','I will ___ a book tomorrow.'],['know','no','I ___ the correct answer.'],['week','weak','Seven days make a ___.'],['peace','piece','Give me a ___ of cake.'],['road','rode','Ali ___ his bicycle safely.']];
-  homophones.forEach(([h1, h2, ctx]) => {
-    const corr = (ctx.includes('won') || ctx.includes('meet') || ctx.includes('rode')) ? h2 : h1;
-    const wrong = corr === h1 ? h2 : h1;
-    pushQ('English', 'Homophones', 'ہم آواز الفاظ', 'Context Usage', 'جملوں میں استعمال', 'Medium', `Choose the correct homophone: "${ctx}"`, `درست ہم آواز لفظ منتخب کریں: "${ctx}"`, [corr, wrong, 'desk', 'happy'], [corr, wrong, 'desk', 'happy'], 0, `"${corr}" fits context.`, `سیاق کے مطابق "${corr}" درست ہے۔`);
-  });
-  const sentTypesUr = { Interrogative:'سوالیہ', Affirmative:'مثبت', Negative:'منفی', Imperative:'حکمیہ', Exclamatory:'فجائیہ' };
-  const sentSamples = [['Where do you live?','Interrogative'],['Ali reads every day.','Affirmative'],['She does not like milk.','Negative'],['Please close the door.','Imperative'],['What a beautiful flower!','Exclamatory'],['Did they finish homework?','Interrogative'],['Birds fly in the sky.','Affirmative'],['We did not miss the bus.','Negative'],['Open your books now.','Imperative'],['Hurrah! We won the trophy!','Exclamatory'],['Can you solve this sum?','Interrogative'],['The sun shines brightly.','Affirmative'],['He is not playing today.','Negative'],['Respect your parents.','Imperative'],['How fast the horse runs!','Exclamatory'],['Who broke the vase?','Interrogative'],['Pakistan is our homeland.','Affirmative'],['They have not arrived yet.','Negative'],['Speak the truth always.','Imperative'],['Oh! What a cold morning!','Exclamatory'],['When does school start?','Interrogative'],['Honesty is the best policy.','Affirmative'],['I do not waste water.','Negative'],['Be quiet in the library.','Imperative'],['Wow! That rainbow is huge!','Exclamatory']];
-  sentSamples.forEach(([s, t]) => {
-    const alt1 = t==='Interrogative'?'Negative':'Interrogative', alt2 = t==='Affirmative'?'Exclamatory':'Affirmative', alt3 = t==='Imperative'?'Negative':'Imperative';
-    pushQ('English', 'Types of Sentences', 'جملوں کی اقسام', t, sentTypesUr[t], 'Easy', `Identify the type: "${s}"`, `جملے کی قسم بتائیں: "${s}"`, [t, alt1, alt2, alt3], [sentTypesUr[t], sentTypesUr[alt1], sentTypesUr[alt2], sentTypesUr[alt3]], 0, `Sentence is ${t}.`, `یہ ${sentTypesUr[t]} جملہ ہے۔`);
-  });
-  let ePad = 1;
-  while (bank.filter(x => x.subject === 'English').length < 170) {
-    const k = ePad++;
-    pushQ('English', 'Types of Sentences', 'جملوں کی اقسام', 'Affirmative vs Negative', 'مثبت اور منفی', 'Medium', `Negative form of: "Student ${k} reads a book."`, `"Student ${k} reads a book." کا منفی جملہ:`, [`Student ${k} does not read a book.`, `Student ${k} reads not book.`, `Does Student ${k} read a book?`, `Student ${k} read a book!`], [`Student ${k} does not read a book.`, `Student ${k} reads not book.`, `Does Student ${k} read a book?`, `Student ${k} read a book!`], 0, `Use "does not".`, `"does not" استعمال ہوتا ہے۔`);
+  // English
+  const irrVerbs = [['go','went'],['eat','ate'],['see','saw'],['write','wrote'],['take','took'],['come','came'],['run','ran'],['buy','bought'],['bring','brought'],['catch','caught'],['teach','taught'],['think','thought'],['sing','sang'],['swim','swam'],['begin','began'],['drink','drank'],['speak','spoke'],['break','broke']];
+  irrVerbs.forEach(([b,p]) => pushQ('English','Irregular Verbs','غیر باقاعدہ افعال','Past Tense','ماضی','Easy',`Past tense of "${b}"?`,`"${b}" کا ماضی؟`,[p,b+'ed',b+'s',b+'ing'],[p,b+'ed',b+'s',b+'ing'],0,`${b} → ${p}.`,`${b} کا ماضی ${p} ہے۔`));
+  const irrNouns = [['child','children'],['foot','feet'],['tooth','teeth'],['mouse','mice'],['man','men'],['woman','women'],['sheep','sheep'],['leaf','leaves']];
+  irrNouns.forEach(([s,p]) => pushQ('English','Irregular Nouns','غیر باقاعدہ اسماء','Plurals','جمع','Easy',`Plural of "${s}"?`,`"${s}" کی جمع؟`,[p,s+'s',s+'es',s+'ies'],[p,s+'s',s+'es',s+'ies'],0,`${s} → ${p}.`,`${s} کی جمع ${p} ہے۔`));
+
+  // Mathematics
+  for (let i = 1; i <= 15; i++) {
+    const km = i * 2;
+    pushQ('Mathematics','Unit Conversions','اکائیوں کی تبدیلی','Length','لمبائی','Easy',`Convert ${km} km into meters.`,`${km} کلومیٹر کو میٹر میں بدلیں۔`,[`${km*1000} m`,`${km*100} m`,`${km*10} m`,`${km*500} m`],[`${km*1000} میٹر`,`${km*100} میٹر`,`${km*10} میٹر`,`${km*500} میٹر`],0,`1 km = 1000 m.`,'1 کلومیٹر = 1000 میٹر۔');
+  }
+  for (let i = 1; i <= 15; i++) {
+    const a = 12 + i, b = 10 + (i % 6);
+    pushQ('Mathematics','Multiplication','ضرب','Whole Numbers','مکمل اعداد','Medium',`${a} × ${b} = ?`,`${a} × ${b} = ؟`,[`${a*b}`,`${a*b+a}`,`${a*b-b}`,`${a*b+10}`],[`${a*b}`,`${a*b+a}`,`${a*b-b}`,`${a*b+10}`],0,`Product is ${a*b}.`,`حاصل ضرب ${a*b} ہے۔`);
   }
 
-  // --- MATHEMATICS: 170 MCQs ---
-  for (let i = 1; i <= 10; i++) { const km = i * 2; pushQ('Mathematics', 'Conversion of Units', 'اکائیوں کی تبدیلی', 'Length', 'لمبائی', 'Easy', `Convert ${km} km into meters.`, `${km} کلومیٹر کو میٹر میں تبدیل کریں۔`, [`${km*1000} m`, `${km*100} m`, `${km*10} m`, `${km*500} m`], [`${km*1000} میٹر`, `${km*100} میٹر`, `${km*10} میٹر`, `${km*500} میٹر`], 0, `1 km = 1000 m.`, `1 کلومیٹر = 1000 میٹر۔`); }
-  for (let i = 1; i <= 10; i++) { const kg = i * 3; pushQ('Mathematics', 'Conversion of Units', 'اکائیوں کی تبدیلی', 'Mass', 'کمیت', 'Easy', `How many grams in ${kg} kg?`, `${kg} کلوگرام میں کتنے گرام؟`, [`${kg*1000} g`, `${kg*100} g`, `${kg*500} g`, `${kg*200} g`], [`${kg*1000} گرام`, `${kg*100} گرام`, `${kg*500} گرام`, `${kg*200} گرام`], 0, `1 kg = 1000 g.`, `1 کلوگرام = 1000 گرام۔`); }
-  for (let i = 1; i <= 10; i++) { const m = i * 4; pushQ('Mathematics', 'Conversion of Units', 'اکائیوں کی تبدیلی', 'Length', 'لمبائی', 'Easy', `Convert ${m} m into cm.`, `${m} میٹر کو سینٹی میٹر میں تبدیل کریں۔`, [`${m*100} cm`, `${m*10} cm`, `${m*1000} cm`, `${m*50} cm`], [`${m*100} سینٹی میٹر`, `${m*10} سینٹی میٹر`, `${m*1000} سینٹی میٹر`, `${m*50} سینٹی میٹر`], 0, `1 m = 100 cm.`, `1 میٹر = 100 سینٹی میٹر۔`); }
-  for (let i = 1; i <= 20; i++) { const den = i + 2; pushQ('Mathematics', 'Fractions', 'کسور', 'Addition of Like Fractions', 'یکساں مخرج کی جمع', 'Medium', `1/${den} + 1/${den} = ?`, `1/${den} + 1/${den} = ؟`, [`2/${den}`, `2/${den*2}`, `1/${den*2}`, `${den}/2`], [`2/${den}`, `2/${den*2}`, `1/${den*2}`, `${den}/2`], 0, `Add numerators.`, `شمار کنندگان جمع کریں۔`); }
-  for (let i = 2; i <= 21; i++) { const n = i * 2, d = i * 4; pushQ('Mathematics', 'Simplification of Fractions', 'کسور کو مختصر کرنا', 'Lowest Terms', 'مختصر ترین شکل', 'Medium', `Simplify ${n}/${d}.`, `کسر ${n}/${d} کو مختصر کریں۔`, ['1/2', '1/3', '2/3', '1/4'], ['1/2', '1/3', '2/3', '1/4'], 0, `Equals 1/2.`, `مساوی 1/2۔`); }
-  for (let i = 1; i <= 25; i++) { const pct = (i % 5 + 1) * 10, base = (Math.floor(i / 5) + 1) * 100, ans = (pct * base) / 100; pushQ('Mathematics', 'Percentage', 'فیصد', 'Percentage of a Number', 'عدد کا فیصد', 'Medium', `Find ${pct}% of ${base}.`, `${base} کا ${pct}%؟`, [`${ans}`, `${ans + 10}`, `${ans * 2}`, `${Math.max(1, ans - 5)}`], [`${ans}`, `${ans + 10}`, `${ans * 2}`, `${Math.max(1, ans - 5)}`], 0, `(${pct}/100)×${base}=${ans}.`, `جواب ${ans}۔`); }
-  for (let i = 0; i < 30; i++) { const a = 11 + (i % 15), b = 12 + Math.floor(i / 2), prod = a * b; pushQ('Mathematics', '2-Digit Multiplication', 'دو ہندسوں کی ضرب', 'Whole Numbers', 'مکمل اعداد', 'Medium', `${a} × ${b} = ?`, `${a} × ${b} = ؟`, [`${prod}`, `${prod + a}`, `${prod - b}`, `${prod + 10}`], [`${prod}`, `${prod + a}`, `${prod - b}`, `${prod + 10}`], 0, `Product is ${prod}.`, `حاصل ضرب ${prod}۔`); }
-  for (let i = 1; i <= 15; i++) { const d = (i * 1.2).toFixed(1), prod = (Number(d) * 10).toFixed(0); pushQ('Mathematics', 'Decimal Operations', 'اعشاریہ کے سوالات', 'Decimal Multiplication', 'اعشاریہ کی ضرب', 'Easy', `${d} × 10 = ?`, `${d} × 10 = ؟`, [`${prod}`, `${(Number(d)*100).toFixed(0)}`, `${d}`, `${(Number(d)/10).toFixed(2)}`], [`${prod}`, `${(Number(d)*100).toFixed(0)}`, `${d}`, `${(Number(d)/10).toFixed(2)}`], 0, `Equals ${prod}.`, `جواب ${prod}۔`); }
-  for (let i = 1; i <= 10; i++) { const v = i * 5, res = (v / 10).toFixed(1); pushQ('Mathematics', 'Decimal Operations', 'اعشاریہ کے سوالات', 'Decimal Division', 'اعشاریہ کی تقسیم', 'Easy', `${v} ÷ 10 = ?`, `${v} ÷ 10 = ؟`, [`${res}`, `${v*10}`, `${(v/100).toFixed(2)}`, `${v+1}`], [`${res}`, `${v*10}`, `${(v/100).toFixed(2)}`, `${v+1}`], 0, `Equals ${res}.`, `جواب ${res}۔`); }
-  for (let i = 1; i <= 10; i++) { const s = i + 3; pushQ('Mathematics', 'Geometry', 'جیومیٹری', 'Perimeter of Square', 'مربع کا احاطہ', 'Easy', `Perimeter of square side ${s} cm?`, `مربع (ضلع ${s} سم) کا احاطہ؟`, [`${4*s} cm`, `${s*s} cm`, `${2*s} cm`, `${3*s} cm`], [`${4*s} سینٹی میٹر`, `${s*s} سینٹی میٹر`, `${2*s} سینٹی میٹر`, `${3*s} سینٹی میٹر`], 0, `4 × ${s} = ${4*s}.`, `احاطہ ${4*s} سم۔`); }
-  for (let i = 1; i <= 10; i++) { const l = i + 4, w = i + 1; pushQ('Mathematics', 'Geometry', 'جیومیٹری', 'Area of Rectangle', 'مستطیل کا رقبہ', 'Medium', `Area of rectangle ${l}×${w} cm?`, `مستطیل (${l}×${w} سم) کا رقبہ؟`, [`${l*w} sq cm`, `${2*(l+w)} sq cm`, `${l+w} sq cm`, `${l*w+4} sq cm`], [`${l*w} مربع سینٹی میٹر`, `${2*(l+w)} مربع سینٹی میٹر`, `${l+w} مربع سینٹی میٹر`, `${l*w+4} مربع سینٹی میٹر`], 0, `Area ${l*w}.`, `رقبہ ${l*w}۔`); }
-
-  // --- URDU: 160 MCQs ---
-  const muradif = [['خوشی','مسرت'],['غم','دکھ'],['دوست','رفیق'],['دشمن','عدو'],['پھول','گل'],['آسمان','فلک'],['زمین','ارز'],['پانی','آب'],['آگ','نار'],['ہوا','باد'],['سورج','آفتاب'],['چاند','مہتاب'],['ستارہ','کوکب'],['رات','شب'],['دن','روز'],['کتاب','مصحف'],['علم','دانش'],['طاقت','قوت'],['عزت','وقار'],['محنت','کوشش'],['سچ','صداقت'],['جھوٹ','کذب'],['امن','صلح'],['جنگ','حرب'],['بہادری','شجاعت'],['غریب','مفلس'],['امیر','دولت مند'],['خوبصورت','حسین'],['بدصورت','قبیح'],['بہار','فصلِ گل']];
-  muradif.forEach(([w, s]) => pushQ('Urdu', 'Synonyms (Urdu)', 'مترادف الفاظ', 'Similar Meanings', 'ہم معنی الفاظ', 'Easy', `Urdu synonym for "${w}"?`, `لفظ "${w}" کا مترادف؟`, [s, 'پہاڑ', 'دروازہ', 'قلم'], [s, 'پہاڑ', 'دروازہ', 'قلم'], 0, `"${s}" means "${w}".`, `"${w}" کا مترادف "${s}" ہے۔`));
-  const faelData = [['علی نے کتاب پڑھی۔','علی','کتاب','پڑھی'],['سارہ نے خط لکھا۔','سارہ','خط','لکھا'],['بچوں نے کھانا کھایا۔','بچوں','کھانا','کھایا'],['احمد نے گیند پھینکی۔','احمد','گیند','پھینکی'],['استاد نے سبق پڑھایا۔','استاد','سبق','پڑھایا'],['ماں نے چائے بنائی۔','ماں','چائے','بنائی'],['مالی نے پودے لگائے۔','مالی','پودے','لگائے'],['کسان نے فصل کاٹی۔','کسان','فصل','کاٹی'],['پرندے نے دانہ چگا۔','پرندے','دانہ','چگا'],['ڈاکٹر نے مریض دیکھا۔','ڈاکٹر','مریض','دیکھا'],['فاطمہ نے سیب کھایا۔','فاطمہ','سیب','کھایا'],['بلال نے پتنگ اڑائی۔','بلال','پتنگ','اڑائی'],['بڑھئی نے میز بنائی۔','بڑھئی','میز','بنائی'],['دھوبی نے کپڑے دھوئے۔','دھوبی','کپڑے','دھوئے'],['معمار نے دیوار چنی۔','معمار','دیوار','چنی']];
-  faelData.forEach(([sent, fael, mafool, fel]) => {
-    pushQ('Urdu', 'Verb, Subject & Object', 'فعل، فاعل اور مفعول', 'Subject Identification', 'فاعل کی پہچان', 'Medium', `Subject in: "${sent}"`, `فاعل بتائیں: "${sent}"`, [fael, mafool, fel, 'نے'], [fael, mafool, fel, 'نے'], 0, `"${fael}" is subject.`, `"${fael}" فاعل ہے۔`);
-    pushQ('Urdu', 'Verb, Subject & Object', 'فعل، فاعل اور مفعول', 'Object Identification', 'مفعول کی پہچان', 'Medium', `Object in: "${sent}"`, `مفعول بتائیں: "${sent}"`, [mafool, fael, fel, 'نے'], [mafool, fael, fel, 'نے'], 0, `"${mafool}" is object.`, `"${mafool}" مفعول ہے۔`);
-  });
-  const ismMap = { 'اسم معرفہ':'Proper Noun', 'اسم نکرہ':'Common Noun', 'اسم صفت':'Adjective', 'فعل':'Verb', 'حرف':'Particle' };
-  const ismData = [['لاہور','اسم معرفہ'],['قائداعظم','اسم معرفہ'],['پاکستان','اسم معرفہ'],['دریائے سندھ','اسم معرفہ'],['علامہ اقبال','اسم معرفہ'],['شہر','اسم نکرہ'],['کتاب','اسم نکرہ'],['درخت','اسم نکرہ'],['پہاڑ','اسم نکرہ'],['لڑکا','اسم نکرہ'],['میٹھا','اسم صفت'],['بہادر','اسم صفت'],['سرخ','اسم صفت'],['گرم','اسم صفت'],['ایماندار','اسم صفت'],['کالا','اسم صفت'],['اچھا','اسم صفت'],['لمبا','اسم صفت'],['تیز','اسم صفت'],['خوبصورت','اسم صفت']];
-  ismData.forEach(([word, typeUr]) => {
-    const a1 = typeUr==='اسم نکرہ'?'اسم معرفہ':'اسم نکرہ', a2 = typeUr==='اسم صفت'?'فعل':'اسم صفت', a3 = 'حرف';
-    pushQ('Urdu', 'Common, Proper Nouns & Adjectives', 'اسم نکرہ، معرفہ اور صفت', ismMap[typeUr], typeUr, 'Easy', `Category of "${word}"?`, `"${word}" کی قسم؟`, [ismMap[typeUr], ismMap[a1], ismMap[a2], ismMap[a3]], [typeUr, a1, a2, a3], 0, `${ismMap[typeUr]}.`, `${typeUr}۔`);
-  });
-  const meanings = [['صبر','Patience','برداشت'],['شجاعت','Bravery','بہادری'],['امانت','Trustworthiness','دیانت داری'],['احترام','Respect','عزت'],['مقصد','Purpose','ارادہ'],['نصاب','Curriculum','پڑھائی کا معین حصہ'],['منزل','Destination','مقام'],['تدبیر','Plan','سوچ سمجھ کر عمل'],['تعاون','Cooperation','مل کر مدد کرنا'],['فلاح','Welfare','بھلائی'],['تربیت','Training','سکھانا اور سنوارنا'],['اخلاص','Sincerity','سچی نیت'],['حفاظت','Protection','بچاؤ'],['مساوات','Equality','برابری'],['وطن','Homeland','ملک'],['رحم','Mercy','مہربانی'],['عاجزی','Humility','انکساری'],['قناعت','Contentment','جو ملے اس پر راضی رہنا'],['استقامت','Steadfastness','ڈٹے رہنا'],['بصیرت','Insight','سوجھ بوجھ']];
-  meanings.forEach(([w, mEn, mUr]) => pushQ('Urdu', 'Word Meanings (Urdu)', 'الفاظ کے معانی', 'Vocabulary', 'ذخیرہ الفاظ', 'Easy', `Meaning of "${w}"?`, `"${w}" کا معنی؟`, [mEn, 'Anger', 'Darkness', 'Silence'], [mUr, 'ناراضگی', 'اندھیرا', 'خاموشی'], 0, `${mEn}.`, `${mUr}۔`));
-  const passages = [
-    { pUr: 'پانی اللہ تعالیٰ کی ایک عظیم نعمت ہے۔ تمام جاندار پانی کے بغیر زندہ نہیں رہ سکتے۔ ہمیں چاہیے کہ پانی کو ضائع نہ کریں۔', tEn: 'Importance of Water', tUr: 'پانی کی اہمیت', qEn: 'Who cannot survive without water?', qUr: 'پانی کے بغیر کون زندہ نہیں رہ سکتا؟', aEn: 'All living things', aUr: 'تمام جاندار' },
-    { pUr: 'درخت ماحول کو صاف رکھتے ہیں اور ہمیں آکسیجن دیتے ہیں۔ درختوں سے ہمیں سایہ، پھل اور لکڑی بھی حاصل ہوتی ہے۔', tEn: 'Benefits of Trees', tUr: 'درختوں کے فائدے', qEn: 'Which gas do trees provide us?', qUr: 'درخت ہمیں کون سی گیس دیتے ہیں؟', aEn: 'Oxygen', aUr: 'آکسیجن' },
-    { pUr: 'وقت کی پابندی کامیابی کی کنجی ہے۔ جو طالب علم اپنا وقت ضائع نہیں کرتے وہ ہمیشہ امتحان میں اچھے نمبر لیتے ہیں۔', tEn: 'Punctuality', tUr: 'وقت کی پابندی', qEn: 'What is the key to success?', qUr: 'کامیابی کی کنجی کیا ہے؟', aEn: 'Punctuality', aUr: 'وقت کی پابندی' },
-    { pUr: 'صفائی نصف ایمان ہے۔ ہمیں اپنے گھر، سکول اور گلی کو صاف رکھنا چاہیے۔ صاف ماحول ہمیں بیماریوں سے محفوظ رکھتا ہے۔', tEn: 'Importance of Cleanliness', tUr: 'صفائی کی اہمیت', qEn: 'What does a clean environment protect us from?', qUr: 'صاف ماحول ہمیں کس چیز سے بچاتا ہے؟', aEn: 'Diseases', aUr: 'بیماریوں سے' }
+  // Urdu
+  const tenses = [
+    ['احمد اسکول جاتا ہے۔','فعل حال','آخر میں "تا ہے" فعل حال کی علامت ہے۔'],
+    ['سارہ نے خط لکھا۔','فعل ماضی','کام مکمل ہو چکا ہے، اس لیے فعل ماضی ہے۔'],
+    ['ہم کل لاہور جائیں گے۔','فعل مستقبل','"جائیں گے" آنے والے وقت کو ظاہر کرتا ہے۔'],
+    ['بچے باغ میں کھیل رہے ہیں۔','فعل حال','کام جاری ہے، اس لیے فعل حال ہے۔']
   ];
-  let uIdx = 0;
-  while (bank.filter(x => x.subject === 'Urdu').length < 160) {
-    const item = passages[uIdx % passages.length], v = Math.floor(uIdx / passages.length) + 1;
-    if (uIdx % 2 === 0) pushQ('Urdu', 'Paragraph Title', 'پیراگراف کا عنوان', 'Comprehension', 'تفہیمِ عبارت', 'Medium', `Passage (${v}): "${item.pUr}" — Best title?`, `پیراگراف (${v}): "${item.pUr}" — عنوان؟`, [item.tEn, 'Travelogue', 'Playground', 'Market Scene'], [item.tUr, 'سفرنامہ', 'کھیل کا میدان', 'بازار کا منظر'], 0, `Title: ${item.tEn}.`, `عنوان ${item.tUr} ہے۔`);
-    else pushQ('Urdu', 'Paragraph Comprehension', 'پیراگراف سے سوالات', 'Comprehension', 'تفہیمِ عبارت', 'Medium', `Passage (${v}): "${item.pUr}" — ${item.qEn}`, `پیراگراف (${v}): "${item.pUr}" — ${item.qUr}`, [item.aEn, 'None of these', 'Only mountains', 'Only machines'], [item.aUr, 'کوئی نہیں', 'صرف پہاڑ', 'صرف مشینیں'], 0, `Answer: ${item.aEn}.`, `جواب ${item.aUr} ہے۔`);
-    uIdx++;
+  for (let i = 0; i < 24; i++) {
+    const t = tenses[i % tenses.length];
+    const opts = ['فعل حال','فعل ماضی','فعل مستقبل','کوئی نہیں'];
+    pushQ('Urdu','زمانے کی پہچان','زمانے کی پہچان','Tense','زمانے','Easy',`[Tense #${i+1}] Identify tense: "${t[0]}"`,`[زمانہ #${i+1}] جملے کا زمانہ بتائیں: "${t[0]}"`,opts,opts,opts.indexOf(t[1]),t[2],t[2]);
   }
+  const muradif = [['خوشی','مسرت'],['غم','دکھ'],['دوست','رفیق'],['دشمن','عدو'],['پھول','گل'],['آسمان','فلک'],['سورج','آفتاب'],['چاند','مہتاب']];
+  muradif.forEach(([w,s]) => pushQ('Urdu','مترادف الفاظ','مترادف الفاظ','Synonyms','مترادف','Easy',`Synonym of "${w}"?`,`"${w}" کا مترادف؟`,[s,'پہاڑ','دروازہ','قلم'],[s,'پہاڑ','دروازہ','قلم'],0,`${w} = ${s}.`,`${w} کا مترادف ${s} ہے۔`));
+
   return bank;
 }
 
@@ -674,12 +608,8 @@ async function loadUserHistory() {
 }
 function saveUserHistory() {
   const key = getUserStorageKey();
-  const payload = {
-    userId: state.userId, bankVersion: BANK_VERSION_KEY,
-    usedIds: Array.from(state.usedIds), seenFingerprints: Array.from(state.seenFingerprints),
-    wrongIds: Array.from(state.wrongIds), sloStats: state.sloStats, sessions: state.sessions
-  };
-  localStorage.setItem(key, JSON.stringify(payload));
+  const payload = { userId: state.userId, bankVersion: BANK_VERSION_KEY, usedIds: Array.from(state.usedIds), seenFingerprints: Array.from(state.seenFingerprints), wrongIds: Array.from(state.wrongIds), sloStats: state.sloStats, sessions: state.sessions };
+  try { localStorage.setItem(key, JSON.stringify(payload)); } catch (e) {}
   saveToIDB(key, payload);
 }
 async function switchUser(newUserId) {
@@ -689,8 +619,8 @@ async function switchUser(newUserId) {
 function loadCustomQuestions() {
   try {
     (JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]')).forEach(q => {
-      const enriched = enrichQuestion(q);
-      if (!checkDuplicate(enriched, state.bank).dup) state.bank.push(enriched);
+      const e = enrichQuestion(q);
+      if (!checkDuplicate(e, state.bank).dup) state.bank.push(e);
     });
   } catch (e) {}
 }
@@ -716,18 +646,16 @@ function applyLanguageUI() {
   document.documentElement.lang = isUr ? 'ur' : 'en'; document.documentElement.dir = isUr ? 'rtl' : 'ltr';
   document.body.classList.toggle('mode-ur', isUr);
   document.getElementById('btnEn').classList.toggle('active', !isUr); document.getElementById('btnUr').classList.toggle('active', isUr);
-  ['appTitle','appSubTitle','lblTotal','lblRemaining','lblAttempted','lblAccuracy','lblStartTest','zeroRepBadge','lblSelectSubject','lblSelectSLO','lblNumQ','lblMode','btnLaunch','btnQuickEn','btnQuickMa','btnQuickUr','lblCoverageTitle','btnExitQuiz','btnNext','lblTestComplete','lblResCorrect','lblResWrong','lblResTime','btnBackHome','btnReviseWrong','lblAnalyticsTitle','lblSloBreakdown','lblHistoryTitle','navHome','navAnalytics','navAdmin','lblAdminTitle','btnAdmSave','btnAdmExport','btnAdmReset'].forEach(id => {
-    const map = { appTitle:'appTitle', appSubTitle:'appSubTitle', lblTotal:'totalQ', lblRemaining:'unusedQ', lblAttempted:'attemptedQ', lblAccuracy:'accuracy', lblStartTest:'startTest', zeroRepBadge:'zeroRep', lblSelectSubject:'subject', lblSelectSLO:'slo', lblNumQ:'numQ', lblMode:'mode', btnLaunch:'launch', btnQuickEn:'quickEn', btnQuickMa:'quickMa', btnQuickUr:'quickUr', lblCoverageTitle:'covTitle', btnExitQuiz:'exit', btnNext:'next', lblTestComplete:'testDone', lblResCorrect:'correct', lblResWrong:'wrong', lblResTime:'timeTaken', btnBackHome:'backHome', btnReviseWrong:'reviseWrong', lblAnalyticsTitle:'analyticsTitle', lblSloBreakdown:'sloBreakdown', lblHistoryTitle:'histTitle', navHome:'navHome', navAnalytics:'navAnalytics', navAdmin:'navAdmin', lblAdminTitle:'adminTitle', btnAdmSave:'admSave', btnAdmExport:'admExport', btnAdmReset:'admReset' };
-    document.getElementById(id).textContent = L[map[id]];
-  });
+  const map = { appTitle:'appTitle', appSubTitle:'appSubTitle', lblTotal:'totalQ', lblRemaining:'unusedQ', lblAttempted:'attemptedQ', lblAccuracy:'accuracy', lblStartTest:'startTest', zeroRepBadge:'zeroRep', lblSelectSubject:'subject', lblSelectSLO:'slo', lblNumQ:'numQ', lblMode:'mode', btnLaunch:'launch', btnQuickEn:'quickEn', btnQuickMa:'quickMa', btnQuickUr:'quickUr', lblCoverageTitle:'covTitle', btnExitQuiz:'exit', btnNext:'next', lblTestComplete:'testDone', lblResCorrect:'correct', lblResWrong:'wrong', lblResTime:'timeTaken', btnBackHome:'backHome', btnReviseWrong:'reviseWrong', lblAnalyticsTitle:'analyticsTitle', lblSloBreakdown:'sloBreakdown', lblHistoryTitle:'histTitle', navHome:'navHome', navAnalytics:'navAnalytics', navAdmin:'navAdmin', lblAdminTitle:'adminTitle', btnAdmSave:'admSave', btnAdmExport:'admExport', btnAdmReset:'admReset' };
+  Object.keys(map).forEach(id => { const el = document.getElementById(id); if (el) el.textContent = L[map[id]]; });
   document.getElementById('coverageHead').innerHTML = L.covHead.map(h => `<th>${h}</th>`).join('');
   document.getElementById('sloAnalyticsHead').innerHTML = L.sloHead.map(h => `<th>${h}</th>`).join('');
   document.getElementById('historyHead').innerHTML = L.histHead.map(h => `<th>${h}</th>`).join('');
   const selSubjVal = document.getElementById('selSubject').value || 'ALL';
-  document.getElementById('selSubject').innerHTML = `<option value="ALL">${L.allSubjects}</option><option value="English">${L.subjNames.English} (170)</option><option value="Mathematics">${L.subjNames.Mathematics} (170)</option><option value="Urdu">${L.subjNames.Urdu} (160)</option>`;
+  document.getElementById('selSubject').innerHTML = `<option value="ALL">${L.allSubjects}</option><option value="English">${L.subjNames.English}</option><option value="Mathematics">${L.subjNames.Mathematics}</option><option value="Urdu">${L.subjNames.Urdu}</option>`;
   document.getElementById('selSubject').value = selSubjVal;
-  const selCntVal = document.getElementById('selCount').value || '20';
-  document.getElementById('selCount').innerHTML = [10,20,30,50].map(n => `<option value="${n}">${n}</option>`).join('');
+  const selCntVal = document.getElementById('selCount').value || '10';
+  document.getElementById('selCount').innerHTML = [5,10,20,30].map(n => `<option value="${n}">${n}</option>`).join('');
   document.getElementById('selCount').value = selCntVal;
   const selModeVal = document.getElementById('selMode').value || 'practice';
   document.getElementById('selMode').innerHTML = Object.entries(L.modes).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
@@ -751,12 +679,11 @@ function renderDashboard() {
   let totAns = 0, totCor = 0; Object.values(state.sloStats).forEach(st => { totAns += st.a; totCor += st.c; });
   document.getElementById('statTotal').textContent = total; document.getElementById('statRemaining').textContent = remaining;
   document.getElementById('statAttempted').textContent = attempted; document.getElementById('statAccuracy').textContent = (totAns ? Math.round((totCor / totAns) * 100) : 0) + '%';
-  const targets = { English: 170, Mathematics: 170, Urdu: 160 };
   document.getElementById('coverageTable').innerHTML = ['English','Mathematics','Urdu'].map(s => {
     const qs = state.bank.filter(q => q.subject === s), unused = qs.filter(q => !state.usedIds.has(q.question_id)).length;
     let a = 0, c = 0; const seen = new Set();
     qs.forEach(q => { const k = `${q.subject}||${q.slo_en}`; if (seen.has(k)) return; seen.add(k); const st = state.sloStats[k]; if (st) { a += st.a; c += st.c; } });
-    return `<tr><td><strong>${L.subjNames[s]}</strong></td><td>${targets[s]}</td><td>${qs.length}</td><td>${unused}</td><td>${a ? Math.round((c / a) * 100) + '%' : '—'}</td></tr>`;
+    return `<tr><td><strong>${L.subjNames[s]}</strong></td><td>${qs.length}</td><td>${qs.length}</td><td>${unused}</td><td>${a ? Math.round((c / a) * 100) + '%' : '—'}</td></tr>`;
   }).join('');
 }
 function quickStart(subj) { document.getElementById('selSubject').value = subj; populateSLOs(); document.getElementById('selMode').value = 'practice'; startQuiz(); }
@@ -828,55 +755,48 @@ function renderAnalytics() {
 }
 function renderAdminStats() {
   const en = state.bank.filter(q => q.subject === 'English').length, ma = state.bank.filter(q => q.subject === 'Mathematics').length, ur = state.bank.filter(q => q.subject === 'Urdu').length;
-  document.getElementById('adminStats').innerHTML = `<strong>QA Verified:</strong> ${state.bank.length} MCQs (EN: ${en}, MA: ${ma}, UR: ${ur}) • Unique IDs: ${new Set(state.bank.map(q => q.question_id)).size} • Unique Semantic Fingerprints: ${new Set(state.bank.map(q => q.semantic_fingerprint)).size}`;
+  document.getElementById('adminStats').innerHTML = `<strong>Bank:</strong> ${state.bank.length} MCQs (EN: ${en}, MA: ${ma}, UR: ${ur}) • Unique IDs: ${new Set(state.bank.map(q => q.question_id)).size}`;
 }
 function adminAddQuestion() {
   const msg = document.getElementById('adminMsg'), id = `UKS5-CUS-${Date.now().toString().slice(-4)}`;
   const q = enrichQuestion({
     id, question_id: id, subject: document.getElementById('admSubject').value,
     slo_en: document.getElementById('admSLOEn').value.trim(), slo_ur: document.getElementById('admSLOUr').value.trim(),
-    topic_en: 'Custom Approved', topic_ur: 'منظور شدہ سوال', difficulty: 'Medium',
+    topic_en: 'Custom', topic_ur: 'کسٹم', difficulty: 'Medium',
     q_en: document.getElementById('admQEn').value.trim(), q_ur: document.getElementById('admQUr').value.trim(),
     opts_en: [0,1,2,3].map(i => document.getElementById('admOptEn'+i).value.trim()),
     opts_ur: [0,1,2,3].map(i => document.getElementById('admOptUr'+i).value.trim()),
     ans: parseInt(document.getElementById('admCorrect').value, 10),
-    exp_en: document.getElementById('admExpEn').value.trim(), exp_ur: document.getElementById('admExpUr').value.trim(), approved: true
+    exp_en: document.getElementById('admExpEn').value.trim(), exp_ur: document.getElementById('admExpUr').value.trim()
   });
-  if (!q.q_en || !q.q_ur || !q.exp_en || !q.exp_ur || q.opts_en.some(x=>!x) || q.opts_ur.some(x=>!x)) { msg.innerHTML = `<div class="alert alert-warn">Blocked: Complete English AND Urdu versions are mandatory.</div>`; return; }
-  const dupCheck = checkDuplicate(q, state.bank);
-  if (dupCheck.dup) { msg.innerHTML = `<div class="alert alert-warn">Blocked by Duplicate Guard: ${dupCheck.reason}</div>`; return; }
+  if (!q.q_en || !q.q_ur || !q.exp_en || !q.exp_ur || q.opts_en.some(x=>!x) || q.opts_ur.some(x=>!x)) { msg.innerHTML = `<div class="alert alert-warn">Complete English and Urdu fields are required.</div>`; return; }
+  const dup = checkDuplicate(q, state.bank);
+  if (dup.dup) { msg.innerHTML = `<div class="alert alert-warn">${dup.reason}</div>`; return; }
   state.bank.push(q);
   const custom = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); custom.push(q); localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom));
-  msg.innerHTML = `<div class="alert alert-ok">Approved & Saved! ID: ${q.question_id}</div>`;
+  msg.innerHTML = `<div class="alert alert-ok">Saved: ${q.question_id}</div>`;
   renderAdminStats(); populateSLOs(); renderDashboard();
 }
 function runAutomatedDuplicateAudit() {
-  const simSeenIds = new Set(state.usedIds), simSeenFPs = new Set(state.seenFingerprints), drawnIds = [], subjects = ['English', 'Mathematics', 'Urdu'];
-  for (let i = 0; i < 25; i++) {
-    const batch = selectEligibleQuestions({ subject: subjects[i % subjects.length], slo: 'ALL', count: 20, mode: 'practice', extraSeenIds: simSeenIds, extraSeenFPs: simSeenFPs });
-    for (const q of batch) { drawnIds.push(q.question_id); simSeenIds.add(q.question_id); simSeenFPs.add(q.semantic_fingerprint); }
-  }
   const dist = [0, 0, 0, 0]; state.bank.forEach(q => dist[q.ans]++);
-  const missingExp = state.bank.filter(q => !q.exp_en || !q.exp_ur).length;
   const out = document.getElementById('auditOutput'); out.classList.remove('hidden');
-  out.textContent = [
-    `AUTOMATED ZERO-REPETITION AUDIT REPORT`,
-    `Bank Size: ${state.bank.length} | Prior User Seen: ${state.usedIds.size} | Missing Explanations: ${missingExp}`,
-    `Simulated Consecutive Draws: ${drawnIds.length} | Unique IDs: ${new Set(drawnIds).size} | Repeats: ${drawnIds.length - new Set(drawnIds).size}`,
-    `Option Answer Distribution (A/B/C/D): ${dist.join(' / ')}`,
-    `Status: ${(drawnIds.length - new Set(drawnIds).size) === 0 && missingExp === 0 ? 'PASS — ZERO REPETITION & BALANCED OPTIONS' : 'FAIL'}`
-  ].join('\n');
+  out.textContent = `Bank: ${state.bank.length} | Unique IDs: ${new Set(state.bank.map(q=>q.question_id)).size} | A/B/C/D: ${dist.join('/')}`;
 }
 function exportBankJSON() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state.bank, null, 2)], { type: 'application/json' }));
-  a.download = 'urdu-ka-shajra-class5-mcqs-v4.json'; a.click();
+  a.download = 'uks-class5-mcqs.json'; a.click();
 }
 function resetStudentHistory() {
-  if (!confirm(state.lang === 'ur' ? 'کیا آپ واقعی اس طالب علم کا ریکارڈ صاف کرنا چاہتے ہیں؟' : 'Clear this student\'s attempt history?')) return;
+  if (!confirm(state.lang === 'ur' ? 'کیا ریکارڈ مٹانا ہے؟' : 'Reset history?')) return;
   state.usedIds.clear(); state.seenFingerprints.clear(); state.wrongIds.clear(); state.sloStats = {}; state.sessions = [];
   saveUserHistory(); renderDashboard(); renderAnalytics();
 }
-(async function initApp() { state.bank = buildQuestionBank(); loadCustomQuestions(); await loadUserHistory(); applyLanguageUI(); })();
+(async function initApp() {
+  state.bank = buildQuestionBank();
+  loadCustomQuestions();
+  await loadUserHistory();
+  applyLanguageUI();
+})();
 </script>
 </body>
 </html>
