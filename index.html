@@ -9,174 +9,54 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --primary: #0f766e;
-    --primary-dark: #0d5c56;
-    --primary-light: #ccfbf1;
-    --accent: #f59e0b;
-    --danger: #dc2626;
-    --success: #16a34a;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --radius: 14px;
-    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --primary: #0f766e; --primary-dark: #0d5c56; --primary-light: #ccfbf1;
+    --accent: #f59e0b; --danger: #dc2626; --success: #16a34a;
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --radius: 14px; --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding-bottom: 84px;
-  }
-  body.mode-ur {
-    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
-    direction: rtl;
-    text-align: right;
-    line-height: 2.05;
-  }
-  .ur-inline {
-    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
-    direction: rtl;
-    unicode-bidi: isolate;
-  }
-  header {
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-    color: #fff;
-    padding: 14px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
+  body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 84px; }
+  body.mode-ur { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; direction: rtl; text-align: right; line-height: 2.05; }
+  .ur-inline { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; direction: rtl; unicode-bidi: isolate; }
+  header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.12); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .brand h1 { font-size: 1.08rem; font-weight: 800; }
   .brand p { font-size: 0.75rem; opacity: 0.92; }
   .header-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .user-select {
-    background: rgba(255,255,255,0.18);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.45);
-    padding: 5px 10px;
-    border-radius: 99px;
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
+  .user-select { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.45); padding: 5px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; }
   .user-select option { color: #0f172a; background: #fff; }
-  .lang-btn {
-    background: rgba(255,255,255,0.18);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.45);
-    padding: 6px 14px;
-    border-radius: 99px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', sans-serif;
-  }
+  .lang-btn { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.45); padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', sans-serif; }
   .lang-btn.active { background: #fff; color: var(--primary-dark); }
   .container { max-width: 980px; margin: 0 auto; padding: 16px; }
-  .grid-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  .stat-card {
-    background: var(--card);
-    padding: 14px;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    text-align: center;
-  }
+  .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat-card { background: var(--card); padding: 14px; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); text-align: center; }
   .stat-val { font-size: 1.55rem; font-weight: 800; color: var(--primary); font-family: 'Plus Jakarta Sans', sans-serif; }
   .stat-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
-  .card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 18px;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    margin-bottom: 16px;
-  }
+  .card { background: var(--card); border-radius: var(--radius); padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 16px; }
   .card h2 { font-size: 1.08rem; margin-bottom: 12px; color: var(--primary-dark); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 10px 16px;
-    border-radius: 10px;
-    border: none;
-    font-weight: 700;
-    font-size: 0.88rem;
-    cursor: pointer;
-    font-family: inherit;
-  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.88rem; cursor: pointer; font-family: inherit; }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--primary); }
   .btn-accent { background: var(--accent); color: #1e293b; }
   .btn-danger { background: var(--danger); color: #fff; }
   .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
-  select, input, textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    font-size: 0.92rem;
-    font-family: inherit;
-    background: #fff;
-  }
+  select, input, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.92rem; font-family: inherit; background: #fff; }
   label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
   .q-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
   .pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); }
   .pill.warn { background: #fef3c7; color: #92400e; }
   .q-text { font-size: 1.15rem; font-weight: 700; margin: 14px 0; }
   .options { display: grid; gap: 10px; }
-  .opt-btn {
-    width: 100%;
-    text-align: left;
-    padding: 13px 15px;
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    background: #fff;
-    font-size: 0.98rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-  }
+  .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border: 2px solid var(--border); border-radius: 12px; background: #fff; font-size: 0.98rem; font-weight: 600; cursor: pointer; font-family: inherit; }
   body.mode-ur .opt-btn { text-align: right; font-size: 1.05rem; }
   .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0fdfa; }
   .opt-btn.correct { border-color: var(--success); background: #dcfce7; color: #14532d; }
   .opt-btn.wrong { border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
-  .explanation {
-    margin-top: 14px;
-    padding: 14px;
-    border-radius: 12px;
-    background: #f0fdfa;
-    border-left: 4px solid var(--primary);
-    font-size: 0.94rem;
-  }
+  .explanation { margin-top: 14px; padding: 14px; border-radius: 12px; background: #f0fdfa; border-left: 4px solid var(--primary); font-size: 0.94rem; }
   body.mode-ur .explanation { border-left: none; border-right: 4px solid var(--primary); }
   .progress-bar { width: 100%; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 10px 0; }
   .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s; }
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    background: #fff; border-top: 1px solid var(--border);
-    display: flex; justify-content: space-around; padding: 8px 4px; z-index: 100;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
-  }
-  .nav-item {
-    background: none; border: none; font-size: 0.8rem; font-weight: 700;
-    color: var(--muted); cursor: pointer; padding: 6px 14px; border-radius: 10px; font-family: inherit;
-  }
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.06); }
+  .nav-item { background: none; border: none; font-size: 0.8rem; font-weight: 700; color: var(--muted); cursor: pointer; padding: 6px 14px; border-radius: 10px; font-family: inherit; }
   .nav-item.active { color: var(--primary); background: var(--primary-light); }
   .hidden { display: none !important; }
   table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
@@ -186,39 +66,26 @@
   .alert { padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; margin-bottom: 12px; }
   .alert-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
   .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-  pre.audit-log {
-    background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px;
-    font-size: 0.8rem; overflow-x: auto; margin-top: 10px; white-space: pre-wrap;
-    direction: ltr; text-align: left;
-  }
-  #errorBanner {
-    display: none; background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5;
-    padding: 12px 16px; margin: 12px; border-radius: 10px; font-family: monospace;
-    font-size: 0.85rem; direction: ltr; text-align: left; white-space: pre-wrap;
-  }
+  pre.audit-log { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px; font-size: 0.8rem; overflow-x: auto; margin-top: 10px; white-space: pre-wrap; direction: ltr; text-align: left; }
+  #errorBanner { display: none; background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; padding: 12px 16px; margin: 12px; border-radius: 10px; font-family: monospace; font-size: 0.85rem; direction: ltr; text-align: left; white-space: pre-wrap; }
 </style>
 <script>
 window.addEventListener('error', function (e) {
   const b = document.getElementById('errorBanner');
   if (b) { b.style.display = 'block'; b.textContent = 'Runtime Error: ' + (e.message || e.type); }
 });
-window.addEventListener('unhandledrejection', function (e) {
-  const b = document.getElementById('errorBanner');
-  if (b) { b.style.display = 'block'; b.textContent = 'Promise Error: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason)); }
-});
 </script>
 </head>
 <body class="mode-ur">
-
 <div id="errorBanner"></div>
 
 <header>
   <div class="brand">
     <h1 id="appTitle">UKS ACADEMY – Class 5th MCQs Master</h1>
-    <p id="appSubTitle">Smart Learning • Permanent Zero-Repetition Engine</p>
+    <p id="appSubTitle">Smart Learning • Unique Questions • Zero-Repetition Engine</p>
   </div>
   <div class="header-controls">
-    <select class="user-select" id="selUser" onchange="switchUser(this.value)" title="Active Student Profile">
+    <select class="user-select" id="selUser" onchange="switchUser(this.value)">
       <option value="student_default">Guest Default</option>
       <option value="student_a">Ayesha</option>
       <option value="student_b">Bilal</option>
@@ -238,27 +105,12 @@ window.addEventListener('unhandledrejection', function (e) {
     </div>
 
     <div class="card">
-      <h2>
-        <span id="lblStartTest"></span>
-        <span class="pill" id="zeroRepBadge"></span>
-      </h2>
+      <h2><span id="lblStartTest"></span><span class="pill" id="zeroRepBadge"></span></h2>
       <div class="form-row">
-        <div>
-          <label id="lblSelectSubject"></label>
-          <select id="selSubject" onchange="populateSLOs()"></select>
-        </div>
-        <div>
-          <label id="lblSelectSLO"></label>
-          <select id="selSLO"></select>
-        </div>
-        <div>
-          <label id="lblNumQ"></label>
-          <select id="selCount"></select>
-        </div>
-        <div>
-          <label id="lblMode"></label>
-          <select id="selMode"></select>
-        </div>
+        <div><label id="lblSelectSubject"></label><select id="selSubject" onchange="populateSLOs()"></select></div>
+        <div><label id="lblSelectSLO"></label><select id="selSLO"></select></div>
+        <div><label id="lblNumQ"></label><select id="selCount"></select></div>
+        <div><label id="lblMode"></label><select id="selMode"></select></div>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="startQuiz()" id="btnLaunch"></button>
@@ -272,10 +124,7 @@ window.addEventListener('unhandledrejection', function (e) {
     <div class="card">
       <h2 id="lblCoverageTitle"></h2>
       <div style="overflow-x:auto;">
-        <table>
-          <thead><tr id="coverageHead"></tr></thead>
-          <tbody id="coverageTable"></tbody>
-        </table>
+        <table><thead><tr id="coverageHead"></tr></thead><tbody id="coverageTable"></tbody></table>
       </div>
     </div>
   </section>
@@ -289,7 +138,7 @@ window.addEventListener('unhandledrejection', function (e) {
           <span class="pill" id="qDiffPill"></span>
         </div>
         <div style="font-weight:800; color:var(--primary-dark); font-family:'Plus Jakarta Sans',sans-serif;">
-          <span id="qCounter">1 / 20</span>
+          <span id="qCounter">1 / 10</span>
           <span id="qTimer" style="margin-left:10px; color:var(--danger);"></span>
         </div>
       </div>
@@ -325,22 +174,11 @@ window.addEventListener('unhandledrejection', function (e) {
   <section id="view-analytics" class="hidden">
     <div class="card">
       <h2 id="lblAnalyticsTitle"></h2>
-      <h3 style="font-size:0.95rem; margin:12px 0 8px;" id="lblSloBreakdown"></h3>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr id="sloAnalyticsHead"></tr></thead>
-          <tbody id="sloAnalyticsTable"></tbody>
-        </table>
-      </div>
+      <div style="overflow-x:auto;"><table><thead><tr id="sloAnalyticsHead"></tr></thead><tbody id="sloAnalyticsTable"></tbody></table></div>
     </div>
     <div class="card">
       <h2 id="lblHistoryTitle"></h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr id="historyHead"></tr></thead>
-          <tbody id="historyTable"></tbody>
-        </table>
-      </div>
+      <div style="overflow-x:auto;"><table><thead><tr id="historyHead"></tr></thead><tbody id="historyTable"></tbody></table></div>
     </div>
   </section>
 
@@ -348,41 +186,11 @@ window.addEventListener('unhandledrejection', function (e) {
     <div class="card">
       <h2 id="lblAdminTitle"></h2>
       <div id="adminStats" class="alert alert-ok"></div>
-      <div class="form-row">
-        <div>
-          <label>Subject</label>
-          <select id="admSubject">
-            <option value="English">English</option>
-            <option value="Mathematics">Mathematics</option>
-            <option value="Urdu">Urdu</option>
-          </select>
-        </div>
-        <div><label>SLO (English)</label><input id="admSLOEn" placeholder="e.g. Irregular Verbs"></div>
-        <div><label>SLO (Urdu)</label><input id="admSLOUr" class="ur-inline" placeholder="مثلاً: غیر باقاعدہ افعال"></div>
-      </div>
-      <label>Question (English)</label><textarea id="admQEn" rows="2"></textarea>
-      <label style="margin-top:8px;">Question (Urdu)</label><textarea id="admQUr" class="ur-inline" rows="2"></textarea>
-      <div class="form-row" style="margin-top:8px;">
-        <input id="admOptEn0" placeholder="EN Option 1"><input id="admOptEn1" placeholder="EN Option 2">
-        <input id="admOptEn2" placeholder="EN Option 3"><input id="admOptEn3" placeholder="EN Option 4">
-      </div>
-      <div class="form-row">
-        <input id="admOptUr0" class="ur-inline" placeholder="UR Option 1"><input id="admOptUr1" class="ur-inline" placeholder="UR Option 2">
-        <input id="admOptUr2" class="ur-inline" placeholder="UR Option 3"><input id="admOptUr3" class="ur-inline" placeholder="UR Option 4">
-      </div>
-      <div class="form-row">
-        <div><label>Correct Option</label><select id="admCorrect"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select></div>
-        <div><label>Explanation (English)</label><input id="admExpEn"></div>
-        <div><label>Explanation (Urdu)</label><input id="admExpUr" class="ur-inline"></div>
-      </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="adminAddQuestion()" id="btnAdmSave"></button>
-        <button class="btn btn-accent" onclick="runAutomatedDuplicateAudit()">Run 500-Q Audit</button>
-        <button class="btn btn-outline" onclick="exportBankJSON()" id="btnAdmExport"></button>
-        <button class="btn btn-outline" onclick="exportBankCSV()">Export CSV</button>
-        <button class="btn btn-danger" onclick="resetStudentHistory()" id="btnAdmReset"></button>
+        <button class="btn btn-accent" onclick="runAudit()">Run Uniqueness Audit</button>
+        <button class="btn btn-outline" onclick="exportJSON()">Export JSON</button>
+        <button class="btn btn-danger" onclick="resetHistory()" id="btnAdmReset"></button>
       </div>
-      <div id="adminMsg" style="margin-top:10px;"></div>
       <pre class="audit-log hidden" id="auditOutput"></pre>
     </div>
   </section>
@@ -397,58 +205,51 @@ window.addEventListener('unhandledrejection', function (e) {
 <script>
 const I18N = {
   en: {
-    appTitle: 'UKS ACADEMY – Class 5th MCQs Master', appSubTitle: 'Smart Learning • Permanent Zero-Repetition Engine',
-    totalQ: 'Total Approved MCQs', unusedQ: 'Unused Questions', attemptedQ: 'Attempted', accuracy: 'Overall Accuracy',
+    appTitle: 'UKS ACADEMY – Class 5th MCQs Master', appSubTitle: 'Unique Questions • Zero-Repetition Engine',
+    totalQ: 'Total Unique MCQs', unusedQ: 'Unused Questions', attemptedQ: 'Attempted', accuracy: 'Overall Accuracy',
     startTest: 'Start a Test Session', zeroRep: 'Zero-Repetition ON', subject: 'Subject', slo: 'SLO / Topic',
     numQ: 'Questions', mode: 'Mode', launch: 'Start Unique Test', quickEn: 'English Practice',
-    quickMa: 'Math Practice', quickUr: 'Urdu Practice', allSubjects: 'All Subjects (Combined)', allSLOs: 'All SLOs',
+    quickMa: 'Math Practice', quickUr: 'Urdu Practice', allSubjects: 'All Subjects', allSLOs: 'All SLOs',
     subjNames: { English: 'English', Mathematics: 'Mathematics', Urdu: 'Urdu' },
     diffNames: { Easy: 'Easy', Medium: 'Medium', Hard: 'Hard' },
-    modes: { practice: 'Normal Practice (No Repeat)', timed: 'Timed Mock (60s/Q)', weak: 'Weak-Area Focus', wrong: 'Wrong-Answer Revision', revision: 'Revision Mode' },
-    covTitle: 'Verified Question Bank Coverage', covHead: ['Subject','Target','Available','Unused','Mastery'],
+    modes: { practice: 'Normal (No Repeat)', timed: 'Timed (60s/Q)', wrong: 'Wrong Answers', revision: 'Revision Mode' },
+    covTitle: 'Question Bank Coverage', covHead: ['Subject','Unique MCQs','Unused','Mastery'],
     exit: 'Exit', next: 'Next Question →', expLabel: 'Explanation:', testDone: 'Test Completed!',
     pctLabel: 'Percentage', correct: 'Correct', wrong: 'Incorrect', timeTaken: 'Time Taken',
-    backHome: 'Back to Dashboard', reviseWrong: 'Revise Wrong Answers',
-    noUnused: 'All available unique questions have been completed. Please add new questions or choose Revision Mode.',
-    analyticsTitle: 'Performance Analytics', sloBreakdown: 'SLO-wise Breakdown',
-    sloHead: ['Subject','SLO','Attempted','Correct','Accuracy'], histTitle: 'Session History',
-    histHead: ['Date','Subject','Mode','Score','%'], noAttempts: 'No attempts yet.',
-    noSessions: 'No completed sessions yet.', navHome: 'Home', navAnalytics: 'Analytics', navAdmin: 'Admin',
-    adminTitle: 'Admin Dashboard', admSave: 'Validate & Save', admExport: 'Export JSON', admReset: 'Reset History',
-    idPrefix: 'ID', topicPrefix: 'Topic'
+    backHome: 'Dashboard', reviseWrong: 'Revise Wrong', noUnused: 'All unique questions completed. Choose Revision Mode.',
+    analyticsTitle: 'Performance Analytics', sloHead: ['Subject','SLO','Attempted','Correct','Accuracy'],
+    histTitle: 'Session History', histHead: ['Date','Subject','Mode','Score','%'], noAttempts: 'No attempts yet.',
+    noSessions: 'No sessions yet.', navHome: 'Home', navAnalytics: 'Analytics', navAdmin: 'Admin',
+    adminTitle: 'Admin Audit', btnAdmReset: 'Reset History', idPrefix: 'ID', topicPrefix: 'Topic'
   },
   ur: {
-    appTitle: 'یو کے ایس اکیڈمی – جماعت پنجم ایم سی کیوز ماسٹر', appSubTitle: 'ذہین تعلیم • مستقل صفر تکرار نظام',
-    totalQ: 'کل منظور شدہ سوالات', unusedQ: 'باقی سوالات', attemptedQ: 'حل شدہ', accuracy: 'درستگی',
+    appTitle: 'یو کے ایس اکیڈمی – جماعت پنجم ایم سی کیوز ماسٹر', appSubTitle: 'منفرد سوالات • صفر تکرار نظام',
+    totalQ: 'کل منفرد سوالات', unusedQ: 'باقی سوالات', attemptedQ: 'حل شدہ', accuracy: 'درستگی',
     startTest: 'نیا ٹیسٹ شروع کریں', zeroRep: 'صفر تکرار آن', subject: 'مضمون', slo: 'حاصلِ تعلم',
     numQ: 'تعداد', mode: 'طریقہ', launch: 'ٹیسٹ شروع کریں', quickEn: 'انگریزی مشق',
     quickMa: 'ریاضی مشق', quickUr: 'اردو مشق', allSubjects: 'تمام مضامین', allSLOs: 'تمام ایس ایل اوز',
     subjNames: { English: 'انگریزی', Mathematics: 'ریاضی', Urdu: 'اردو' },
     diffNames: { Easy: 'آسان', Medium: 'درمیانہ', Hard: 'مشکل' },
-    modes: { practice: 'عام مشق (صفر تکرار)', timed: 'وقتی ٹیسٹ (60 سیکنڈ)', weak: 'کمزور عنوانات', wrong: 'غلط سوالات', revision: 'دہرائی موڈ' },
-    covTitle: 'سوال بینک کی تفصیل', covHead: ['مضمون','ہدف','موجود','باقی','مہارت'],
+    modes: { practice: 'عام (صفر تکرار)', timed: 'وقتی (60 سیکنڈ)', wrong: 'غلط سوالات', revision: 'دہرائی موڈ' },
+    covTitle: 'سوال بینک کی تفصیل', covHead: ['مضمون','منفرد سوالات','باقی','مہارت'],
     exit: 'باہر نکلیں', next: 'اگلا سوال ←', expLabel: 'وضاحت:', testDone: 'ٹیسٹ مکمل ہو گیا!',
     pctLabel: 'فیصد', correct: 'درست', wrong: 'غلط', timeTaken: 'وقت',
-    backHome: 'مین ڈیش بورڈ', reviseWrong: 'غلط سوالات دہرائیں',
-    noUnused: 'تمام دستیاب منفرد سوالات مکمل ہو چکے ہیں۔ دہرائی موڈ منتخب کریں۔',
-    analyticsTitle: 'کارکردگی کا تجزیہ', sloBreakdown: 'ایس ایل او کے لحاظ سے نتائج',
-    sloHead: ['مضمون','ایس ایل او','حل شدہ','درست','درستگی'], histTitle: 'پچھلے ٹیسٹ',
-    histHead: ['تاریخ','مضمون','طریقہ','اسکور','%'], noAttempts: 'ابھی کوئی سوال حل نہیں ہوا۔',
+    backHome: 'ڈیش بورڈ', reviseWrong: 'غلط سوالات', noUnused: 'تمام منفرد سوالات مکمل ہو چکے ہیں۔ دہرائی موڈ منتخب کریں۔',
+    analyticsTitle: 'کارکردگی کا تجزیہ', sloHead: ['مضمون','ایس ایل او','حل شدہ','درست','درستگی'],
+    histTitle: 'پچھلے ٹیسٹ', histHead: ['تاریخ','مضمون','طریقہ','اسکور','%'], noAttempts: 'ابھی کوئی سوال حل نہیں ہوا۔',
     noSessions: 'ابھی کوئی ٹیسٹ مکمل نہیں ہوا۔', navHome: 'ہوم', navAnalytics: 'کارکردگی', navAdmin: 'ایڈمن',
-    adminTitle: 'ایڈمن ڈیش بورڈ', admSave: 'چیک اور محفوظ کریں', admExport: 'JSON برآمد', admReset: 'ریکارڈ مٹائیں',
-    idPrefix: 'آئی ڈی', topicPrefix: 'عنوان'
+    adminTitle: 'ایڈمن جانچ', btnAdmReset: 'ریکارڈ مٹائیں', idPrefix: 'آئی ڈی', topicPrefix: 'عنوان'
   }
 };
 
-const BANK_VERSION_KEY = 'uks_c5_bank_v6_510';
-const STORAGE_PREFIX = 'uks_c5_user_v6_';
-const CUSTOM_KEY = 'uks_c5_custom_q_v6';
-const IDB_NAME = 'UKS_Academy_DB_v6';
-const IDB_STORE = 'history_store';
+const BANK_VERSION = 'uks_c5_unique_v7';
+const STORAGE_PREFIX = 'uks_c5_u7_';
+const IDB_NAME = 'UKS_DB_v7';
+const IDB_STORE = 'history';
 
 let state = {
   userId: 'student_default', lang: 'ur', bank: [],
-  usedIds: new Set(), seenFingerprints: new Set(), wrongIds: new Set(),
+  usedIds: new Set(), seenFPs: new Set(), wrongIds: new Set(),
   sloStats: {}, sessions: [], activeQuiz: null, timerInterval: null, startTime: 0
 };
 
@@ -461,369 +262,339 @@ function openIDB() {
     req.onerror = () => resolve(null);
   });
 }
-async function saveToIDB(key, payload) {
-  const db = await openIDB();
-  if (!db) return;
-  try { db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put({ key, payload, updatedAt: Date.now() }); } catch (e) {}
+function saveIDB(key, payload) {
+  openIDB().then(db => { if (!db) return; try { db.transaction(IDB_STORE, 'readwrite').objectStore(IDB_STORE).put({ key, payload }); } catch (e) {} });
 }
-async function loadFromIDB(key) {
-  const db = await openIDB();
-  if (!db) return null;
-  return new Promise((resolve) => {
-    try {
-      const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key);
-      req.onsuccess = () => resolve(req.result ? req.result.payload : null);
-      req.onerror = () => resolve(null);
-    } catch (e) { resolve(null); }
-  });
+function loadIDB(key) {
+  return openIDB().then(db => new Promise(resolve => {
+    if (!db) return resolve(null);
+    try { const r = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key); r.onsuccess = () => resolve(r.result ? r.result.payload : null); r.onerror = () => resolve(null); } catch (e) { resolve(null); }
+  }));
 }
 
-function normalizeText(s) {
-  return String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0670]/g, '').replace(/[^a-z0-9\u0600-\u06FF\s]/g, ' ').replace(/\s+/g, ' ').trim();
-}
-function slugifyId(s) { return normalizeText(s).replace(/\s+/g, '_').slice(0, 32) || 'general'; }
-function hashSeed(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return h >>> 0;
-}
-function shuffleOptionsDeterministic(optsEn, optsUr, correctIdx, seedStr) {
-  const idx = [0, 1, 2, 3];
-  let seed = hashSeed(seedStr) || 1;
-  for (let i = idx.length - 1; i > 0; i--) {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    const j = seed % (i + 1);
-    [idx[i], idx[j]] = [idx[j], idx[i]];
-  }
-  return { opts_en: idx.map(i => optsEn[i]), opts_ur: idx.map(i => optsUr[i]), ans: idx.indexOf(correctIdx) };
-}
-function computeSemanticFingerprint(q) {
-  const ansEn = (q.opts_en && q.opts_en[q.ans]) || '';
-  const ansUr = (q.opts_ur && q.opts_ur[q.ans]) || '';
-  const normQ = `${normalizeText(q.q_en)}|${normalizeText(q.q_ur)}|${normalizeText(ansEn)}|${normalizeText(ansUr)}`;
-  return Array.from(new Set(normQ.split(' ').filter(t => t.length > 1))).sort().join(' ');
-}
-function enrichQuestion(q) {
-  const shuffled = shuffleOptionsDeterministic(q.opts_en, q.opts_ur, q.ans, q.question_id || q.id);
-  const enriched = {
-    ...q,
-    question_id: q.question_id || q.id,
-    normalized_question: `${normalizeText(q.q_en)} || ${normalizeText(q.q_ur)}`,
-    subject_id: `SUBJ_${q.subject.toUpperCase()}`,
-    topic_id: `TOP_${slugifyId(q.topic_en || q.slo_en)}`,
-    opts_en: shuffled.opts_en, opts_ur: shuffled.opts_ur, ans: shuffled.ans
-  };
-  enriched.semantic_fingerprint = computeSemanticFingerprint(enriched);
-  return enriched;
+function norm(s) { return String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0670]/g, '').replace(/[^a-z0-9\u0600-\u06FF\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function hashSeed(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function shuffleDet(optsEn, optsUr, ans, seedStr) {
+  const idx = [0,1,2,3]; let seed = hashSeed(seedStr) || 1;
+  for (let i = 3; i > 0; i--) { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; const j = seed % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return { opts_en: idx.map(i => optsEn[i]), opts_ur: idx.map(i => optsUr[i]), ans: idx.indexOf(ans) };
 }
 
-function buildQuestionBank() {
+function buildUniqueBank() {
   const bank = [];
-  const seenIds = new Set();
-  let seq = 1;
-  const pushQ = (subject, slo_en, slo_ur, topic_en, topic_ur, diff, q_en, q_ur, opts_en, opts_ur, ans, exp_en, exp_ur) => {
-    const id = `UKS5-${subject.slice(0,3).toUpperCase()}-${String(seq++).padStart(4,'0')}`;
-    if (seenIds.has(id)) return;
-    seenIds.add(id);
-    bank.push(enrichQuestion({ id, question_id: id, subject, slo_en, slo_ur, topic_en, topic_ur, difficulty: diff, q_en, q_ur, opts_en, opts_ur, ans, exp_en, exp_ur }));
+  const seenQ = new Set();
+  let n = 1;
+  const add = (subject, slo_en, slo_ur, topic_en, topic_ur, diff, q_en, q_ur, opts_en, opts_ur, ans, exp_en, exp_ur) => {
+    const key = norm(q_en) + '||' + norm(q_ur);
+    if (seenQ.has(key)) return;
+    seenQ.add(key);
+    const id = `UKS7-${subject.slice(0,3).toUpperCase()}-${String(n++).padStart(4,'0')}`;
+    const sh = shuffleDet(opts_en, opts_ur, ans, id);
+    bank.push({
+      id, question_id: id, subject, slo_en, slo_ur, topic_en, topic_ur, difficulty: diff,
+      q_en, q_ur, opts_en: sh.opts_en, opts_ur: sh.opts_ur, ans: sh.ans, exp_en, exp_ur,
+      fp: norm(`${q_en}|${opts_en[ans]}`)
+    });
   };
 
-  // --- ENGLISH: 170 MCQs ---
-  const irrVerbs = [['go','went'],['eat','ate'],['see','saw'],['write','wrote'],['take','took'],['come','came'],['run','ran'],['buy','bought'],['bring','brought'],['catch','caught'],['teach','taught'],['think','thought'],['sing','sang'],['swim','swam'],['begin','began'],['drink','drank'],['speak','spoke'],['break','broke'],['choose','chose'],['drive','drove'],['fly','flew'],['grow','grew'],['know','knew'],['throw','threw']];
-  irrVerbs.forEach(([b,p]) => pushQ('English','Irregular Verbs','غیر باقاعدہ افعال','Past Tense','ماضی','Easy',`Choose the past tense of "${b}".`,`فعل "${b}" کی ماضی کی شکل منتخب کریں۔`,[p,b+'ed',b+'s',b+'ing'],[p,b+'ed',b+'s',b+'ing'],0,`${b} → ${p}.`,`${b} کا ماضی ${p} ہے۔`));
-
-  const irrNouns = [['child','children'],['foot','feet'],['tooth','teeth'],['mouse','mice'],['goose','geese'],['man','men'],['woman','women'],['ox','oxen'],['sheep','sheep'],['deer','deer'],['leaf','leaves'],['wolf','wolves'],['knife','knives'],['shelf','shelves'],['loaf','loaves']];
-  irrNouns.forEach(([s,p]) => pushQ('English','Irregular Nouns','غیر باقاعدہ اسماء','Plurals','جمع','Easy',`Plural form of "${s}"?`,`"${s}" کی جمع کیا ہے؟`,[p,s+'s',s+'es',s+'ies'],[p,s+'s',s+'es',s+'ies'],0,`${s} → ${p}.`,`${s} کی جمع ${p} ہے۔`));
-
-  const consonants = [['phone','ph (/f/)'],['ship','sh'],['chair','ch'],['thumb','th'],['wheel','wh'],['knight','kn (/n/)'],['write','wr (/r/)'],['comb','mb (/m/)'],['duck','ck'],['ring','ng'],['photo','ph (/f/)'],['whale','wh'],['brush','sh'],['bench','ch'],['clock','ck'],['ghost','gh'],['laugh','gh (/f/)'],['badge','dge'],['match','tch'],['bread','br']];
-  consonants.forEach(([w,snd]) => pushQ('English','Consonant Sounds','حروفِ صحیح کی آوازیں','Digraphs','مرکب حروف','Medium',`Sound in "${w}"?`,`لفظ "${w}" میں کون سی آواز ہے؟`,[snd,'ee','oo','ai'],[snd,'ee','oo','ai'],0,`${w} has ${snd}.`,`${w} میں ${snd} ہے۔`));
-
-  const adverbs = [['always','100% of time','ہمیشہ'],['never','0% of time','کبھی نہیں'],['usually','often','عموماً'],['often','many times','اکثر'],['sometimes','occasionally','کبھی کبھی'],['rarely','seldom','شاذ و نادر'],['daily','every day','روزانہ'],['weekly','once a week','ہفتہ وار'],['monthly','once a month','ماہانہ'],['frequently','repeatedly','بار بار'],['annually','once a year','سالانہ'],['constantly','continuously','مسلسل']];
-  adverbs.forEach(([a,mEn,mUr]) => pushQ('English','Adverbs of Frequency','متعلق فعلِ تکرار','Frequency','تکرار','Medium',`Meaning of "${a}"?`,`"${a}" کا مطلب کیا ہے؟`,[mEn,'loudly','under desk','slowly'],[mUr,'اونچی آواز','میز کے نیچے','آہستہ'],0,`${a} = ${mEn}.`,`${a} کا مطلب ${mUr} ہے۔`));
-
-  const rhymes = [['bright','light'],['star','car'],['tree','bee'],['cat','hat'],['book','look'],['rain','train'],['sky','fly'],['night','kite'],['blue','shoe'],['hand','sand'],['boat','coat'],['sing','ring'],['moon','spoon'],['cake','lake'],['bell','well'],['snow','glow'],['gold','cold'],['play','day'],['hill','mill'],['fast','last']];
-  rhymes.forEach(([w,r]) => pushQ('English','Rhyming Words','ہم قافیہ الفاظ','Rhymes','قافیہ','Easy',`Rhymes with "${w}"?`,`"${w}" کا ہم قافیہ لفظ؟`,[r,'chair','table','window'],[r,'chair','table','window'],0,`${w} ~ ${r}.`,`${w} اور ${r} ہم قافیہ ہیں۔`));
-
-  const subjects = ['Ali','Sara','Bilal','Ayesha','Zain','Hina','Usman','Mina','Tariq','Nadia','Hamza','Sana','Omar','Zoya','Fahad','Mariam','Saad','Amna','Raza','Iqra'];
-  const verbs = ['runs','reads','writes','swims','plays','draws','sings','jumps','walks','helps'];
-  for (let i = 0; i < 40; i++) {
-    const p = subjects[i % subjects.length], v = verbs[i % verbs.length];
-    pushQ('English','Helping & Action Verbs','افعال اور امدادی افعال','Verb Usage','فعل کا استعمال','Medium',`[Item ${i+1}] Complete: "${p} ___ every morning."`,`[سوال ${i+1}] مکمل کریں: "${p} ___ every morning."`,[v,'tall','red','fastly'],[v,'tall','red','fastly'],0,`"${v}" is the action verb.`,'درست فعل منتخب کیا گیا ہے۔');
-  }
-  const synPairs = [['happy','joyful','sad'],['big','huge','small'],['fast','quick','slow'],['brave','bold','timid'],['clean','tidy','dirty'],['clever','smart','dull'],['start','begin','end'],['quiet','silent','noisy'],['polite','kind','rude'],['strong','mighty','weak']];
-  for (let i = 0; i < 30; i++) {
-    const [w,s,a] = synPairs[i % synPairs.length];
-    pushQ('English','Synonyms & Antonyms','مترادف اور متضاد','Vocabulary','ذخیرہ الفاظ','Medium',`[Pair ${i+1}] Synonym of "${w}"?`,`[جوڑا ${i+1}] "${w}" کا مترادف؟`,[s,a,'table','green'],[s,a,'table','green'],0,`${w} = ${s}.`,`${w} کا مترادف ${s} ہے۔`);
-  }
-  for (let i = 0; i < 29; i++) {
-    pushQ('English','Types of Sentences','جملوں کی اقسام','Sentence Types','اقسامِ جملہ','Easy',`[Sent ${i+1}] "Where do you live?" is:`, `[جملہ ${i+1}] "Where do you live?" کون سا جملہ ہے؟`,['Interrogative','Negative','Imperative','Exclamatory'],['سوالیہ','منفی','حکمیہ','فجائیہ'],0,'Ends with a question mark.','سوالیہ نشان کی وجہ سے یہ سوالیہ جملہ ہے۔');
-  }
-
-  // --- MATHEMATICS: 170 MCQs ---
-  for (let i = 1; i <= 35; i++) {
-    const km = i;
-    pushQ('Mathematics','Unit Conversions','اکائیوں کی تبدیلی','Length','لمبائی','Easy',`Convert ${km} km into meters.`,`${km} کلومیٹر کو میٹر میں بدلیں۔`,[`${km*1000} m`,`${km*100} m`,`${km*10} m`,`${km*500} m`],[`${km*1000} میٹر`,`${km*100} میٹر`,`${km*10} میٹر`,`${km*500} میٹر`],0,'1 km = 1000 m.','1 کلومیٹر = 1000 میٹر۔');
-  }
-  for (let i = 1; i <= 35; i++) {
-    const den = i + 2;
-    pushQ('Mathematics','Fractions','کسور','Like Fractions','یکساں کسر','Medium',`1/${den} + 1/${den} = ?`,`1/${den} + 1/${den} = ؟`,[`2/${den}`,`2/${den*2}`,`1/${den*2}`,`${den}/2`],[`2/${den}`,`2/${den*2}`,`1/${den*2}`,`${den}/2`],0,'Add numerators.','شمار کنندگان جمع کریں۔');
-  }
-  for (let i = 1; i <= 35; i++) {
-    const pct = ((i % 9) + 1) * 10, base = 100 * ((i % 5) + 1), ans = (pct * base) / 100;
-    pushQ('Mathematics','Percentage','فیصد','Percent Calculation','فیصد حساب','Medium',`Find ${pct}% of ${base}.`,`${base} کا ${pct}% معلوم کریں۔`,[`${ans}`,`${ans+10}`,`${ans*2}`,`${Math.max(1,ans-5)}`],[`${ans}`,`${ans+10}`,`${ans*2}`,`${Math.max(1,ans-5)}`],0,`Result is ${ans}.`,`جواب ${ans} ہے۔`);
-  }
-  for (let i = 1; i <= 35; i++) {
-    const a = 10 + i, b = 12 + (i % 8);
-    pushQ('Mathematics','Multiplication','ضرب','Whole Numbers','مکمل اعداد','Medium',`${a} × ${b} = ?`,`${a} × ${b} = ؟`,[`${a*b}`,`${a*b+a}`,`${a*b-b}`,`${a*b+10}`],[`${a*b}`,`${a*b+a}`,`${a*b-b}`,`${a*b+10}`],0,`Product is ${a*b}.`,`حاصل ضرب ${a*b} ہے۔`);
-  }
-  for (let i = 1; i <= 30; i++) {
-    const s = i + 3;
-    pushQ('Mathematics','Geometry','جیومیٹری','Perimeter','احاطہ','Easy',`Perimeter of square side ${s} cm?`,`مربع (ضلع ${s} سم) کا احاطہ؟`,[`${4*s} cm`,`${s*s} cm`,`${2*s} cm`,`${3*s} cm`],[`${4*s} سم`,`${s*s} سم`,`${2*s} سم`,`${3*s} سم`],0,`4 × ${s} = ${4*s}.`,`احاطہ ${4*s} سم ہے۔`);
-  }
-
-  // --- URDU: 160 MCQs ---
-  const tenses = [
-    ['احمد اسکول جاتا ہے۔','فعل حال','آخر میں "تا ہے" فعل حال کی علامت ہے۔'],
-    ['سارہ نے خط لکھا۔','فعل ماضی','کام مکمل ہو چکا ہے، اس لیے فعل ماضی ہے۔'],
-    ['ہم کل لاہور جائیں گے۔','فعل مستقبل','"جائیں گے" آنے والے وقت کو ظاہر کرتا ہے۔'],
-    ['بچے باغ میں کھیل رہے ہیں۔','فعل حال','کام جاری ہے، اس لیے فعل حال ہے۔']
+  // --- ENGLISH (Distinct items, no template spam) ---
+  const verbs = [
+    ['go','went','gone','going'],['eat','ate','eaten','eating'],['see','saw','seen','seeing'],['write','wrote','written','writing'],
+    ['take','took','taken','taking'],['come','came','come','coming'],['run','ran','run','running'],['buy','bought','bought','buying'],
+    ['bring','brought','brought','bringing'],['catch','caught','caught','catching'],['teach','taught','taught','teaching'],
+    ['think','thought','thought','thinking'],['sing','sang','sung','singing'],['swim','swam','swum','swimming'],
+    ['begin','began','begun','beginning'],['drink','drank','drunk','drinking'],['speak','spoke','spoken','speaking'],
+    ['break','broke','broken','breaking'],['choose','chose','chosen','choosing'],['drive','drove','driven','driving']
   ];
-  for (let i = 0; i < 40; i++) {
-    const t = tenses[i % tenses.length], opts = ['فعل حال','فعل ماضی','فعل مستقبل','کوئی نہیں'];
-    pushQ('Urdu','زمانے کی پہچان','زمانے کی پہچان','Tense','زمانے','Easy',`[Tense #${i+1}] Identify tense: "${t[0]}"`,`[زمانہ #${i+1}] جملے کا زمانہ بتائیں: "${t[0]}"`,opts,opts,opts.indexOf(t[1]),t[2],t[2]);
-  }
-  const muradif = [['خوشی','مسرت'],['غم','دکھ'],['دوست','رفیق'],['دشمن','عدو'],['پھول','گل'],['آسمان','فلک'],['سورج','آفتاب'],['چاند','مہتاب'],['علم','دانش'],['محنت','کوشش']];
-  for (let i = 0; i < 40; i++) {
-    const [w,s] = muradif[i % muradif.length];
-    pushQ('Urdu','مترادف الفاظ','مترادف الفاظ','Synonyms','مترادف','Easy',`[#${i+1}] Synonym of "${w}"?`,`[#${i+1}] لفظ "${w}" کا مترادف؟`,[s,'پہاڑ','دروازہ','قلم'],[s,'پہاڑ','دروازہ','قلم'],0,`${w} = ${s}.`,`${w} کا مترادف ${s} ہے۔`);
-  }
-  const ismData = [['لاہور','اسم معرفہ'],['قائداعظم','اسم معرفہ'],['شہر','اسم نکرہ'],['کتاب','اسم نکرہ'],['میٹھا','اسم صفت'],['بہادر','اسم صفت']];
-  for (let i = 0; i < 40; i++) {
-    const [w,tp] = ismData[i % ismData.length];
-    pushQ('Urdu','اسم کی اقسام','اسم کی اقسام','Grammar','قواعد','Medium',`[#${i+1}] Category of "${w}"?`,`[#${i+1}] لفظ "${w}" کی قسم؟`,[tp,'فعل','حرف','ضمیر'],[tp,'فعل','حرف','ضمیر'],0,`${tp}.`,`یہ ${tp} ہے۔`);
-  }
-  const passages = [
-    ['پانی اللہ تعالیٰ کی نعمت ہے۔','پانی کی اہمیت'],
-    ['درخت ماحول کو صاف رکھتے ہیں۔','درختوں کے فائدے'],
-    ['وقت کی پابندی کامیابی کی کنجی ہے۔','وقت کی پابندی'],
-    ['صفائی نصف ایمان ہے۔','صفائی کی اہمیت']
+  verbs.forEach(([b,p,pp,ing]) => add('English','Irregular Verbs','غیر باقاعدہ افعال','Past Tense','ماضی','Easy',
+    `What is the past tense of "${b}"?`,`فعل "${b}" کی ماضی کی شکل کیا ہے؟`,[p,b+'ed',pp,ing],[p,b+'ed',pp,ing],0,`"${b}" → "${p}".`,`"${b}" کا ماضی "${p}" ہے۔`));
+
+  const nouns = [
+    ['child','children'],['foot','feet'],['tooth','teeth'],['mouse','mice'],['goose','geese'],['man','men'],['woman','women'],
+    ['ox','oxen'],['sheep','sheep'],['deer','deer'],['leaf','leaves'],['wolf','wolves'],['knife','knives'],['shelf','shelves'],['loaf','loaves']
   ];
-  for (let i = 0; i < 40; i++) {
-    const [p,t] = passages[i % passages.length];
-    pushQ('Urdu','تفہیمِ عبارت','تفہیمِ عبارت','Comprehension','تفہیم','Medium',`[#${i+1}] Passage: "${p}" — Title?`,`[#${i+1}] عبارت: "${p}" — عنوان؟`,[t,'سفرنامہ','کھیل','بازار'],[t,'سفرنامہ','کھیل','بازار'],0,`Title: ${t}.`,`عنوان ${t} ہے۔`);
+  nouns.forEach(([s,pl]) => add('English','Irregular Nouns','غیر باقاعدہ اسماء','Plurals','جمع','Easy',
+    `Plural form of "${s}"?`,`"${s}" کی جمع کیا ہے؟`,[pl,s+'s',s+'es',s+'ies'],[pl,s+'s',s+'es',s+'ies'],0,`"${s}" → "${pl}".`,`"${s}" کی جمع "${pl}" ہے۔`));
+
+  const sounds = [
+    ['phone','ph (/f/)'],['ship','sh'],['chair','ch'],['thumb','th'],['wheel','wh'],['knight','kn (/n/)'],['write','wr (/r/)'],
+    ['comb','mb (/m/)'],['duck','ck'],['ring','ng'],['photo','ph (/f/)'],['whale','wh'],['brush','sh'],['bench','ch'],['clock','ck']
+  ];
+  sounds.forEach(([w,snd]) => add('English','Consonant Sounds','حروفِ صحیح کی آوازیں','Digraphs','مرکب حروف','Medium',
+    `Which sound appears in "${w}"?`,`لفظ "${w}" میں کون سی آواز ہے؟`,[snd,'ee','oo','ai'],[snd,'ee','oo','ai'],0,`${w} has ${snd}.`,`${w} میں ${snd} ہے۔`));
+
+  const vocab = [
+    ['happy','joyful','sad','خوشگوار','اداس'],['big','huge','small','بہت بڑا','چھوٹا'],['fast','quick','slow','تیز','آہستہ'],
+    ['brave','bold','cowardly','بہادر','بزدل'],['clean','tidy','dirty','صاف','گندا'],['clever','smart','dull','ذہین','کند'],
+    ['start','begin','finish','شروع کرنا','ختم کرنا'],['quiet','silent','noisy','خاموش','شور والا'],['polite','courteous','rude','شائستہ','بدتمیز'],
+    ['strong','mighty','weak','مضبوط','کمزور'],['ancient','old','modern','قدیم','جدید'],['bright','radiant','dim','روشن','دھندلا']
+  ];
+  vocab.forEach(([w,syn,ant,sUr,aUr], i) => add('English','Synonyms & Antonyms','مترادف اور متضاد',i%2?'Antonyms':'Synonyms',i%2?'متضاد':'مترادف','Medium',
+    i%2 ? `Antonym of "${w}"?` : `Synonym of "${w}"?`, i%2 ? `"${w}" کا متضاد کیا ہے؟` : `"${w}" کا مترادف کیا ہے؟`,
+    i%2 ? [ant,syn,'table','green'] : [syn,ant,'table','green'], i%2 ? [aUr,sUr,'میز','سبز'] : [sUr,aUr,'میز','سبز'], 0,
+    i%2 ? `${ant} is opposite of ${w}.` : `${syn} means ${w}.`, i%2 ? `${aUr} متضاد ہے۔` : `${sUr} مترادف ہے۔`));
+
+  const sents = [
+    ['Where do you live?','Interrogative','سوالیہ'],['Ali reads every day.','Affirmative','مثبت'],['She does not like milk.','Negative','منفی'],
+    ['Please close the door.','Imperative','حکمیہ'],['What a beautiful flower!','Exclamatory','فجائیہ'],['Did they finish homework?','Interrogative','سوالیہ'],
+    ['Birds fly in the sky.','Affirmative','مثبت'],['We did not miss the bus.','Negative','منفی'],['Open your books now.','Imperative','حکمیہ'],
+    ['Hurrah! We won!','Exclamatory','فجائیہ']
+  ];
+  sents.forEach(([s,t,tUr]) => add('English','Types of Sentences','جملوں کی اقسام','Classification','درجہ بندی','Easy',
+    `Identify the sentence type: "${s}"`,`جملے کی قسم بتائیں: "${s}"`,
+    [t,'Interrogative'===t?'Negative':'Interrogative','Affirmative'===t?'Exclamatory':'Affirmative','Imperative'===t?'Negative':'Imperative'],
+    [tUr,'سوالیہ'===tUr?'منفی':'سوالیہ','مثبت'===tUr?'فجائیہ':'مثبت','حکمیہ'===tUr?'منفی':'حکمیہ'], 0,
+    `This is ${t}.`,`یہ ${tUr} جملہ ہے۔`));
+
+  // --- MATHEMATICS (Distinct calculations across topics) ---
+  for (let i = 1; i <= 15; i++) {
+    const km = i * 2;
+    add('Mathematics','Unit Conversions','اکائیوں کی تبدیلی','Length','لمبائی','Easy',
+      `Convert ${km} km into meters.`,`${km} کلومیٹر کو میٹر میں بدلیں۔`,
+      [`${km*1000} m`,`${km*100} m`,`${km*10} m`,`${km*500} m`],[`${km*1000} میٹر`,`${km*100} میٹر`,`${km*10} میٹر`,`${km*500} میٹر`],0,
+      `1 km = 1000 m.`,'1 کلومیٹر = 1000 میٹر۔');
   }
+  for (let i = 1; i <= 15; i++) {
+    const kg = i * 3;
+    add('Mathematics','Unit Conversions','اکائیوں کی تبدیلی','Mass','کمیت','Easy',
+      `How many grams are in ${kg} kg?`,`${kg} کلوگرام میں کتنے گرام ہیں؟`,
+      [`${kg*1000} g`,`${kg*100} g`,`${kg*500} g`,`${kg*250} g`],[`${kg*1000} گرام`,`${kg*100} گرام`,`${kg*500} گرام`,`${kg*250} گرام`],0,
+      `1 kg = 1000 g.`,'1 کلوگرام = 1000 گرام۔');
+  }
+  for (let i = 1; i <= 15; i++) {
+    const den = i + 3;
+    add('Mathematics','Fractions','کسور','Like Fractions','یکساں کسر','Medium',
+      `Calculate: 2/${den} + 1/${den} = ?`,`حل کریں: 2/${den} + 1/${den} = ؟`,
+      [`3/${den}`,`3/${den*2}`,`2/${den*2}`,`${den}/3`],[`3/${den}`,`3/${den*2}`,`2/${den*2}`,`${den}/3`],0,
+      `3/${den}.`,`3/${den}۔`);
+  }
+  for (let i = 1; i <= 15; i++) {
+    const pct = ((i % 5) + 1) * 10, base = i * 100, ans = (pct * base) / 100;
+    add('Mathematics','Percentage','فیصد','Percent of Number','عدد کا فیصد','Medium',
+      `Find ${pct}% of ${base}.`,`${base} کا ${pct}% معلوم کریں۔`,
+      [`${ans}`,`${ans+20}`,`${ans*2}`,`${Math.max(5,ans-10)}`],[`${ans}`,`${ans+20}`,`${ans*2}`,`${Math.max(5,ans-10)}`],0,
+      `${ans}.`,`${ans}۔`);
+  }
+  for (let i = 1; i <= 15; i++) {
+    const a = 14 + i, b = 11 + (i % 7);
+    add('Mathematics','Multiplication','ضرب','Whole Numbers','مکمل اعداد','Medium',
+      `Multiply: ${a} × ${b} = ?`,`ضرب دیں: ${a} × ${b} = ؟`,
+      [`${a*b}`,`${a*b+a}`,`${a*b-b}`,`${a*b+12}`],[`${a*b}`,`${a*b+a}`,`${a*b-b}`,`${a*b+12}`],0,
+      `${a*b}.`,`${a*b}۔`);
+  }
+  for (let i = 1; i <= 15; i++) {
+    const s = i + 4;
+    add('Mathematics','Geometry','جیومیٹری','Perimeter','احاطہ','Easy',
+      `Perimeter of a square with side ${s} cm?`,`${s} سم ضلع والے مربع کا احاطہ؟`,
+      [`${4*s} cm`,`${s*s} cm`,`${2*s} cm`,`${3*s} cm`],[`${4*s} سم`,`${s*s} سم`,`${2*s} سم`,`${3*s} سم`],0,
+      `4 × ${s} = ${4*s}.`,`احاطہ ${4*s} سم ہے۔`);
+  }
+
+  // --- URDU (Distinct sentences, pairs, nouns & passages) ---
+  const urduTenses = [
+    ['احمد اسکول جاتا ہے۔','فعل حال','آخر میں "تا ہے" فعل حال ہے۔'],
+    ['سارہ نے خط لکھا۔','فعل ماضی','کام مکمل ہو چکا ہے۔'],
+    ['ہم کل لاہور جائیں گے۔','فعل مستقبل','"جائیں گے" مستقبل ہے۔'],
+    ['بچے باغ میں کھیل رہے ہیں۔','فعل حال','کام جاری ہے۔'],
+    ['علی کل بازار گیا تھا۔','فعل ماضی','ماضی بعید کی مثال۔'],
+    ['امی کھانا پکائیں گی۔','فعل مستقبل','آنے والے وقت کا ذکر۔'],
+    ['بارش ہو رہی ہے۔','فعل حال','موجودہ وقت کا عمل۔'],
+    ['استاد نے سبق پڑھایا۔','فعل ماضی','گزرے ہوئے وقت کا فعل۔'],
+    ['مریض دوا کھائے گا۔','فعل مستقبل','مستقبل کا جملہ۔'],
+    ['کسان کھیت میں ہل چلاتا ہے۔','فعل حال','عمومی حال۔'],
+    ['بلی نے دودھ پیا۔','فعل ماضی','مکمل عمل۔'],
+    ['ہم محنت سے کامیاب ہوں گے۔','فعل مستقبل','امید و مستقبل۔']
+  ];
+  urduTenses.forEach(([s,ans,exp]) => {
+    const opts = ['فعل حال','فعل ماضی','فعل مستقبل','کوئی نہیں'];
+    add('Urdu','زمانے کی پہچان','زمانے کی پہچان','Tense','زمانے','Easy',
+      `Identify tense: "${s}"`,`جملے کا زمانہ بتائیں: "${s}"`,opts,opts,opts.indexOf(ans),exp,exp);
+  });
+
+  const urduSynonyms = [
+    ['خوشی','مسرت','غم'],['دوست','رفیق','دشمن'],['پھول','گل','کانٹا'],['آسمان','فلک','زمین'],['سورج','آفتاب','سایہ'],
+    ['چاند','مہتاب','ستارہ'],['علم','دانش','جہالت'],['محنت','کوشش','سستی'],['سچ','صداقت','جھوٹ'],['امن','صلح','جنگ'],
+    ['بہادری','شجاعت','بزدلی'],['ہوا','باد','پانی'],['رات','شب','دن'],['طاقت','قوت','کمزوری'],['عزت','وقار','ذلت']
+  ];
+  urduSynonyms.forEach(([w,s,ant]) => add('Urdu','مترادف الفاظ','مترادف الفاظ','Synonyms','مترادف','Easy',
+    `Synonym of "${w}"?`,`لفظ "${w}" کا مترادف؟`,[s,ant,'دروازہ','قلم'],[s,ant,'دروازہ','قلم'],0,`${w} = ${s}.`,`${w} کا مترادف ${s} ہے۔`));
+
+  const urduNouns = [
+    ['لاہور','اسم معرفہ'],['قائداعظم','اسم معرفہ'],['دریائے راوی','اسم معرفہ'],['قرآن مجید','اسم معرفہ'],['مینارِ پاکستان','اسم معرفہ'],
+    ['شہر','اسم نکرہ'],['کتاب','اسم نکرہ'],['درخت','اسم نکرہ'],['پہاڑ','اسم نکرہ'],['لڑکا','اسم نکرہ'],
+    ['میٹھا','اسم صفت'],['بہادر','اسم صفت'],['سرخ','اسم صفت'],['ایماندار','اسم صفت'],['ٹھنڈا','اسم صفت']
+  ];
+  urduNouns.forEach(([w,tp]) => add('Urdu','اسم کی اقسام','اسم کی اقسام','Grammar','قواعد','Medium',
+    `Category of "${w}"?`,`لفظ "${w}" کی قسم؟`,[tp,'فعل','حرف','ضمیر'],[tp,'فعل','حرف','ضمیر'],0,`${tp}.`,`یہ ${tp} ہے۔`));
+
+  const urduPassages = [
+    ['پانی اللہ تعالیٰ کی نعمت ہے۔','پانی کی اہمیت','اس کا خیال رکھنا چاہیے۔'],
+    ['درخت ماحول کو صاف رکھتے ہیں۔','درختوں کے فائدے','ماحولیاتی تحفظ۔'],
+    ['وقت کی پابندی کامیابی کی کنجی ہے۔','وقت کی پابندی','نظم و ضبط۔'],
+    ['صفائی نصف ایمان ہے۔','صفائی کی اہمیت','صحت کا راز۔'],
+    ['کتاب بہترین دوست ہے۔','مطالعہ کتب','علم کا ذریعہ۔'],
+    ['اتحاد میں برکت ہے۔','اتحاد کی قوت','باہمی تعاون۔']
+  ];
+  urduPassages.forEach(([p,t,exp]) => add('Urdu','تفہیمِ عبارت','تفہیمِ عبارت','Comprehension','تفہیم','Medium',
+    `Passage: "${p}" — Best title?`,`عبارت: "${p}" — مناسب عنوان؟`,[t,'سفرنامہ','کھیل','بازار'],[t,'سفرنامہ','کھیل','بازار'],0,exp,exp));
 
   return bank;
 }
 
-function getUserStorageKey() { return `${STORAGE_PREFIX}${state.userId}_${BANK_VERSION_KEY}`; }
-async function loadUserHistory() {
-  const key = getUserStorageKey();
-  let raw = null;
-  try { raw = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
-  const data = raw || (await loadFromIDB(key)) || {};
+function getKey() { return `${STORAGE_PREFIX}${state.userId}_${BANK_VERSION}`; }
+async function loadHistory() {
+  const key = getKey();
+  let raw = null; try { raw = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+  const data = raw || (await loadIDB(key)) || {};
   state.usedIds = new Set(data.usedIds || []);
-  state.seenFingerprints = new Set(data.seenFingerprints || []);
+  state.seenFPs = new Set(data.seenFPs || []);
   state.wrongIds = new Set(data.wrongIds || []);
   state.sloStats = data.sloStats || {};
   state.sessions = data.sessions || [];
 }
-function saveUserHistory() {
-  const key = getUserStorageKey();
-  const payload = { userId: state.userId, bankVersion: BANK_VERSION_KEY, usedIds: Array.from(state.usedIds), seenFingerprints: Array.from(state.seenFingerprints), wrongIds: Array.from(state.wrongIds), sloStats: state.sloStats, sessions: state.sessions };
+function saveHistory() {
+  const key = getKey();
+  const payload = { usedIds: [...state.usedIds], seenFPs: [...state.seenFPs], wrongIds: [...state.wrongIds], sloStats: state.sloStats, sessions: state.sessions };
   try { localStorage.setItem(key, JSON.stringify(payload)); } catch (e) {}
-  saveToIDB(key, payload);
+  saveIDB(key, payload);
 }
-async function switchUser(newUserId) {
-  state.userId = newUserId; state.activeQuiz = null; clearInterval(state.timerInterval);
-  await loadUserHistory(); switchView('home'); applyLanguageUI();
-}
-function loadCustomQuestions() {
-  try {
-    (JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]')).forEach(q => {
-      if (!state.bank.some(x => x.question_id === q.question_id)) state.bank.push(enrichQuestion(q));
-    });
-  } catch (e) {}
-}
+async function switchUser(u) { state.userId = u; state.activeQuiz = null; clearInterval(state.timerInterval); await loadHistory(); switchView('home'); applyUI(); }
 
-function selectEligibleQuestions({ subject, slo, count, mode, extraSeenIds = new Set(), extraSeenFPs = new Set() }) {
-  const seenIds = new Set([...state.usedIds, ...extraSeenIds]);
-  const seenFPs = new Set([...state.seenFingerprints, ...extraSeenFPs]);
-  const rawPool = state.bank.filter(q => (subject === 'ALL' || q.subject === subject) && (slo === 'ALL' || q.slo_en === slo));
-  const uniqueMap = new Map();
-  for (const q of rawPool) {
-    if (!uniqueMap.has(q.question_id) && !seenFPs.has(q.semantic_fingerprint)) uniqueMap.set(q.question_id, q);
-  }
-  let pool = Array.from(uniqueMap.values());
-  if (mode === 'wrong') pool = rawPool.filter(q => state.wrongIds.has(q.question_id));
-  else if (mode === 'weak') pool = pool.filter(q => { const st = state.sloStats[`${q.subject}||${q.slo_en}`]; return st && st.a > 0 && (st.c / st.a) < 0.7 && !seenIds.has(q.question_id); });
-  else if (mode !== 'revision') pool = pool.filter(q => !seenIds.has(q.question_id));
+function selectQuestions({ subject, slo, count, mode }) {
+  let pool = state.bank.filter(q => (subject === 'ALL' || q.subject === subject) && (slo === 'ALL' || q.slo_en === slo));
+  if (mode === 'wrong') pool = pool.filter(q => state.wrongIds.has(q.question_id));
+  else if (mode !== 'revision') pool = pool.filter(q => !state.usedIds.has(q.question_id) && !state.seenFPs.has(q.fp));
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
   return pool.slice(0, Math.min(count, pool.length));
 }
 
-function applyLanguageUI() {
+function applyUI() {
   const L = I18N[state.lang], isUr = state.lang === 'ur';
   document.documentElement.lang = isUr ? 'ur' : 'en'; document.documentElement.dir = isUr ? 'rtl' : 'ltr';
   document.body.classList.toggle('mode-ur', isUr);
   document.getElementById('btnEn').classList.toggle('active', !isUr); document.getElementById('btnUr').classList.toggle('active', isUr);
-  const map = { appTitle:'appTitle', appSubTitle:'appSubTitle', lblTotal:'totalQ', lblRemaining:'unusedQ', lblAttempted:'attemptedQ', lblAccuracy:'accuracy', lblStartTest:'startTest', zeroRepBadge:'zeroRep', lblSelectSubject:'subject', lblSelectSLO:'slo', lblNumQ:'numQ', lblMode:'mode', btnLaunch:'launch', btnQuickEn:'quickEn', btnQuickMa:'quickMa', btnQuickUr:'quickUr', lblCoverageTitle:'covTitle', btnExitQuiz:'exit', btnNext:'next', lblTestComplete:'testDone', lblResCorrect:'correct', lblResWrong:'wrong', lblResTime:'timeTaken', btnBackHome:'backHome', btnReviseWrong:'reviseWrong', lblAnalyticsTitle:'analyticsTitle', lblSloBreakdown:'sloBreakdown', lblHistoryTitle:'histTitle', navHome:'navHome', navAnalytics:'navAnalytics', navAdmin:'navAdmin', lblAdminTitle:'adminTitle', btnAdmSave:'admSave', btnAdmExport:'admExport', btnAdmReset:'admReset' };
+  const map = { appTitle:'appTitle', appSubTitle:'appSubTitle', lblTotal:'totalQ', lblRemaining:'unusedQ', lblAttempted:'attemptedQ', lblAccuracy:'accuracy', lblStartTest:'startTest', zeroRepBadge:'zeroRep', lblSelectSubject:'subject', lblSelectSLO:'slo', lblNumQ:'numQ', lblMode:'mode', btnLaunch:'launch', btnQuickEn:'quickEn', btnQuickMa:'quickMa', btnQuickUr:'quickUr', lblCoverageTitle:'covTitle', btnExitQuiz:'exit', btnNext:'next', lblTestComplete:'testDone', lblResCorrect:'correct', lblResWrong:'wrong', lblResTime:'timeTaken', btnBackHome:'backHome', btnReviseWrong:'reviseWrong', lblAnalyticsTitle:'analyticsTitle', lblHistoryTitle:'histTitle', navHome:'navHome', navAnalytics:'navAnalytics', navAdmin:'navAdmin', adminTitle:'adminTitle', btnAdmReset:'btnAdmReset' };
   Object.keys(map).forEach(id => { const el = document.getElementById(id); if (el) el.textContent = L[map[id]]; });
   document.getElementById('coverageHead').innerHTML = L.covHead.map(h => `<th>${h}</th>`).join('');
   document.getElementById('sloAnalyticsHead').innerHTML = L.sloHead.map(h => `<th>${h}</th>`).join('');
   document.getElementById('historyHead').innerHTML = L.histHead.map(h => `<th>${h}</th>`).join('');
-  const selSubjVal = document.getElementById('selSubject').value || 'ALL';
+
+  const sVal = document.getElementById('selSubject').value || 'ALL';
   document.getElementById('selSubject').innerHTML = `<option value="ALL">${L.allSubjects}</option><option value="English">${L.subjNames.English}</option><option value="Mathematics">${L.subjNames.Mathematics}</option><option value="Urdu">${L.subjNames.Urdu}</option>`;
-  document.getElementById('selSubject').value = selSubjVal;
-  const selCntVal = document.getElementById('selCount').value || '10';
-  document.getElementById('selCount').innerHTML = [5,10,20,30].map(n => `<option value="${n}">${n}</option>`).join('');
-  document.getElementById('selCount').value = selCntVal;
-  const selModeVal = document.getElementById('selMode').value || 'practice';
+  document.getElementById('selSubject').value = sVal;
+  const cVal = document.getElementById('selCount').value || '10';
+  document.getElementById('selCount').innerHTML = [5,10,15,20].map(n => `<option value="${n}">${n}</option>`).join('');
+  document.getElementById('selCount').value = cVal;
+  const mVal = document.getElementById('selMode').value || 'practice';
   document.getElementById('selMode').innerHTML = Object.entries(L.modes).map(([k,v]) => `<option value="${k}">${v}</option>`).join('');
-  document.getElementById('selMode').value = selModeVal;
-  populateSLOs(); renderDashboard(); renderAnalytics(); renderAdminStats();
+  document.getElementById('selMode').value = mVal;
+  populateSLOs(); renderDashboard(); renderAnalytics(); renderAdmin();
 }
-function setLang(lang) { state.lang = lang; applyLanguageUI(); if (state.activeQuiz) renderCurrentQuestion(true); }
-function switchView(view) {
-  ['home','quiz','result','analytics','admin'].forEach(v => document.getElementById('view-'+v).classList.toggle('hidden', v !== view));
-  ['home','analytics','admin'].forEach(v => { const el = document.getElementById('nav-'+v); if (el) el.classList.toggle('active', v === view); });
-  if (view === 'home') renderDashboard(); if (view === 'analytics') renderAnalytics(); if (view === 'admin') renderAdminStats();
+function setLang(l) { state.lang = l; applyUI(); if (state.activeQuiz) renderQuestion(true); }
+function switchView(v) {
+  ['home','quiz','result','analytics','admin'].forEach(x => document.getElementById('view-'+x).classList.toggle('hidden', x !== v));
+  ['home','analytics','admin'].forEach(x => { const el = document.getElementById('nav-'+x); if (el) el.classList.toggle('active', x === v); });
+  if (v === 'home') renderDashboard(); if (v === 'analytics') renderAnalytics(); if (v === 'admin') renderAdmin();
 }
 function populateSLOs() {
-  const L = I18N[state.lang], subj = document.getElementById('selSubject').value || 'ALL', sel = document.getElementById('selSLO'), prev = sel.value || 'ALL', slos = new Set();
-  state.bank.forEach(q => { if (subj === 'ALL' || q.subject === subj) slos.add(q.slo_en); });
-  sel.innerHTML = `<option value="ALL">${L.allSLOs}</option>` + Array.from(slos).map(sEn => { const sample = state.bank.find(x => x.slo_en === sEn); return `<option value="${sEn}">${state.lang === 'ur' ? sample.slo_ur : sample.slo_en}</option>`; }).join('');
-  if (Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+  const L = I18N[state.lang], subj = document.getElementById('selSubject').value || 'ALL', sel = document.getElementById('selSLO'), prev = sel.value || 'ALL';
+  const map = new Map();
+  state.bank.forEach(q => { if (subj === 'ALL' || q.subject === subj) map.set(q.slo_en, state.lang === 'ur' ? q.slo_ur : q.slo_en); });
+  sel.innerHTML = `<option value="ALL">${L.allSLOs}</option>` + [...map.entries()].map(([en, lbl]) => `<option value="${en}">${lbl}</option>`).join('');
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
 }
 function renderDashboard() {
-  const L = I18N[state.lang], total = state.bank.length, attempted = state.usedIds.size, remaining = Math.max(0, total - attempted);
-  let totAns = 0, totCor = 0; Object.values(state.sloStats).forEach(st => { totAns += st.a; totCor += st.c; });
-  document.getElementById('statTotal').textContent = total; document.getElementById('statRemaining').textContent = remaining;
-  document.getElementById('statAttempted').textContent = attempted; document.getElementById('statAccuracy').textContent = (totAns ? Math.round((totCor / totAns) * 100) : 0) + '%';
-  const targets = { English: 170, Mathematics: 170, Urdu: 160 };
+  const L = I18N[state.lang], total = state.bank.length, att = state.usedIds.size, rem = Math.max(0, total - att);
+  let a = 0, c = 0; Object.values(state.sloStats).forEach(st => { a += st.a; c += st.c; });
+  document.getElementById('statTotal').textContent = total; document.getElementById('statRemaining').textContent = rem;
+  document.getElementById('statAttempted').textContent = att; document.getElementById('statAccuracy').textContent = (a ? Math.round((c/a)*100) : 0) + '%';
   document.getElementById('coverageTable').innerHTML = ['English','Mathematics','Urdu'].map(s => {
     const qs = state.bank.filter(q => q.subject === s), unused = qs.filter(q => !state.usedIds.has(q.question_id)).length;
-    let a = 0, c = 0; const seen = new Set();
-    qs.forEach(q => { const k = `${q.subject}||${q.slo_en}`; if (seen.has(k)) return; seen.add(k); const st = state.sloStats[k]; if (st) { a += st.a; c += st.c; } });
-    return `<tr><td><strong>${L.subjNames[s]}</strong></td><td>${targets[s]}</td><td>${qs.length}</td><td>${unused}</td><td>${a ? Math.round((c / a) * 100) + '%' : '—'}</td></tr>`;
+    let sa = 0, sc = 0; Object.entries(state.sloStats).forEach(([k, v]) => { if (k.startsWith(s+'||')) { sa += v.a; sc += v.c; } });
+    return `<tr><td><strong>${L.subjNames[s]}</strong></td><td>${qs.length}</td><td>${unused}</td><td>${sa ? Math.round((sc/sa)*100)+'%' : '—'}</td></tr>`;
   }).join('');
 }
-function quickStart(subj) { document.getElementById('selSubject').value = subj; populateSLOs(); document.getElementById('selMode').value = 'practice'; startQuiz(); }
+function quickStart(s) { document.getElementById('selSubject').value = s; populateSLOs(); document.getElementById('selMode').value = 'practice'; startQuiz(); }
 function startWrongRevision() { document.getElementById('selSubject').value = 'ALL'; document.getElementById('selSLO').value = 'ALL'; document.getElementById('selMode').value = 'wrong'; switchView('home'); startQuiz(); }
 
 function startQuiz() {
   const L = I18N[state.lang], subj = document.getElementById('selSubject').value, slo = document.getElementById('selSLO').value, count = parseInt(document.getElementById('selCount').value, 10), mode = document.getElementById('selMode').value;
   document.getElementById('homeAlert').innerHTML = '';
-  const selected = selectEligibleQuestions({ subject: subj, slo, count, mode });
-  if (!selected.length) { document.getElementById('homeAlert').innerHTML = `<div class="alert alert-warn">${L.noUnused}</div>`; return; }
-  state.activeQuiz = { questions: selected, sessionSeenIds: new Set(), index: 0, correct: 0, wrong: 0, selectedIdx: null, mode, subject: subj, timeLeft: mode === 'timed' ? selected.length * 60 : null };
+  const qs = selectQuestions({ subject: subj, slo, count, mode });
+  if (!qs.length) { document.getElementById('homeAlert').innerHTML = `<div class="alert alert-warn">${L.noUnused}</div>`; return; }
+  state.activeQuiz = { questions: qs, index: 0, correct: 0, wrong: 0, selectedIdx: null, mode, subject: subj, timeLeft: mode === 'timed' ? qs.length * 60 : null };
   state.startTime = Date.now(); clearInterval(state.timerInterval);
   if (mode === 'timed') {
     state.timerInterval = setInterval(() => {
       state.activeQuiz.timeLeft--;
-      document.getElementById('qTimer').textContent = `⏱ ${Math.floor(state.activeQuiz.timeLeft / 60)}:${String(state.activeQuiz.timeLeft % 60).padStart(2,'0')}`;
+      document.getElementById('qTimer').textContent = `⏱ ${Math.floor(state.activeQuiz.timeLeft/60)}:${String(state.activeQuiz.timeLeft%60).padStart(2,'0')}`;
       if (state.activeQuiz.timeLeft <= 0) finishQuiz();
     }, 1000);
   } else document.getElementById('qTimer').textContent = '';
-  switchView('quiz'); renderCurrentQuestion(false);
+  switchView('quiz'); renderQuestion(false);
 }
-function markQuestionDisplayed(q) {
-  const qz = state.activeQuiz; if (!qz || qz.mode === 'revision') return;
-  qz.sessionSeenIds.add(q.question_id); state.usedIds.add(q.question_id); state.seenFingerprints.add(q.semantic_fingerprint); saveUserHistory();
-}
-function renderCurrentQuestion(preserveSelection) {
+function renderQuestion(preserve) {
   const L = I18N[state.lang], isUr = state.lang === 'ur', qz = state.activeQuiz, q = qz.questions[qz.index];
-  markQuestionDisplayed(q);
+  if (qz.mode !== 'revision') { state.usedIds.add(q.question_id); state.seenFPs.add(q.fp); saveHistory(); }
   document.getElementById('qSubjectPill').textContent = L.subjNames[q.subject];
   document.getElementById('qSloPill').textContent = isUr ? q.slo_ur : q.slo_en;
   document.getElementById('qDiffPill').textContent = L.diffNames[q.difficulty] || q.difficulty;
-  document.getElementById('qCounter').textContent = `${qz.index + 1} / ${qz.questions.length}`;
+  document.getElementById('qCounter').textContent = `${qz.index+1} / ${qz.questions.length}`;
   document.getElementById('qIdTag').textContent = `${L.idPrefix}: ${q.question_id} • ${L.topicPrefix}: ${isUr ? q.topic_ur : q.topic_en}`;
-  document.getElementById('quizProgress').style.width = `${(qz.index / qz.questions.length) * 100}%`;
+  document.getElementById('quizProgress').style.width = `${(qz.index/qz.questions.length)*100}%`;
   document.getElementById('qStatement').textContent = isUr ? q.q_ur : q.q_en;
-  const labels = isUr ? ['الف', 'ب', 'ج', 'د'] : ['A', 'B', 'C', 'D'];
+  const labels = isUr ? ['الف','ب','ج','د'] : ['A','B','C','D'];
   const opts = isUr ? q.opts_ur : q.opts_en;
-  document.getElementById('qOptions').innerHTML = opts.map((opt, idx) => `<button class="opt-btn" onclick="selectOption(${idx})">${labels[idx]}. ${opt}</button>`).join('');
-  if (preserveSelection && qz.selectedIdx !== null) {
-    document.querySelectorAll('#qOptions .opt-btn').forEach((b, i) => { b.disabled = true; if (i === q.ans) b.classList.add('correct'); else if (i === qz.selectedIdx) b.classList.add('wrong'); });
-    const expBox = document.getElementById('qExplanation'); expBox.innerHTML = `<strong>${L.expLabel}</strong> ${isUr ? q.exp_ur : q.exp_en}`; expBox.classList.remove('hidden'); document.getElementById('btnNext').classList.remove('hidden');
+  document.getElementById('qOptions').innerHTML = opts.map((o,i) => `<button class="opt-btn" onclick="answer(${i})">${labels[i]}. ${o}</button>`).join('');
+  if (preserve && qz.selectedIdx !== null) {
+    document.querySelectorAll('#qOptions .opt-btn').forEach((b,i) => { b.disabled = true; if (i===q.ans) b.classList.add('correct'); else if (i===qz.selectedIdx) b.classList.add('wrong'); });
+    const ex = document.getElementById('qExplanation'); ex.innerHTML = `<strong>${L.expLabel}</strong> ${isUr ? q.exp_ur : q.exp_en}`; ex.classList.remove('hidden'); document.getElementById('btnNext').classList.remove('hidden');
   } else { qz.selectedIdx = null; document.getElementById('qExplanation').classList.add('hidden'); document.getElementById('btnNext').classList.add('hidden'); }
 }
-function selectOption(idx) {
-  const L = I18N[state.lang], isUr = state.lang === 'ur', qz = state.activeQuiz; if (qz.selectedIdx !== null) return; qz.selectedIdx = idx;
+function answer(i) {
+  const L = I18N[state.lang], isUr = state.lang === 'ur', qz = state.activeQuiz; if (qz.selectedIdx !== null) return; qz.selectedIdx = i;
   const q = qz.questions[qz.index];
-  document.querySelectorAll('#qOptions .opt-btn').forEach((b, i) => { b.disabled = true; if (i === q.ans) b.classList.add('correct'); else if (i === idx) b.classList.add('wrong'); });
-  state.usedIds.add(q.question_id); state.seenFingerprints.add(q.semantic_fingerprint);
-  const key = `${q.subject}||${q.slo_en}`; if (!state.sloStats[key]) state.sloStats[key] = { a: 0, c: 0 }; state.sloStats[key].a++;
-  if (idx === q.ans) { qz.correct++; state.sloStats[key].c++; state.wrongIds.delete(q.question_id); } else { qz.wrong++; state.wrongIds.add(q.question_id); }
-  saveUserHistory();
-  const expBox = document.getElementById('qExplanation'); expBox.innerHTML = `<strong>${L.expLabel}</strong> ${isUr ? q.exp_ur : q.exp_en}`; expBox.classList.remove('hidden'); document.getElementById('btnNext').classList.remove('hidden');
+  document.querySelectorAll('#qOptions .opt-btn').forEach((b,k) => { b.disabled = true; if (k===q.ans) b.classList.add('correct'); else if (k===i) b.classList.add('wrong'); });
+  const key = `${q.subject}||${q.slo_en}`; if (!state.sloStats[key]) state.sloStats[key] = { a:0, c:0 }; state.sloStats[key].a++;
+  if (i === q.ans) { qz.correct++; state.sloStats[key].c++; state.wrongIds.delete(q.question_id); } else { qz.wrong++; state.wrongIds.add(q.question_id); }
+  saveHistory();
+  const ex = document.getElementById('qExplanation'); ex.innerHTML = `<strong>${L.expLabel}</strong> ${isUr ? q.exp_ur : q.exp_en}`; ex.classList.remove('hidden'); document.getElementById('btnNext').classList.remove('hidden');
 }
-function nextQuestion() { const qz = state.activeQuiz; qz.index++; if (qz.index >= qz.questions.length) finishQuiz(); else renderCurrentQuestion(false); }
+function nextQuestion() { const qz = state.activeQuiz; qz.index++; if (qz.index >= qz.questions.length) finishQuiz(); else renderQuestion(false); }
 function quitQuiz() { clearInterval(state.timerInterval); state.activeQuiz = null; switchView('home'); }
 function finishQuiz() {
-  clearInterval(state.timerInterval); const L = I18N[state.lang], qz = state.activeQuiz, total = qz.questions.length, pct = Math.round((qz.correct / total) * 100), elapsed = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
-  state.sessions.unshift({ date: new Date().toLocaleDateString(), subject: qz.subject, mode: qz.mode, score: `${qz.correct}/${total}`, pct }); saveUserHistory();
+  clearInterval(state.timerInterval); const L = I18N[state.lang], qz = state.activeQuiz, total = qz.questions.length, pct = Math.round((qz.correct/total)*100), el = Math.max(1, Math.round((Date.now()-state.startTime)/1000));
+  state.sessions.unshift({ date: new Date().toLocaleDateString(), subject: qz.subject, mode: qz.mode, score: `${qz.correct}/${total}`, pct }); saveHistory();
   document.getElementById('resScore').textContent = `${qz.correct} / ${total}`; document.getElementById('resPct').textContent = `${L.pctLabel}: ${pct}%`;
-  document.getElementById('resCorrect').textContent = qz.correct; document.getElementById('resWrong').textContent = qz.wrong; document.getElementById('resTime').textContent = `${elapsed}s`;
+  document.getElementById('resCorrect').textContent = qz.correct; document.getElementById('resWrong').textContent = qz.wrong; document.getElementById('resTime').textContent = `${el}s`;
   state.activeQuiz = null; switchView('result');
 }
 function renderAnalytics() {
   const L = I18N[state.lang];
-  const rows = Object.entries(state.sloStats).map(([k, v]) => { const [subj, sloEn] = k.split('||'); const sample = state.bank.find(x => x.slo_en === sloEn); return `<tr><td>${L.subjNames[subj] || subj}</td><td>${state.lang === 'ur' && sample ? sample.slo_ur : sloEn}</td><td>${v.a}</td><td>${v.c}</td><td><strong>${Math.round((v.c / v.a) * 100)}%</strong></td></tr>`; }).join('');
+  const rows = Object.entries(state.sloStats).map(([k,v]) => { const [s,sloEn] = k.split('||'); const q = state.bank.find(x=>x.slo_en===sloEn); return `<tr><td>${L.subjNames[s]||s}</td><td>${state.lang==='ur'&&q?q.slo_ur:sloEn}</td><td>${v.a}</td><td>${v.c}</td><td><strong>${Math.round((v.c/v.a)*100)}%</strong></td></tr>`; }).join('');
   document.getElementById('sloAnalyticsTable').innerHTML = rows || `<tr><td colspan="5">${L.noAttempts}</td></tr>`;
-  const hRows = state.sessions.slice(0, 20).map(s => `<tr><td>${s.date}</td><td>${L.subjNames[s.subject] || L.allSubjects}</td><td>${L.modes[s.mode] || s.mode}</td><td>${s.score}</td><td>${s.pct}%</td></tr>`).join('');
+  const hRows = state.sessions.slice(0,20).map(s => `<tr><td>${s.date}</td><td>${L.subjNames[s.subject]||L.allSubjects}</td><td>${L.modes[s.mode]||s.mode}</td><td>${s.score}</td><td>${s.pct}%</td></tr>`).join('');
   document.getElementById('historyTable').innerHTML = hRows || `<tr><td colspan="5">${L.noSessions}</td></tr>`;
 }
-function renderAdminStats() {
-  const en = state.bank.filter(q => q.subject === 'English').length, ma = state.bank.filter(q => q.subject === 'Mathematics').length, ur = state.bank.filter(q => q.subject === 'Urdu').length;
-  document.getElementById('adminStats').innerHTML = `<strong>Bank:</strong> ${state.bank.length} MCQs (EN: ${en}, MA: ${ma}, UR: ${ur}) • Unique IDs: ${new Set(state.bank.map(q => q.question_id)).size}`;
+function renderAdmin() {
+  const en = state.bank.filter(q=>q.subject==='English').length, ma = state.bank.filter(q=>q.subject==='Mathematics').length, ur = state.bank.filter(q=>q.subject==='Urdu').length;
+  document.getElementById('adminStats').innerHTML = `<strong>Unique Bank:</strong> ${state.bank.length} (EN: ${en}, MA: ${ma}, UR: ${ur})`;
 }
-function adminAddQuestion() {
-  const msg = document.getElementById('adminMsg'), id = `UKS5-CUS-${Date.now().toString().slice(-4)}`;
-  const q = enrichQuestion({
-    id, question_id: id, subject: document.getElementById('admSubject').value,
-    slo_en: document.getElementById('admSLOEn').value.trim(), slo_ur: document.getElementById('admSLOUr').value.trim(),
-    topic_en: 'Custom', topic_ur: 'کسٹم', difficulty: 'Medium',
-    q_en: document.getElementById('admQEn').value.trim(), q_ur: document.getElementById('admQUr').value.trim(),
-    opts_en: [0,1,2,3].map(i => document.getElementById('admOptEn'+i).value.trim()),
-    opts_ur: [0,1,2,3].map(i => document.getElementById('admOptUr'+i).value.trim()),
-    ans: parseInt(document.getElementById('admCorrect').value, 10),
-    exp_en: document.getElementById('admExpEn').value.trim(), exp_ur: document.getElementById('admExpUr').value.trim()
-  });
-  if (!q.q_en || !q.q_ur || !q.exp_en || !q.exp_ur || q.opts_en.some(x=>!x) || q.opts_ur.some(x=>!x)) { msg.innerHTML = `<div class="alert alert-warn">Complete English and Urdu fields are required.</div>`; return; }
-  state.bank.push(q);
-  const custom = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); custom.push(q); localStorage.setItem(CUSTOM_KEY, JSON.stringify(custom));
-  msg.innerHTML = `<div class="alert alert-ok">Saved: ${q.question_id}</div>`;
-  renderAdminStats(); populateSLOs(); renderDashboard();
-}
-function runAutomatedDuplicateAudit() {
-  const dist = [0, 0, 0, 0]; state.bank.forEach(q => dist[q.ans]++);
-  const missingExp = state.bank.filter(q => !q.exp_en || !q.exp_ur).length;
+function runAudit() {
+  const dist = [0,0,0,0]; state.bank.forEach(q => dist[q.ans]++);
   const out = document.getElementById('auditOutput'); out.classList.remove('hidden');
-  out.textContent = `Bank: ${state.bank.length} | Unique IDs: ${new Set(state.bank.map(q=>q.question_id)).size} | Missing Exp: ${missingExp} | A/B/C/D: ${dist.join('/')}`;
+  out.textContent = `Total Unique: ${state.bank.length} | Unique FPs: ${new Set(state.bank.map(q=>q.fp)).size} | A/B/C/D: ${dist.join('/')}`;
 }
-function exportBankJSON() {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state.bank, null, 2)], { type: 'application/json' }));
-  a.download = 'uks-class5-mcqs-510.json'; a.click();
+function exportJSON() {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state.bank,null,2)],{type:'application/json'}));
+  a.download = 'uks-unique-mcqs.json'; a.click();
 }
-function exportBankCSV() {
-  let csv = 'question_id,subject,slo_en,ans,q_en,q_ur\n';
-  state.bank.forEach(q => { csv += `"${q.question_id}","${q.subject}","${q.slo_en}",${q.ans},"${q.q_en.replace(/"/g,'""')}","${q.q_ur.replace(/"/g,'""')}"\n`; });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-  a.download = 'uks-class5-mcqs-510.csv'; a.click();
+function resetHistory() {
+  if (!confirm(state.lang==='ur'?'ریکارڈ مٹانا ہے؟':'Reset history?')) return;
+  state.usedIds.clear(); state.seenFPs.clear(); state.wrongIds.clear(); state.sloStats = {}; state.sessions = [];
+  saveHistory(); renderDashboard(); renderAnalytics();
 }
-function resetStudentHistory() {
-  if (!confirm(state.lang === 'ur' ? 'کیا ریکارڈ مٹانا ہے؟' : 'Reset history?')) return;
-  state.usedIds.clear(); state.seenFingerprints.clear(); state.wrongIds.clear(); state.sloStats = {}; state.sessions = [];
-  saveUserHistory(); renderDashboard(); renderAnalytics();
-}
-(async function initApp() {
-  state.bank = buildQuestionBank();
-  loadCustomQuestions();
-  await loadUserHistory();
-  applyLanguageUI();
-})();
+(async function init() { state.bank = buildUniqueBank(); await loadHistory(); applyUI(); })();
 </script>
 </body>
 </html>
