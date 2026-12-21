@@ -71,7 +71,10 @@
 <script>
 window.addEventListener('error', function (e) {
   const b = document.getElementById('errorBanner');
-  if (b) { b.style.display = 'block'; b.textContent = 'Runtime Error: ' + (e.message || e.type); }
+  if (b) {
+    b.style.display = 'block';
+    b.textContent = 'Runtime Error: ' + (e.message || e.type) + (e.lineno ? ' (Line ' + e.lineno + ':' + e.colno + ')' : '');
+  }
 });
 </script>
 </head>
@@ -241,9 +244,9 @@ const I18N = {
   }
 };
 
-const BANK_VERSION = 'uks_c5_v9_510_clean';
-const STORAGE_PREFIX = 'uks_c5_u9_';
-const IDB_NAME = 'UKS_DB_v9';
+const BANK_VERSION = 'uks_c5_v10_510_clean';
+const STORAGE_PREFIX = 'uks_c5_u10_';
+const IDB_NAME = 'UKS_DB_v10';
 const IDB_STORE = 'history';
 
 let state = {
@@ -311,7 +314,7 @@ function build510Bank() {
     seenQ.add(key);
     const cleanEn = ensureUniqueOptions(opts_en, ans, false);
     const cleanUr = ensureUniqueOptions(opts_ur, ans, true);
-    const id = `UKS9-${subject.slice(0,3).toUpperCase()}-${String(n++).padStart(4,'0')}`;
+    const id = `UKS10-${subject.slice(0,3).toUpperCase()}-${String(n++).padStart(4,'0')}`;
     const sh = shuffleDet(cleanEn, cleanUr, ans, id);
     bank.push({
       id, question_id: id, subject, slo_en, slo_ur, topic_en, topic_ur, difficulty: diff,
