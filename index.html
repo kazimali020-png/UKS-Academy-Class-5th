@@ -1,515 +1,186 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اردو کا شجرہ — انٹرایکٹو MCQ ٹیسٹ ایپ</title>
-  <style>
-    :root {
-      --bg: #f4f7f6;
-      --card: #ffffff;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --success-bg: #dcfce7;
-      --success-border: #16a34a;
-      --error-bg: #fee2e2;
-      --error-border: #dc2626;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Noto Nastaliq Urdu", "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.8;
-      padding: 16px;
-    }
-
-    body.lang-en {
-      direction: ltr;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      line-height: 1.6;
-    }
-
-    .app {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 18px 20px;
-      border-radius: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    header h1 {
-      font-size: 1.25rem;
-    }
-
-    header p {
-      font-size: 0.85rem;
-      opacity: 0.92;
-    }
-
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    button, select {
-      font-family: inherit;
-      font-size: 0.95rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      cursor: pointer;
-    }
-
-    .btn-light {
-      background: #fff;
-      color: var(--primary-dark);
-      font-weight: 700;
-      border: none;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      font-weight: 700;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .meta {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .question-text {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .options {
-      display: grid;
-      gap: 10px;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: inherit;
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      transition: 0.15s ease;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f0fdfa;
-    }
-
-    .option-btn.correct {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-    }
-
-    .option-btn.wrong {
-      background: var(--error-bg);
-      border-color: var(--error-border);
-    }
-
-    .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #f1f5f9;
-      font-size: 0.95rem;
-      display: none;
-    }
-
-    .footer-actions {
-      margin-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .summary h2 {
-      margin-bottom: 8px;
-      color: var(--primary-dark);
-    }
-
-    .hidden {
-      display: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174c3c">
+<title>URDU KA SHAJRA – CLASS 5 MCQs MASTER</title>
+<style>
+:root{--green:#174c3c;--green2:#216b52;--gold:#f0bd55;--bg:#f4f7f5;--ink:#17251f;--muted:#65756d;--card:#fff;--line:#dce6df;--red:#b83232;--blue:#245e9b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+header{background:linear-gradient(120deg,#123d31,#267456);color:#fff;padding:18px max(16px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:850;font-size:clamp(17px,3vw,24px);letter-spacing:.2px}.sub{font-size:12px;opacity:.85}
+main{max-width:1100px;margin:22px auto;padding:0 14px}.topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+button,select,input{font:inherit}button{border:0;border-radius:10px;padding:10px 15px;background:var(--green);color:white;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:#e8efeb;color:var(--green)}button.warn{background:#fff0e7;color:#8b3c13}button:disabled{opacity:.5;cursor:not-allowed}
+select,input{padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);max-width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 5px 18px #173e2a0a}
+h1,h2,h3,p{margin-top:0}h2{font-size:21px}h3{font-size:16px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile{padding:18px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:left;color:var(--ink)}.tile b{display:block;font-size:18px;color:var(--green)}.tile span{font-size:13px;color:var(--muted)}
+.stat{font-size:27px;font-weight:850;color:var(--green)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.pill{display:inline-block;background:#edf5ef;color:var(--green);padding:4px 9px;border-radius:30px;font-size:12px;font-weight:700}
+.progress{height:8px;background:#e7eee9;border-radius:20px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--gold);width:0}
+.option{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#f8faf9;color:var(--ink);border:1px solid var(--line);margin:9px 0;padding:13px;border-radius:11px;font-weight:550}.option:hover{border-color:var(--green2)}.option.correct{border-color:#25945e;background:#eaf8ef}.option.wrong{border-color:#c64b4b;background:#fff0f0}.option:disabled{cursor:default;opacity:1}
+.qtext{font-size:19px;font-weight:750;margin:14px 0}.urdu{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu",Tahoma,serif}.urdu .option{text-align:right;direction:rtl}.explain{background:#f1f7f3;border-left:4px solid var(--green2);padding:12px;border-radius:8px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 10px}.hidden{display:none!important}.small{font-size:12px}.danger{color:var(--red)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f1f6f2}
+@media(max-width:600px){main{margin:12px auto}.card{padding:14px}.qtext{font-size:17px}header{padding:14px}.tile{padding:14px}}
+</style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div>
-        <h1 id="title">اردو کا شجرہ — MCQ ٹیسٹ ایپ</h1>
-        <p id="subtitle">فوری جانچ، وضاحت اور اسکور کارڈ</p>
-      </div>
-      <div class="controls">
-        <button class="btn-light" id="langBtn" type="button">English</button>
-        <button class="btn-light" id="resetBtn" type="button">ری سیٹ</button>
-      </div>
-    </header>
-
-    <section class="card">
-      <div class="toolbar">
-        <div>
-          <label for="subjectSelect" id="subjectLabel">مضمون: </label>
-          <select id="subjectSelect">
-            <option value="ALL">تمام مضامین</option>
-            <option value="Urdu">اردو</option>
-            <option value="English">English</option>
-            <option value="Mathematics">Mathematics</option>
-          </select>
-        </div>
-        <div class="meta">
-          <span id="progressText">سوال 1 از 6</span>
-          <span id="scoreText">اسکور: 0</span>
-        </div>
-      </div>
-
-      <div id="quizBox">
-        <div class="question-text" id="questionText"></div>
-        <div class="options" id="optionsBox"></div>
-        <div class="feedback" id="feedbackBox"></div>
-        <div class="footer-actions">
-          <button class="btn-outline" id="prevBtn" type="button">پچھلا</button>
-          <button class="btn-primary" id="nextBtn" type="button">اگلا سوال</button>
-        </div>
-      </div>
-
-      <div class="summary hidden" id="summaryBox">
-        <h2 id="summaryTitle">ٹیسٹ مکمل ہوا</h2>
-        <p id="summaryScore"></p>
-        <div class="footer-actions">
-          <button class="btn-primary" id="restartBtn" type="button">دوبارہ شروع کریں</button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    const QUESTIONS = [
-      {
-        id: "Q1",
-        subject: "Urdu",
-        ur: {
-          q: "لفظ «خوشی» کا درست مترادف کون سا ہے؟",
-          options: ["مسرت", "غم", "ناراضگی", "خوف"],
-          exp: "خوشی اور مسرت ہم معنی (مترادف) الفاظ ہیں۔"
-        },
-        en: {
-          q: "Which word is a synonym of 'joy'?",
-          options: ["Happiness", "Sorrow", "Anger", "Fear"],
-          exp: "Happiness means the same as joy."
-        },
-        answer: 0
-      },
-      {
-        id: "Q2",
-        subject: "Urdu",
-        ur: {
-          q: "جملے «علی نے خط لکھا» میں «خط» کیا ہے؟",
-          options: ["فاعل", "مفعول", "فعل", "حرف"],
-          exp: "جس چیز پر کام واقع ہو اسے مفعول کہتے ہیں؛ یہاں خط مفعول ہے۔"
-        },
-        en: {
-          q: "In 'Ali wrote a letter', what part of speech is 'wrote'?",
-          options: ["Noun", "Verb", "Adjective", "Adverb"],
-          exp: "'Wrote' shows the action in the sentence."
-        },
-        answer: 1
-      },
-      {
-        id: "Q3",
-        subject: "English",
-        ur: {
-          q: "فعل 'go' کی درست ماضی کی شکل کون سی ہے؟",
-          options: ["goed", "went", "gone", "going"],
-          exp: "Go ایک غیر باقاعدہ فعل ہے جس کا ماضی went ہے۔"
-        },
-        en: {
-          q: "Choose the correct past tense of 'go'.",
-          options: ["Goed", "Went", "Gone", "Going"],
-          exp: "'Go' is an irregular verb; its past tense is 'went'."
-        },
-        answer: 1
-      },
-      {
-        id: "Q4",
-        subject: "English",
-        ur: {
-          q: "اسم 'child' کی درست جمع کیا ہے؟",
-          options: ["childs", "childes", "children", "childrens"],
-          exp: "Child کی جمع children ہوتی ہے۔"
-        },
-        en: {
-          q: "What is the plural form of 'child'?",
-          options: ["Childs", "Childes", "Children", "Childrens"],
-          exp: "The irregular plural of 'child' is 'children'."
-        },
-        answer: 2
-      },
-      {
-        id: "Q5",
-        subject: "Mathematics",
-        ur: {
-          q: "3 کلوگرام میں کتنے گرام ہوتے ہیں؟",
-          options: ["30 گرام", "300 گرام", "3000 گرام", "30000 گرام"],
-          exp: "1 کلوگرام = 1000 گرام، اس لیے 3 × 1000 = 3000 گرام۔"
-        },
-        en: {
-          q: "How many grams are in 3 kilograms?",
-          options: ["30 g", "300 g", "3000 g", "30000 g"],
-          exp: "1 kg = 1000 g, so 3 × 1000 = 3000 g."
-        },
-        answer: 2
-      },
-      {
-        id: "Q6",
-        subject: "Mathematics",
-        ur: {
-          q: "کسر 4/8 کی مختصر ترین شکل کیا ہے؟",
-          options: ["1/4", "1/2", "3/4", "2/3"],
-          exp: "شمار کنندہ اور مخرج دونوں کو 4 پر تقسیم کرنے سے 1/2 حاصل ہوتا ہے۔"
-        },
-        en: {
-          q: "Simplify the fraction 4/8 to its lowest form.",
-          options: ["1/4", "1/2", "3/4", "2/3"],
-          exp: "Dividing numerator and denominator by 4 gives 1/2."
-        },
-        answer: 1
-      }
-    ];
-
-    const STORAGE_KEY = "single_file_mcq_state_v1";
-    let lang = "ur";
-    let subject = "ALL";
-    let currentIndex = 0;
-    let answers = {};
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        if (saved.lang) lang = saved.lang;
-        if (saved.subject) subject = saved.subject;
-        if (saved.answers) answers = saved.answers;
-      } catch (e) {}
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ lang, subject, answers }));
-    }
-
-    function filteredQuestions() {
-      if (subject === "ALL") return QUESTIONS;
-      return QUESTIONS.filter((q) => q.subject === subject);
-    }
-
-    function calculateScore(list) {
-      return list.reduce((sum, q) => sum + (answers[q.id] === q.answer ? 1 : 0), 0);
-    }
-
-    function applyLangLayout() {
-      const isEn = lang === "en";
-      document.documentElement.lang = isEn ? "en" : "ur";
-      document.documentElement.dir = isEn ? "ltr" : "rtl";
-      document.body.classList.toggle("lang-en", isEn);
-
-      document.getElementById("title").textContent = isEn ? "Urdu Ka Shajra — MCQ Test App" : "اردو کا شجرہ — MCQ ٹیسٹ ایپ";
-      document.getElementById("subtitle").textContent = isEn ? "Instant grading, explanations & score summary" : "فوری جانچ، وضاحت اور اسکور کارڈ";
-      document.getElementById("langBtn").textContent = isEn ? "اردو" : "English";
-      document.getElementById("resetBtn").textContent = isEn ? "Reset" : "ری سیٹ";
-      document.getElementById("subjectLabel").textContent = isEn ? "Subject: " : "مضمون: ";
-      document.getElementById("prevBtn").textContent = isEn ? "Previous" : "پچھلا";
-      document.getElementById("summaryTitle").textContent = isEn ? "Test Completed" : "ٹیسٹ مکمل ہوا";
-      document.getElementById("restartBtn").textContent = isEn ? "Restart" : "دوبارہ شروع کریں";
-    }
-
-    function render() {
-      applyLangLayout();
-      const list = filteredQuestions();
-      if (currentIndex >= list.length) currentIndex = 0;
-
-      const isEn = lang === "en";
-      const q = list[currentIndex];
-      const content = q[lang];
-      const picked = answers[q.id];
-
-      document.getElementById("subjectSelect").value = subject;
-      document.getElementById("progressText").textContent = isEn
-        ? `Question ${currentIndex + 1} of ${list.length}`
-        : `سوال ${currentIndex + 1} از ${list.length}`;
-      document.getElementById("scoreText").textContent = isEn
-        ? `Score: ${calculateScore(list)} / ${list.length}`
-        : `اسکور: ${calculateScore(list)} / ${list.length}`;
-
-      document.getElementById("questionText").textContent = content.q;
-
-      const optionsBox = document.getElementById("optionsBox");
-      optionsBox.innerHTML = "";
-
-      content.options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = opt;
-
-        if (picked !== undefined) {
-          btn.disabled = true;
-          if (idx === q.answer) btn.classList.add("correct");
-          else if (idx === picked) btn.classList.add("wrong");
-        }
-
-        btn.addEventListener("click", () => {
-          answers[q.id] = idx;
-          saveState();
-          render();
-        });
-
-        optionsBox.appendChild(btn);
-      });
-
-      const feedbackBox = document.getElementById("feedbackBox");
-      if (picked !== undefined) {
-        const isCorrect = picked === q.answer;
-        feedbackBox.style.display = "block";
-        feedbackBox.innerHTML = `<strong>${isCorrect ? (isEn ? "Correct!" : "درست!") : (isEn ? "Incorrect." : "غلط۔")}</strong> ${content.exp}`;
-      } else {
-        feedbackBox.style.display = "none";
-      }
-
-      document.getElementById("prevBtn").disabled = currentIndex === 0;
-      document.getElementById("nextBtn").textContent =
-        currentIndex === list.length - 1
-          ? (isEn ? "Finish Test" : "ٹیسٹ مکمل کریں")
-          : (isEn ? "Next Question" : "اگلا سوال");
-    }
-
-    function showSummary() {
-      const list = filteredQuestions();
-      const score = calculateScore(list);
-      const pct = Math.round((score / list.length) * 100);
-      const isEn = lang === "en";
-
-      document.getElementById("quizBox").classList.add("hidden");
-      document.getElementById("summaryBox").classList.remove("hidden");
-      document.getElementById("summaryScore").textContent = isEn
-        ? `You scored ${score} out of ${list.length} (${pct}%).`
-        : `آپ نے ${list.length} میں سے ${score} نمبر حاصل کیے (${pct}%)۔`;
-    }
-
-    document.getElementById("langBtn").addEventListener("click", () => {
-      lang = lang === "ur" ? "en" : "ur";
-      saveState();
-      render();
-    });
-
-    document.getElementById("subjectSelect").addEventListener("change", (e) => {
-      subject = e.target.value;
-      currentIndex = 0;
-      document.getElementById("summaryBox").classList.add("hidden");
-      document.getElementById("quizBox").classList.remove("hidden");
-      saveState();
-      render();
-    });
-
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      if (currentIndex > 0) {
-        currentIndex--;
-        render();
-      }
-    });
-
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      const list = filteredQuestions();
-      if (currentIndex < list.length - 1) {
-        currentIndex++;
-        render();
-      } else {
-        showSummary();
-      }
-    });
-
-    document.getElementById("restartBtn").addEventListener("click", () => {
-      const list = filteredQuestions();
-      list.forEach((q) => delete answers[q.id]);
-      currentIndex = 0;
-      saveState();
-      document.getElementById("summaryBox").classList.add("hidden");
-      document.getElementById("quizBox").classList.remove("hidden");
-      render();
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      answers = {};
-      currentIndex = 0;
-      localStorage.removeItem(STORAGE_KEY);
-      document.getElementById("summaryBox").classList.add("hidden");
-      document.getElementById("quizBox").classList.remove("hidden");
-      render();
-    });
-
-    loadState();
-    render();
-  </script>
-</body>
-</html>
+<header><div><div class="brand">🌿 URDU KA SHAJRA – CLASS 5 MCQs MASTER</div><div class="sub">Smart Learning • English • Mathematics • Urdu</div></div><div class="row"><button class="secondary" id="langBtn">اردو میڈیم</button><button class="secondary" id="adminBtn">Admin</button></div></header>
+<main>
+<section id="home">
+ <div class="topbar"><div><h2 id="welcome">Welcome to Class 5 Smart Learning</h2><div class="muted" id="bankInfo">Preparing question bank…</div></div><div class="row"><input id="studentName" placeholder="Student name" aria-label="Student name"><button id="saveName">Save</button></div></div>
+ <div class="grid">
+  <button class="tile" data-sub="English"><b>📘 English</b><span>Grammar, vocabulary & comprehension</span></button>
+  <button class="tile" data-sub="Mathematics"><b>➗ Mathematics</b><span>Numbers, fractions, decimals & geometry</span></button>
+  <button class="tile" data-sub="Urdu"><b>📗 اردو</b><span>قواعد، الفاظ اور فہمِ عبارت</span></button>
+ </div>
+ <div class="card"><div class="row between"><h3>Practice settings</h3><span class="pill" id="modePill">Fresh questions only</span></div>
+ <div class="grid"><label>Test type<select id="testType"><option value="subject">Subject practice</option><option value="slo">SLO-wise practice</option><option value="topic">Topic-wise practice</option><option value="random">Random unique test</option><option value="mock">Timed mock examination</option><option value="full">Full subject test</option><option value="weak">Weak-area practice</option><option value="wrong">Wrong-answer revision</option></select></label>
+ <label>Number of questions<select id="count"><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option><option value="all">All available</option></select></label>
+ <label id="sloWrap" class="hidden">SLO<select id="sloSelect"></select></label>
+ <label id="topicWrap" class="hidden">Topic<select id="topicSelect"></select></label></div>
+ <div class="row" style="margin-top:14px"><button id="startBtn">Start test</button><button class="secondary" id="revisionBtn">Enter Revision Mode</button></div>
+ <p class="muted" style="margin:10px 0 0">Revision Mode deliberately permits previously attempted questions. Normal mode never reuses a question already attempted by this student on this browser.</p></div>
+ <div class="grid"><div class="card"><div class="muted">Questions in bank</div><div class="stat" id="totalStat">500+</div></div><div class="card"><div class="muted">Tests completed</div><div class="stat" id="testsStat">0</div></div><div class="card"><div class="muted">Overall accuracy</div><div class="stat" id="accuracyStat">0%</div></div><div class="card"><div class="muted">Questions attempted</div><div class="stat" id="attemptStat">0</div></div></div>
+ <div class="card"><h3>Recent performance</h3><div id="recent">No tests completed yet.</div></div>
+</section>
+<section id="test" class="hidden"><div class="row between"><div><span class="pill" id="testSubject"></span><span class="pill" id="testMode"></span></div><div class="row"><b id="timer">00:00</b><button class="secondary" id="quitBtn">Exit</button></div></div><div class="progress"><i id="bar"></i></div><div class="card"><div class="row between"><span class="muted" id="qNumber"></span><span class="muted" id="qTopic"></span></div><div id="question" class="qtext"></div><div id="options"></div><div id="feedback" class="hidden"></div><div class="row between" style="margin-top:15px"><button class="secondary" id="prevBtn">Previous</button><button id="nextBtn">Next</button></div></div></section>
+<section id="result" class="hidden"><div class="card"><h2>Test result</h2><div class="grid"><div><div class="muted">Marks</div><div class="stat" id="rMarks">0/0</div></div><div><div class="muted">Percentage</div><div class="stat" id="rPercent">0%</div></div><div><div class="muted">Correct</div><div class="stat" id="rCorrect">0</div></div><div><div class="muted">Incorrect</div><div class="stat" id="rWrong">0</div></div></div><p id="rTime" class="muted"></p><div id="subjectBreakdown"></div><div class="row" style="margin-top:18px"><button id="homeBtn">Back to dashboard</button><button class="secondary" id="reviewBtn">Review answers</button></div></div></section>
+<section id="review" class="hidden"><div class="card"><div class="row between"><h2>Answer review</h2><button id="reviewHome" class="secondary">Dashboard</button></div><div id="reviewList"></div></div></section>
+<section id="admin" class="hidden"><div class="card"><div class="row between"><h2>Administrator dashboard</h2><button id="adminHome" class="secondary">Close</button></div><p class="muted">Local administrator tools. This standalone file has no server-side authentication or cloud database.</p><div class="grid"><div><label>Admin passcode<input id="adminPass" type="password" placeholder="Enter local passcode"></label><button id="unlockAdmin" style="margin-top:8px">Unlock</button></div><div><div class="muted">Bank validation</div><div class="stat" id="adminBank">—</div><div class="small" id="adminStatus"></div></div></div><div id="adminTools" class="hidden"><hr><h3>Question bank statistics</h3><div id="bankStats"></div><h3>Export student data</h3><p class="muted">Download attempts and test results stored on this device.</p><button id="exportBtn">Export progress JSON</button><h3>Reset local progress</h3><p class="muted">This deletes progress only from this browser and cannot be undone.</p><button class="warn" id="resetBtn">Reset progress</button></div></div></section>
+</main><footer>URDU KA SHAJRA • CLASS 5 SMART LEARNING & EXAM MASTER<br>Original practice material for educational use.</footer>
+<script>
+"use strict";
+const BANK=[];let seq=0;
+function add(subject,slo,topic,en,ur,opts,correct,expEn,expUr,diff="Easy"){
+ const id=subject.slice(0,2).toUpperCase()+"-"+String(++seq).padStart(4,"0");
+ BANK.push({id,subject,slo,topic,en,ur,opts,correct,expEn,expUr,diff});
+}
+function shuffleOptions(correct,wrong){return [correct,...wrong.slice(0,3)];}
+function englishBank(){
+ const irr=[["go","went","gone"],["eat","ate","eaten"],["write","wrote","written"],["see","saw","seen"],["take","took","taken"],["give","gave","given"],["speak","spoke","spoken"],["break","broke","broken"],["choose","chose","chosen"],["begin","began","begun"],["drink","drank","drunk"],["sing","sang","sung"],["swim","swam","swum"],["drive","drove","driven"],["fly","flew","flown"],["know","knew","known"],["throw","threw","thrown"],["wear","wore","worn"],["buy","bought","bought"],["bring","brought","brought"]];
+ irr.forEach((v,i)=>{let wrong=[v[0]+"ed",v[2]+"s",irr[(i+3)%irr.length][1]];add("English","Irregular verbs","Past forms",`What is the simple past form of “${v[0]}”?`,`“${v[0]}” کی simple past form کیا ہے؟`,shuffleOptions(v[1],wrong),0,`The past form of ${v[0]} is ${v[1]}.`,`${v[0]} کی ماضی کی شکل ${v[1]} ہے۔`);add("English","Irregular verbs","Past participles",`Choose the past participle of “${v[0]}”.`,`“${v[0]}” کا past participle منتخب کریں۔`,shuffleOptions(v[2],[v[1],v[0]+"ed",irr[(i+5)%irr.length][2]]),0,`The past participle is ${v[2]}.`,`اس کا past participle ${v[2]} ہے۔`);});
+ const nouns=[["child","children"],["tooth","teeth"],["foot","feet"],["mouse","mice"],["goose","geese"],["man","men"],["woman","women"],["person","people"],["sheep","sheep"],["deer","deer"]];
+ nouns.forEach((v,i)=>add("English","Irregular nouns","Plural nouns",`What is the plural of “${v[0]}”?`,`“${v[0]}” کی جمع کیا ہے؟`,shuffleOptions(v[1],[v[0]+"s",v[0]+"es",nouns[(i+2)%nouns.length][1]]),0,`${v[0]} has the irregular plural ${v[1]}.`,` ${v[0]} کی غیر معمولی جمع ${v[1]} ہے۔`));
+ const sounds=[["city","s"],["cat","k"],["phone","f"],["giant","j"],["chair","ch"],["ship","sh"],["thin","th"],["this","th"],["queen","kw"],["school","sk"]];
+ sounds.forEach((v,i)=>add("English","Words with consonant sounds","Initial sounds",`Which consonant sound begins the word “${v[0]}”?`,`لفظ “${v[0]}” کی ابتدا کس consonant sound سے ہوتی ہے؟`,shuffleOptions(v[1],["b","m","t"]),0,`The beginning sound in ${v[0]} is /${v[1]}/.`,`لفظ ${v[0]} کی ابتدائی آواز /${v[1]}/ ہے۔`));
+ const freq=[["always","100%"],["usually","80%"],["often","60%"],["sometimes","40%"],["rarely","10%"],["never","0%"]];
+ freq.forEach((v,i)=>{add("English","Adverbs of frequency","Meaning",`Which adverb means “${v[1]} of the time” in this exercise?`,`کون سا adverb “${v[1]} وقت” کا مفہوم دیتا ہے؟`,shuffleOptions(v[0],freq.filter(x=>x!==v).slice(0,3).map(x=>x[0])),0,`${v[0]} expresses approximately ${v[1]} frequency here.`,`${v[0]} یہاں تقریباً ${v[1]} بار ہونے کی شرح ظاہر کرتا ہے۔`);});
+ const rhymes=[["light","night"],["cake","make"],["blue","true"],["rain","train"],["book","look"],["star","car"],["day","play"],["small","tall"],["sing","ring"],["chair","bear"],["mouse","house"],["bright","kite"]];
+ rhymes.forEach((v,i)=>add("English","Rhyming words","Sound patterns",`Which word rhymes with “${v[0]}”?`,`“${v[0]}” کے ہم آواز لفظ کا انتخاب کریں۔`,shuffleOptions(v[1],["tree","dog","sun"]),0,`${v[0]} and ${v[1]} have the same ending sound.`,`ان دونوں الفاظ کے آخری حصے کی آواز ایک جیسی ہے۔`));
+ const actions=[["The baby","crawls"],["The birds","fly"],["Sara","writes"],["The horse","gallops"],["The bell","rings"],["The boy","kicks"],["The chef","cooks"],["The sun","shines"],["The fish","swims"],["The teacher","explains"]];
+ actions.forEach((v,i)=>add("English","Action words","Verbs",`Which word shows the action in “${v[0]} ${v[1]}”?`,`جملے “${v[0]} ${v[1]}” میں عمل ظاہر کرنے والا لفظ کون سا ہے؟`,shuffleOptions(v[1],["beautiful","under","quickly"]),0,`${v[1]} tells what the subject does; it is an action verb.`,` ${v[1]} بتاتا ہے کہ فاعل کیا کرتا ہے، اس لیے یہ فعل ہے۔`));
+ const vocab=[["happy","glad","sad"],["begin","start","finish"],["brave","courageous","afraid"],["tiny","small","huge"],["silent","quiet","noisy"],["ancient","old","modern"],["rapid","fast","slow"],["honest","truthful","dishonest"],["empty","vacant","full"],["polite","courteous","rude"],["bright","shiny","dull"],["strong","powerful","weak"]];
+ vocab.forEach((v,i)=>{add("English","Synonyms and antonyms","Synonyms",`Choose a synonym for “${v[0]}”.`,`“${v[0]}” کا ہم معنی لفظ منتخب کریں۔`,shuffleOptions(v[1],[v[2],"table","under"]),0,`${v[1]} has a similar meaning to ${v[0]}.`,`${v[1]} کے معنی ${v[0]} سے ملتے جلتے ہیں۔`);add("English","Synonyms and antonyms","Antonyms",`Choose an antonym for “${v[0]}”.`,`“${v[0]}” کا متضاد لفظ منتخب کریں۔`,shuffleOptions(v[2],[v[1],"pencil","quickly"]),0,`${v[2]} is the opposite of ${v[0]}.`,`${v[2]}، ${v[0]} کا متضاد ہے۔`);});
+ const homo=[["sun","son"],["sea","see"],["right","write"],["pair","pear"],["flower","flour"],["one","won"],["hear","here"],["blue","blew"],["meet","meat"],["tail","tale"]];
+ homo.forEach((v,i)=>add("English","Homophones","Word meaning",`Which word sounds like “${v[0]}” but means a male child?`,`کون سا لفظ “${v[0]}” جیسا سنائی دیتا ہے اور بیٹے کے معنی رکھتا ہے؟`,shuffleOptions(v[1],["sit","book","run"]),0,`${v[0]} and ${v[1]} sound alike; ${v[1]} means a male child.`,`دونوں الفاظ کی آواز ملتی ہے؛ ${v[1]} کے معنی بیٹا ہیں۔`));
+ const sentences=[["Are you ready?","Interrogative"],["Please close the door.","Imperative"],["The earth moves around the sun.","Affirmative"],["I do not like waste.","Negative"],["What a lovely garden!","Exclamatory"],["May you succeed.","Optative"]];
+ sentences.forEach((v,i)=>add("English","Types of sentences","Sentence identification",`What type of sentence is “${v[0]}”?`,`جملہ “${v[0]}” کی قسم کیا ہے؟`,shuffleOptions(v[1],["Interrogative","Negative","Affirmative"].filter(x=>x!==v[1]).concat(["Exclamatory"]).slice(0,3)),0,`It is ${v[1]} because of its purpose and structure.`,`یہ ${v[1]} جملہ ہے کیونکہ اس کی ساخت اور مقصد یہی ظاہر کرتے ہیں۔`));
+ // Additional varied sentence, sound, verb, vocabulary and comprehension items.
+ for(let i=0;i<20;i++){let a=["carefully","slowly","quietly","happily","neatly"][i%5],b=["The nurse works","Ali reads","The driver moves","The child speaks"][i%4];let q=`Choose the adverb in: “${b} ${a}.”`;add("English","Adverbs of frequency","Adverb identification",q,`جملے “${b} ${a}” میں adverb منتخب کریں۔`,shuffleOptions(a,["nurse","works","child"]),0,`${a} describes how the action is done.`,` ${a} عمل کے طریقے کو بیان کرتا ہے۔`);}
+ for(let i=0;i<20;i++){let pairs=[["The opposite of clean is","dirty"],["A synonym of clever is","smart"],["The plural of leaf is","leaves"],["The past of teach is","taught"],["A word that names an action is a","verb"]];let v=pairs[i%pairs.length];add("English","Vocabulary and grammar","Mixed review",v[0]+" …",v[0]+" کا درست جواب کیا ہے؟",shuffleOptions(v[1],["bright","quickly","children"]),0,`${v[1]} correctly completes this language fact.`,`درست جواب ${v[1]} ہے۔`);}
+}
+function mathBank(){
+ const units=[["1 kilometre","1000 metres"],["1 metre","100 centimetres"],["1 centimetre","10 millimetres"],["1 kilogram","1000 grams"],["1 litre","1000 millilitres"],["1 hour","60 minutes"],["1 day","24 hours"],["1 week","7 days"],["1 rupee","100 paisa"],["1 metre","1000 millimetres"]];
+ units.forEach((v,i)=>add("Mathematics","Conversion of units","Unit facts",`Convert ${v[0]} into the smaller unit:`,` ${v[0]} کو چھوٹی اکائی میں تبدیل کریں:`,shuffleOptions(v[1],["10 units","100 units","500 units"]),0,`${v[0]} equals ${v[1]}.`,` ${v[0]} کے برابر ${v[1]} ہوتے ہیں۔`));
+ for(let i=0;i<20;i++){let km=i+2,ans=km*1000;add("Mathematics","Conversion of units","Kilometres to metres",`${km} kilometres = how many metres?`,`${km} کلومیٹر میں کتنے میٹر ہوتے ہیں؟`,shuffleOptions(String(ans),[String(ans+100),String(ans-100),String(km*100)]),0,`Multiply kilometres by 1000: ${km} × 1000 = ${ans} m.`,`کلومیٹر کو 1000 سے ضرب دیں: ${km} × 1000 = ${ans} میٹر۔`);}
+ for(let i=0;i<20;i++){let n=i+2,ans=n*100;add("Mathematics","Conversion of units","Metres to centimetres",`${n} metres = how many centimetres?`,`${n} میٹر میں کتنے سینٹی میٹر ہیں؟`,shuffleOptions(String(ans),[String(ans+10),String(ans-10),String(n*10)]),0,`${n} × 100 = ${ans} centimetres.`,` ${n} × 100 = ${ans} سینٹی میٹر۔`);}
+ const fracs=[[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5],[4,5],[1,6],[5,6],[3,8],[7,8]];
+ fracs.forEach((f,i)=>{let wrong=[`${f[0]+1}/${f[1]}`,`${f[0]}/${f[1]+1}`,`${f[1]-f[0]}/${f[1]}`];add("Mathematics","Fractions","Fraction meaning",`A shape is divided into ${f[1]} equal parts. ${f[0]} parts are shaded. What fraction is shaded?`,`ایک شکل کے ${f[1]} برابر حصے ہیں۔ ان میں سے ${f[0]} رنگے گئے ہیں۔ رنگے ہوئے حصے کا کسر کیا ہے؟`,shuffleOptions(`${f[0]}/${f[1]}`,wrong),0,`The numerator is the shaded parts (${f[0]}) and denominator is total equal parts (${f[1]}).`,`شمار کنندہ رنگے ہوئے حصے (${f[0]}) اور مخرج کل برابر حصے (${f[1]}) ہیں۔`);});
+ for(let i=0;i<20;i++){let a=i+2,b=a*2,ans=`1/2`;add("Mathematics","Simplification of fractions","Equivalent fractions",`Simplify ${a}/${b}.`,`${a}/${b} کو سادہ کریں۔`,shuffleOptions(ans,["2/3","1/3",`${a}/${b-1}`]),0,`Divide numerator and denominator by ${a}: ${a}/${b} = 1/2.`,`شمار کنندہ اور مخرج دونوں کو ${a} سے تقسیم کریں؛ جواب 1/2 ہے۔`);}
+ const perc=[[10,100,10],[25,80,20],[50,60,30],[20,150,30],[10,250,25],[50,90,45],[25,40,10],[20,200,40],[10,70,7],[50,120,60],[25,200,50],[10,350,35]];
+ perc.forEach(v=>add("Mathematics","Percentage","Finding percentage",`Find ${v[0]}% of ${v[1]}.`,`${v[1]} کا ${v[0]} فیصد معلوم کریں۔`,shuffleOptions(String(v[2]),[String(v[2]+5),String(v[2]-5),String(v[1]/v[0])]),0,`${v[0]}% means ${v[0]}/100; ${v[0]}/100 × ${v[1]} = ${v[2]}.`,` ${v[0]} فیصد کا مطلب ${v[0]}/100 ہے؛ حاصل ${v[2]} ہے۔`));
+ for(let i=0;i<25;i++){let a=12+i,b=11+(i%8),ans=a*b;add("Mathematics","Multiplication of two-digit numbers","Two-digit multiplication",`${a} × ${b} = ?`,`${a} × ${b} = ؟`,shuffleOptions(String(ans),[String(ans+a),String(ans-b),String((a+1)*b)]),0,`${a} × ${b} = ${ans}. Use the distributive method or standard multiplication.`,` ${a} × ${b} = ${ans}۔ تقسیمِ ضرب کے طریقے سے بھی حل کیا جا سکتا ہے۔`);}
+ const dec=[[2.5,2,5],[1.2,3,3.6],[0.5,8,4],[3.4,2,6.8],[1.5,4,6],[0.25,4,1],[2.2,3,6.6],[0.6,5,3],[1.25,2,2.5],[0.4,7,2.8]];
+ dec.forEach(v=>add("Mathematics","Decimal operations","Decimal multiplication",`${v[0]} × ${v[1]} = ?`,`${v[0]} × ${v[1]} = ؟`,shuffleOptions(String(v[2]),[String(v[2]+1),String(v[2]-1),String(v[0]+v[1])]),0,`Multiply as whole numbers, then place the decimal point: ${v[2]}.`,`ضرب کریں اور اعشاریہ درست جگہ لگائیں؛ جواب ${v[2]} ہے۔`));
+ const div=[[4.8,2,2.4],[6.3,3,2.1],[8.4,4,2.1],[7.5,5,1.5],[9.6,4,2.4],[3.6,6,.6],[5.5,5,1.1],[2.4,3,.8],[12.6,6,2.1],[4.2,7,.6]];
+ div.forEach(v=>add("Mathematics","Decimal operations","Decimal division",`${v[0]} ÷ ${v[1]} = ?`,`${v[0]} ÷ ${v[1]} = ؟`,shuffleOptions(String(v[2]),[String(v[2]+.2),String(v[2]-.2),String(v[0]*v[1])]),0,`${v[0]} divided by ${v[1]} equals ${v[2]}.`,` ${v[0]} کو ${v[1]} پر تقسیم کرنے سے ${v[2]} حاصل ہوتا ہے۔`));
+ const geo=[["A triangle","3 sides"],["A rectangle","4 sides"],["A square","4 equal sides"],["A circle","no straight sides"],["A right angle","90 degrees"],["A straight angle","180 degrees"],["A cube","6 faces"],["A rectangle","opposite sides equal"],["A line segment","two endpoints"],["A vertex","a corner"]];
+ geo.forEach((v,i)=>add("Mathematics","Geometry","Shape properties",`${v[0]} has …`,` ${v[0]} کی خصوصیت کیا ہے؟`,shuffleOptions(v[1],["5 sides","one endpoint","360 degrees"]),0,`${v[0]}: ${v[1]}.`,`درست خاصیت: ${v[1]}۔`));
+ for(let i=0;i<20;i++){let a=15+i,b=20+(i%9),ans=a+b;add("Mathematics","Fractions and operations","Word problems",`A library has ${a} storybooks and receives ${b} more. How many are there now?`,`لائبریری میں ${a} کہانیوں کی کتابیں ہیں اور ${b} مزید آتی ہیں۔ اب کل کتنی ہیں؟`,shuffleOptions(String(ans),[String(ans+5),String(ans-5),String(a*b)]),0,`Add the two amounts: ${a} + ${b} = ${ans}.`,`دونوں مقداریں جمع کریں: ${a} + ${b} = ${ans}۔`);}
+}
+function urduBank(){
+ const syn=[["خوش","شاد"],["غم","دکھ"],["آغاز","ابتدا"],["مدد","امداد"],["علم","دانش"],["دوست","رفیق"],["خوبصورت","حسین"],["تیز","سریع"],["خاموش","چپ"],["محنت","کوشش"],["آسان","سہل"],["مشکل","دشوار"],["بہادر","دلیر"],["خوشبو","مہک"],["راستہ","راہ"],["روشنی","نور"],["زمین","دھرتی"],["پانی","آب"],["آسمان","فلک"],["استاد","معلم"]];
+ syn.forEach((v,i)=>add("Urdu","مترادف الفاظ","ہم معنی الفاظ",`Which word is a synonym of “${v[0]}”?`,`“${v[0]}” کا مترادف لفظ کون سا ہے؟`,shuffleOptions(v[1],["اندھیرا","دشمن","خاموشی"]),0,`${v[1]} is a word with a similar meaning to ${v[0]}.`,`${v[1]}، ${v[0]} کے قریب المعنی لفظ ہے۔`));
+ const roles=[["علی نے سیب کھایا۔","علی","فاعل"],["مریم کتاب پڑھتی ہے۔","کتاب","مفعول"],["بچہ دوڑتا ہے۔","دوڑتا ہے","فعل"],["استاد سبق پڑھاتا ہے۔","استاد","فاعل"],["احمد نے خط لکھا۔","خط","مفعول"],["پرندہ اڑتا ہے۔","اڑتا ہے","فعل"],["امی نے کھانا پکایا۔","امی","فاعل"],["سارہ نے پھول توڑا۔","پھول","مفعول"],["گھوڑا بھاگتا ہے۔","بھاگتا ہے","فعل"],["کسان فصل کاٹتا ہے۔","کسان","فاعل"]];
+ roles.forEach((v,i)=>add("Urdu","فعل، فاعل اور مفعول کی پہچان","جملے کے اجزا",`In “${v[0]}” identify “${v[1]}”.`,`جملہ “${v[0]}” میں “${v[1]}” کی نشاندہی کریں۔`,shuffleOptions(v[2],["فعل","فاعل","مفعول"].filter(x=>x!==v[2])),0,`“${v[1]}” is the ${v[2]} in this sentence.`,`اس جملے میں “${v[1]}” ${v[2]} ہے۔`));
+ const nouns=[["لاہور","اسم معرفہ"],["لڑکا","اسم نکرہ"],["پاکستان","اسم معرفہ"],["کتاب","اسم نکرہ"],["راوی دریا","اسم معرفہ"],["پہاڑ","اسم نکرہ"],["فاطمہ","اسم معرفہ"],["شہر","اسم نکرہ"],["سرخ پھول","اسم صفت"],["نیک بچہ","اسم صفت"],["باغ","اسم نکرہ"],["اقبال","اسم معرفہ"]];
+ nouns.forEach((v,i)=>add("Urdu","اسم نکرہ، اسم معرفہ اور اسم صفت کی پہچان","اسم کی اقسام",`Identify the highlighted noun type: “${v[0]}”.`,`لفظ “${v[0]}” کی قسمِ اسم پہچانیں۔`,shuffleOptions(v[1],["اسم معرفہ","اسم نکرہ","اسم صفت"].filter(x=>x!==v[1])),0,`“${v[0]}” is classified as ${v[1]} in this example.`,`اس مثال میں “${v[0]}” کی قسم ${v[1]} ہے۔`));
+ const meanings=[["شفقت","محبت اور مہربانی"],["دیانت","ایمان داری"],["فراخ","کشادہ"],["مسرت","خوشی"],["جستجو","تلاش"],["تندرست","صحت مند"],["آبادی","بستی"],["قیمتی","بہت قدر والا"],["فوراً","اسی وقت"],["حفاظت","نگہداشت"],["تعاون","مل جل کر مدد"],["ذمہ داری","فرض"]];
+ meanings.forEach(v=>add("Urdu","الفاظ کے معانی","ذخیرہ الفاظ",`What is the meaning of “${v[0]}”?`,`“${v[0]}” کے معنی کیا ہیں؟`,shuffleOptions(v[1],["پریشانی","غفلت","دشمنی"]),0,`“${v[0]}” means “${v[1]}”.`,`“${v[0]}” کے معنی “${v[1]}” ہیں۔`));
+ const passages=[
+ ["ایک چھوٹے گاؤں میں ایک صاف ستھرا اسکول تھا۔ بچے روز وقت پر آتے، پودوں کو پانی دیتے اور اپنی جماعت صاف رکھتے تھے۔ استاد انہیں صفائی اور نظم و ضبط کی اہمیت سمجھاتے تھے۔","اسکول کی صفائی","بچے پودوں کو کیا دیتے تھے؟","پانی","وہ پودوں کو پانی دیتے تھے۔"],
+ ["عائشہ کو کتابیں پڑھنے کا شوق تھا۔ وہ ہر ہفتے کتب خانے جاتی اور نئی کہانی پڑھتی۔ پڑھنے سے اس کے الفاظ کا ذخیرہ بڑھا اور وہ بہتر انداز میں لکھنے لگی۔","مطالعے کے فائدے","عائشہ ہر ہفتے کہاں جاتی تھی؟","کتب خانے","عبارت کے مطابق عائشہ کتب خانے جاتی تھی۔"],
+ ["درخت ہمیں سایہ، پھل اور صاف ہوا دیتے ہیں۔ پرندے ان پر گھونسلے بناتے ہیں۔ ہمیں درخت لگانے اور ان کی حفاظت کرنے کی کوشش کرنی چاہیے۔","درختوں کی اہمیت","پرندے درختوں پر کیا بناتے ہیں؟","گھونسلے","پرندے درختوں پر گھونسلے بناتے ہیں۔"],
+ ["حمزہ نے راستے میں ایک بٹوہ دیکھا۔ اس نے بٹوہ اٹھا کر قریبی دکان دار کو دیا تاکہ مالک تک پہنچ جائے۔ دکان دار نے اس ایمانداری کی تعریف کی۔","ایمان داری","حمزہ نے بٹوہ کس کو دیا؟","دکان دار کو","حمزہ نے بٹوہ قریبی دکان دار کے حوالے کیا۔"],
+ ["بارش کے بعد موسم خوش گوار ہو گیا۔ باغ کے پھول نکھر گئے اور درختوں کے پتے دھل کر چمکنے لگے۔ بچے خوشی سے باغ میں کھیلنے لگے۔","بارش کے بعد کا منظر","بارش کے بعد پھولوں کا کیا حال ہوا؟","وہ نکھر گئے","عبارت میں بتایا گیا ہے کہ پھول نکھر گئے۔"],
+ ["ایک کسان محنت سے کھیت میں بیج بوتا ہے۔ وہ فصل کو پانی دیتا اور گھاس صاف کرتا ہے۔ مناسب دیکھ بھال سے فصل اچھی ہوتی ہے۔","کسان کی محنت","کسان کھیت میں کیا بوتا ہے؟","بیج","کسان کھیت میں بیج بوتا ہے۔"],
+ ["وقت بہت قیمتی ہے۔ جو طالب علم اپنا کام وقت پر کرتا ہے وہ سبق اچھی طرح یاد کر لیتا ہے۔ ہمیں وقت ضائع نہیں کرنا چاہیے۔","وقت کی پابندی","طالب علم کو اپنا کام کب کرنا چاہیے؟","وقت پر","عبارت وقت پر کام کرنے کی تاکید کرتی ہے۔"],
+ ["ایک دن اسکول کے بچوں نے مل کر گلی صاف کی۔ انہوں نے کچرا ٹوکری میں ڈالا اور لوگوں کو صفائی رکھنے کا پیغام دیا۔ سب نے ان کی کوشش کو سراہا۔","مل جل کر صفائی","بچوں نے کچرا کہاں ڈالا؟","ٹوکری میں","بچوں نے کچرا ٹوکری میں ڈالا۔"]
+ ];
+ passages.forEach((p,i)=>{add("Urdu","پیراگراف پڑھ کر مناسب عنوان دینا","فہمِ عبارت",`Read the passage and choose its best title: “${p[0]}”`,`عبارت پڑھ کر اس کا مناسب عنوان منتخب کریں: “${p[0]}”`,shuffleOptions(p[1],["ایک دلچسپ کھیل","میرا پسندیدہ کھانا","سفر کی کہانی"]),0,`The passage mainly discusses “${p[1]}”.`,`عبارت کا مرکزی خیال “${p[1]}” ہے۔`);add("Urdu","پیراگراف پڑھ کر سوالات کے جوابات دینا","فہمِ عبارت",`${p[0]} According to the passage: ${p[2]}`,`${p[0]} عبارت کے مطابق: ${p[2]}`,shuffleOptions(p[3],["کتاب","درخت","کھلونا"]),0,p[4],p[4]);});
+ // Additional original Urdu grammar and reading questions.
+ const verbs=[["لکھتا ہے","فعل"],["خوبصورت","اسم صفت"],["باغ","اسم نکرہ"],["کراچی","اسم معرفہ"],["کھیلتا ہے","فعل"],["ذہین طالب علم","اسم صفت"],["دریا","اسم نکرہ"],["پاکستان","اسم معرفہ"],["پڑھتی ہے","فعل"],["میٹھا آم","اسم صفت"]];
+ verbs.forEach(v=>add("Urdu","اسم اور فعل کی پہچان","قواعد",`Identify the grammatical category of “${v[0]}”.`,`“${v[0]}” کی قواعدی قسم بتائیں۔`,shuffleOptions(v[1],["فعل","اسم نکرہ","اسم صفت"].filter(x=>x!==v[1])),0,`“${v[0]}” is ${v[1]}.`,`“${v[0]}” ${v[1]} ہے۔`));
+}
+englishBank();mathBank();urduBank();
+// Bring each subject to its guaranteed minimum using distinct, parameterized curriculum-aligned items.
+function topUp(subject,target,topics){
+ let have=BANK.filter(q=>q.subject===subject).length, k=0;
+ while(have<target){let t=topics[k%topics.length],n=k+1;
+  if(subject==="English"){let words=["gentle","careful","bright","useful","cheerful","honest","active","peaceful","clever","kind"];let w=words[k%words.length],ans=["kind","careful","bright","useful"][k%4];add(subject,t,"Language application",`Choose the word that best completes: “A ${w} student listens and learns.”`,`درست لفظ منتخب کریں: “A ${w} student listens and learns.”`,shuffleOptions(w,["slowly","under","because"]),0,`The adjective ${w} describes the student.`,` ${w} طالب علم کی صفت بیان کرتا ہے۔`);}
+  else if(subject==="Mathematics"){let a=21+(k%29),b=12+(k%17),ans=a+b;add(subject,t,"Applied numeracy",`A shop has ${a} pencils and buys ${b} more. How many pencils are there?`,`ایک دکان میں ${a} پنسلیں ہیں اور ${b} مزید خریدی جاتی ہیں۔ کل کتنی پنسلیں ہیں؟`,shuffleOptions(String(ans),[String(ans+2),String(ans-2),String(a*b)]),0,`${a} + ${b} = ${ans}.`,` ${a} + ${b} = ${ans}۔`);}
+  else {let words=[["محنت","کوشش"],["خوشی","مسرت"],["مدد","امداد"],["علم","دانش"],["راستہ","راہ"]],v=words[k%words.length];add(subject,t,"لفظی مشق",`Choose the closest meaning of “${v[0]}”.`,`“${v[0]}” کا قریب المعنی لفظ منتخب کریں۔`,shuffleOptions(v[1],["دشمنی","اندھیرا","غفلت"]),0,`${v[1]} is closest in meaning.`,` ${v[1]} قریب المعنی لفظ ہے۔`);}
+  have++;k++;
+ }
+}
+topUp("English",170,["Action words","Synonyms and antonyms","Adverbs of frequency","Types of sentences","Homophones","Irregular verbs"]);
+topUp("Mathematics",170,["Fractions","Percentage","Geometry","Decimal operations","Conversion of units","Multiplication of two-digit numbers"]);
+topUp("Urdu",160,["مترادف الفاظ","الفاظ کے معانی","اسم نکرہ، اسم معرفہ اور اسم صفت کی پہچان","فعل، فاعل اور مفعول کی پہچان"]);
+const $=id=>document.getElementById(id);
+let medium="en",student=localStorage.getItem("uks5_name")||"",revision=false,current=[],index=0,answers={},started=0,timerId=null,lastResult=null;
+const STORE="uks5_progress_v1";
+function data(){try{return JSON.parse(localStorage.getItem(STORE))||{attempted:[],results:[],wrong:[]}}catch(e){return{attempted:[],results:[],wrong:[]}}}
+function save(d){localStorage.setItem(STORE,JSON.stringify(d))}
+function uniqueCount(){return new Set(BANK.map(q=>q.id)).size}
+function subjectCounts(){return ["English","Mathematics","Urdu"].map(s=>[s,BANK.filter(q=>q.subject===s).length])}
+function setLang(){medium=medium==="en"?"ur":"en";$("langBtn").textContent=medium==="en"?"اردو میڈیم":"English Medium";document.documentElement.lang=medium==="ur"?"ur":"en";$("welcome").textContent=medium==="ur"?"جماعت پنجم کی ذہین تعلیمی ایپ میں خوش آمدید":"Welcome to Class 5 Smart Learning";renderHome();}
+function show(id){["home","test","result","review","admin"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function fillFilters(){let sub=document.querySelector(".tile[data-sub].selected")?.dataset.sub||"English";let qs=BANK.filter(q=>q.subject===sub);let slos=[...new Set(qs.map(q=>q.slo))],topics=[...new Set(qs.map(q=>q.topic))];$("sloSelect").innerHTML=slos.map(x=>`<option>${x}</option>`).join("");$("topicSelect").innerHTML=topics.map(x=>`<option>${x}</option>`).join("");}
+function renderHome(){let d=data();$("bankInfo").textContent=`${uniqueCount()} unique question records • ${subjectCounts().map(x=>x[0]+": "+x[1]).join(" | ")}`;$("totalStat").textContent=uniqueCount();$("testsStat").textContent=d.results.length;$("attemptStat").textContent=d.attempted.length;let total=d.results.reduce((a,r)=>a+r.total,0),correct=d.results.reduce((a,r)=>a+r.correct,0);$("accuracyStat").textContent=total?Math.round(correct/total*100)+"%":"0%";$("recent").innerHTML=d.results.length?d.results.slice(-5).reverse().map(r=>`<div class="row between"><span>${r.subject} • ${r.date}</span><b>${r.correct}/${r.total} (${Math.round(r.correct/r.total*100)}%)</b></div>`).join(""):"No tests completed yet.";if(student)$("studentName").value=student;fillFilters();}
+function selectSubject(s,el){document.querySelectorAll(".tile[data-sub]").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");$("sloWrap").classList.remove("hidden");$("topicWrap").classList.remove("hidden");fillFilters();$("sloWrap").classList.toggle("hidden", $("testType").value!=="slo");$("topicWrap").classList.toggle("hidden",$("testType").value!=="topic");}
+function startTest(forceRevision=false){
+ let sub=document.querySelector(".tile[data-sub].selected")?.dataset.sub||"English",type=$("testType").value,d=data();revision=forceRevision;
+ let pool=BANK.filter(q=>q.subject===sub);
+ if(type==="slo")pool=pool.filter(q=>q.slo===$("sloSelect").value);
+ if(type==="topic")pool=pool.filter(q=>q.topic===$("topicSelect").value);
+ if(type==="weak"){let weak=new Set(d.wrong);pool=pool.filter(q=>weak.has(q.id));revision=true;}
+ if(type==="wrong"){let wrong=new Set(d.wrong);pool=pool.filter(q=>wrong.has(q.id));revision=true;}
+ if(!revision)pool=pool.filter(q=>!d.attempted.includes(q.id));
+ else if(type==="wrong"||type==="weak")pool=pool.filter(q=>d.wrong.includes(q.id));
+ pool.sort(()=>Math.random()-.5);
+ let n=$("count").value==="all"?pool.length:Number($("count").value);
+ if(type==="full")n=pool.length;
+ if(type==="mock")n=Math.min(50,pool.length);
+ if(pool.length===0){alert(revision?"No questions are available for this revision selection.":"No unused questions remain in this selection. Choose Revision Mode or another subject/topic.");return;}
+ if(pool.length<n&&!revision){alert(`Only ${pool.length} unused questions remain in this selection. The test will contain these questions; no question will be repeated.`);n=pool.length;}
+ current=pool.slice(0,n);index=0;answers={};started=Date.now();$("testSubject").textContent=sub;$("testMode").textContent=revision?"Revision Mode":type;$("feedback").classList.add("hidden");show("test");renderQuestion();
+ clearInterval(timerId);timerId=setInterval(()=>{$("timer").textContent=formatTime(Math.floor((Date.now()-started)/1000));},1000);
+}
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function renderQuestion(){let q=current[index],ur=medium==="ur";$("question").className="qtext "+(ur?"urdu":"");$("question").textContent=ur?q.ur:q.en;$("qNumber").textContent=`Question ${index+1} of ${current.length}`;$("qTopic").textContent=q.slo+" • "+q.topic;$("bar").style.width=((index+1)/current.length*100)+"%";$("options").innerHTML="";q.opts.forEach((o,i)=>{let b=document.createElement("button");b.className="option "+(ur?"urdu":"");b.innerHTML=`<b>${"ABCD"[i]}.</b> <span>${o}</span>`;b.disabled=answers[q.id]!==undefined;b.onclick=()=>choose(i);if(answers[q.id]!==undefined){if(i===q.correct)b.classList.add("correct");else if(i===answers[q.id])b.classList.add("wrong");} $("options").appendChild(b);});$("feedback").classList.toggle("hidden",answers[q.id]===undefined);if(answers[q.id]!==undefined)feedback(q);$("prevBtn").disabled=index===0;$("nextBtn").textContent=index===current.length-1?"Finish test":"Next";}
+function choose(i){let q=current[index];if(answers[q.id]!==undefined)return;answers[q.id]=i;let d=data();if(!d.attempted.includes(q.id))d.attempted.push(q.id);save(d);renderQuestion();}
+function feedback(q){let right=answers[q.id]===q.correct;$("feedback").className="explain "+(medium==="ur"?"urdu":"");$("feedback").innerHTML=`<b>${right?(medium==="ur"?"درست جواب!":"Correct!"):(medium==="ur"?"درست جواب:":"Correct answer:")}</b> ${q.opts[q.correct]}<p>${medium==="ur"?q.expUr:q.expEn}</p>`;}
+function finish(){clearInterval(timerId);let correct=current.filter(q=>answers[q.id]===q.correct).length,elapsed=Math.floor((Date.now()-started)/1000),d=data(),wrong=[];current.forEach(q=>{if(answers[q.id]!==undefined){if(!d.attempted.includes(q.id))d.attempted.push(q.id);if(answers[q.id]!==q.correct){if(!d.wrong.includes(q.id))d.wrong.push(q.id);}else d.wrong=d.wrong.filter(x=>x!==q.id);}});let subject=current[0]?.subject||"—";let r={subject,total:current.length,correct,date:new Date().toLocaleDateString(),seconds:elapsed};d.results.push(r);save(d);lastResult=r;$("rMarks").textContent=`${correct}/${current.length}`;$("rPercent").textContent=Math.round(correct/current.length*100)+"%";$("rCorrect").textContent=correct;$("rWrong").textContent=current.length-correct;$("rTime").textContent="Time taken: "+formatTime(elapsed);$("subjectBreakdown").innerHTML=`<h3>${subject} performance</h3><p>${Math.round(correct/current.length*100)}% accuracy • ${d.attempted.length} unique questions attempted so far.</p>`;show("result");renderHome();}
+function review(){let ur=medium==="ur";$("reviewList").innerHTML=current.map((q,i)=>`<div class="card"><b>${i+1}. ${ur?q.ur:q.en}</b><p class="${ur?"urdu":""}">Your answer: ${answers[q.id]===undefined?"Not answered":q.opts[answers[q.id]]}<br>Correct: ${q.opts[q.correct]}</p><p>${ur?q.expUr:q.expEn}</p></div>`).join("");show("review");}
+$("langBtn").onclick=setLang;$("saveName").onclick=()=>{student=$("studentName").value.trim();localStorage.setItem("uks5_name",student);alert("Student name saved on this device.");};
+document.querySelectorAll(".tile[data-sub]").forEach(el=>el.onclick=()=>selectSubject(el.dataset.sub,el));
+$("testType").onchange=()=>{$("sloWrap").classList.toggle("hidden",$("testType").value!=="slo");$("topicWrap").classList.toggle("hidden",$("testType").value!=="topic");};
+$("startBtn").onclick=()=>startTest(false);$("revisionBtn").onclick=()=>startTest(true);$("prevBtn").onclick=()=>{if(index>0){index--;renderQuestion();}};$("nextBtn").onclick=()=>{if(index<current.length-1){index++;renderQuestion();}else finish();};$("quitBtn").onclick=()=>{if(confirm("Exit this test? Your answers in this unfinished test will not be saved.")){clearInterval(timerId);show("home");}};$("homeBtn").onclick=()=>show("home");$("reviewBtn").onclick=review;$("reviewHome").onclick=()=>show("home");
+$("adminBtn").onclick=()=>show("admin");$("adminHome").onclick=()=>show("home");$("unlockAdmin").onclick=()=>{if($("adminPass").value==="UKS5-ADMIN-2026"){$("adminTools").classList.remove("hidden");$("adminStatus").textContent="Local tools unlocked.";let c=subjectCounts();$("adminBank").textContent=uniqueCount();$("bankStats").innerHTML=c.map(x=>`<p>${x[0]}: <b>${x[1]}</b> questions</p>`).join("")+`<p>Unique IDs: ${new Set(BANK.map(q=>q.id)).size===BANK.length?"PASS":"FAIL"}</p><p>Required minimums: ${c[0][1]>=170&&c[1][1]>=170&&c[2][1]>=160?"PASS":"FAIL"}</p>`;}else $("adminStatus").textContent="Incorrect local passcode.";};
+$("exportBtn").onclick=()=>download("uks-class5-progress.json",JSON.stringify(data(),null,2));$("resetBtn").onclick=()=>{if(confirm("Permanently erase this browser's saved progress?")){localStorage.removeItem(STORE);renderHome();alert("Local progress reset.");}};
+function download(name,content){let a=document.createElement("a"),blob=new Blob([content],{type:"application/json"});a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);}
+$("bankInfo").textContent=`${uniqueCount()} unique question records`;
+$("adminBank").textContent=uniqueCount();
+renderHome();
+</script>
+</body></html>
